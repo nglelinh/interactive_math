@@ -11,7 +11,9 @@ Demos stay in [`../mechanics/`](../mechanics/). Start from [index.html](../mecha
 - [celestial_mechanics.html](../mechanics/celestial_mechanics.html)
 - [continuum_mechanics.html](../mechanics/continuum_mechanics.html)
 
-The hub also links `lagrangian_mechanics.html` and `nonlinear_dynamics.html`; those files are not in the tree as of this note. The papers below attach to the pages that *do* exist.
+- [lagrangian_mechanics.html](../mechanics/lagrangian_mechanics.html)
+- [nonlinear_dynamics.html](../mechanics/nonlinear_dynamics.html)
+- [ballbot_control_rob311.html](../mechanics/ballbot_control_rob311.html)
 
 ## Recent advances
 
@@ -46,3 +48,11 @@ The hub also links `lagrangian_mechanics.html` and `nonlinear_dynamics.html`; th
 **Idea.** Encode the globe on a multi-resolution icosahedral mesh, process with a GNN, decode to a 0.25° grid. Beats a leading operational deterministic model on most evaluated targets.
 
 **Why this matters for the demo.** [hamiltonian_mechanics.html](../mechanics/hamiltonian_mechanics.html) emphasizes structure (energy, symplectic form). GraphCast does not claim a symplectic integrator; it claims *skill*. The useful contrast for students: the Hamiltonian demo is “respect the structure, get conservation”; GraphCast is “learn the operator on a mesh, get forecast scores.” Both are mechanics. They optimize different invariants.
+
+### 5. University of Michigan ROB 311 — How to Build Robots and Make Them Move (Ballbot)
+
+**Source.** Elliott Rouse (Associate Professor, U-M), Yves Nazon, and Senthur Ayyappan. *ROB 311: How to Build Robots and Make Them Move* (Fall 2022, open-access GPL-3.0). [GitHub: michiganrobotics/rob311](https://github.com/michiganrobotics/rob311) · [Lecture 1 (YouTube)](https://www.youtube.com/watch?v=aZ-mrETfKmE) · [Lecture 17: Omni wheels](https://www.youtube.com/watch?v=Ykprm8sEqzw) · [Lecture 20: Control](https://www.youtube.com/watch?v=tzFXzcDsMec)
+
+**Idea.** An end-to-end undergraduate robotics course built around one capstone system: a **ballbot** balancing on top of a basketball. The 22 lecture videos, HW 1–5, labs (excluding Lab 1 soldering), full BOM (Raspberry Pi Pico, 3 Pololu 37D gearmotors, 6 omni wheel halves, basketball), and GPL-3.0 code connect mechanical design, thermal/motor modeling, fabrication, IMU filtering, and cascaded feedback control.
+
+**Why this matters for the demo.** Paired directly with [ballbot_control_rob311.html](../mechanics/ballbot_control_rob311.html) and [lagrangian_mechanics.html](../mechanics/lagrangian_mechanics.html): students can immediately test PID balance control and impulse recovery in the browser before diving into the full 22-lecture U-M curriculum.

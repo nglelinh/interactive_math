@@ -603,6 +603,10 @@ window.SITE_NAV_DATA = {
         {
           "href": "mechanics/nonlinear_dynamics.html",
           "label": "Nonlinear Dynamics"
+        },
+        {
+          "href": "mechanics/ballbot_control_rob311.html",
+          "label": "Ballbot: Cơ khí đến Điều khiển Cân bằng (U-M ROB 311)"
         }
       ]
     },

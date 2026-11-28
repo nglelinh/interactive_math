@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ballbot: Cơ khí đến Điều khiển Cân bằng (U-M ROB 311)</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Ballbot: Tự giữ thăng bằng trên bóng rổ (U-M ROB 311)</h1>
+
+        <div class="lesson-nav">
+            <button type="button" class="nav-button active" onclick="switchTab('sim', this)">1. Phòng thí nghiệm Điều khiển Ballbot</button>
+            <button type="button" class="nav-button" onclick="switchTab('rob311', this)">2. Lộ trình U-M ROB 311 (22 bài giảng)</button>
+            <button type="button" class="nav-button" onclick="switchTab('math', this)">3. Mô hình Lagrange &amp; Vòng điều khiển</button>
+        </div>
+
+        <div id="tab-sim" class="lesson-section active">
+            <div class="theory-box">
+                <h3>🎯 Dự đoán → Thử nghiệm: Chỉnh PID để giữ Ballbot đứng vững khi bị đẩy!</h3>
+                <p>Ballbot là con lắc ngược di động đặt trên một quả bóng rổ: khi thân robot nghiêng sang phải ($\theta > 0$), 3 bánh omni phải <strong>lăn quả bóng sang phải</strong> để đưa chân đế trở lại dưới trọng tâm. Hãy thử giảm $K_d$ về 0 rồi bấm <strong>Đẩy nhiễu</strong> — dự đoán xem robot sẽ dao động lắc lư hay ngã đổ?</p>
+            </div>
+
+            <div class="content-layout">
+                <div class="visualization-area">
+                    <canvas id="ballbotCanvas" width="680" height="390" style="width:100%;max-width:680px;background:#141824;"></canvas>
+                </div>
+                <div class="controls-panel">
+                    <div class="control-group">
+                        <label>Hệ số tỉ lệ Kₚ (độ cứng phục hồi): <span class="value-display" id="bbKpVal">55</span></label>
+                        <input type="range" id="bbKp" min="0" max="120" step="1" value="55">
+                    </div>
+                    <div class="control-group">
+                        <label>Hệ số vi phân K_d (giảm chấn): <span class="value-display" id="bbKdVal">14.0</span></label>
+                        <input type="range" id="bbKd" min="0" max="35" step="0.5" value="14">
+                    </div>
+                    <div class="control-group">
+                        <label>Hệ số tích phân Kᵢ (khử lệch tĩnh): <span class="value-display" id="bbKiVal">2.0</span></label>
+                        <input type="range" id="bbKi" min="0" max="20" step="0.5" value="2">
+                    </div>
+                    <div class="control-group" style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <button type="button" id="bbPokeBtn">👋 Đẩy nhiễu (+0.6 rad/s)</button>
+                        <button type="button" id="bbPlayBtn">⏸ Tạm dừng</button>
+                        <button type="button" id="bbResetBtn">🔄 Đặt lại</button>
+                    </div>
+                    <div class="vector-info" id="bbStats"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-rob311" class="lesson-section" style="display:none;">
+            <div class="theory-box">
+                <h3>🤖 Giới thiệu môn ROB 311 — University of Michigan (Fall 2022)</h3>
+                <p><strong>ROB 311: How to Build Robots and Make Them Move</strong> là môn robotics bậc đại học miễn phí của Khoa Robotics, Đại học Michigan, do <strong>Elliott Rouse</strong> (Associate Professor, U-M) cùng <strong>Yves Nazon</strong> và <strong>Senthur Ayyappan</strong> xây dựng. Toàn bộ khóa học xoay quanh một dự án duy nhất: chế tạo và lập trình một chiếc <strong>ballbot</strong> tự giữ thăng bằng trên quả bóng rổ.</p>
+                <p>Kho tài liệu đầy đủ (22 bài giảng video, bài tập HW 1–5, bài lab và mã nguồn giấy phép GPL-3.0): <a href="https://github.com/michiganrobotics/rob311" target="_blank" rel="noopener noreferrer">github.com/michiganrobotics/rob311</a>.</p>
+            </div>
+
+            <div class="step-container" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:20px 0;">
+                <div class="step-card">
+                    <h4>1. Trọn chuỗi từ cơ khí tới code</h4>
+                    <p>22 video đi từ động cơ DC, hộp số, mô hình nhiệt, in 3D, gia công cắt gọt đến cảm biến IMU, lọc dữ liệu (filtering), cấu trúc vòng điều khiển lồng nhau và cuộc thi ballbot cuối kỳ.</p>
+                </div>
+                <div class="step-card">
+                    <h4>2. Đủ tài liệu tự học (GPL-3.0)</h4>
+                    <p>Công khai đầy đủ slide, 22 bài giảng YouTube, bài tập HW 1–5, các bài lab và mã nguồn Python/MATLAB/C. <em>Lưu ý:</em> riêng Lab 1 (hàn mạch thực hành) không nằm trong kho mã.</p>
+                </div>
+                <div class="step-card">
+                    <h4>3. Phần cứng &amp; Xưởng gia công</h4>
+                    <p>Phù hợp cho dân phần mềm muốn chạm vào phần cứng; nếu làm thật cần Raspberry Pi Pico, 3 động cơ giảm tốc Pololu 37D, 6 nửa bánh omni, 1 quả bóng rổ (có file BOM đầy đủ) cùng máy in 3D, cắt laser, cắt tia nước.</p>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h3>📺 Một số bài giảng video tiêu biểu (U-M Robotics YouTube)</h3>
+                <ul>
+                    <li><a href="https://www.youtube.com/watch?v=aZ-mrETfKmE" target="_blank" rel="noopener noreferrer">Lecture 1: Introduction to robot development</a> — Giới thiệu tổng quan thiết kế ballbot từ đầu ra cơ học ngược về động cơ.</li>
+                    <li><a href="https://www.youtube.com/watch?v=Ykprm8sEqzw" target="_blank" rel="noopener noreferrer">Lecture 17: Omni wheels</a> — Động học bánh xe đa hướng (omni wheels) truyền mô-men lên quả bóng rổ.</li>
+                    <li><a href="https://www.youtube.com/watch?v=tzFXzcDsMec" target="_blank" rel="noopener noreferrer">Lecture 20: Control</a> — Thiết kế vòng điều khiển cân bằng (stability control) và vòng vận tốc ngoài.</li>
+                    <li><a href="https://www.youtube.com/watch?v=hH9S14uijNM" target="_blank" rel="noopener noreferrer">Lecture 19: Review</a> — Tổng kết liên kết giữa mô hình cơ khí, cảm biến và điều khiển.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="tab-math" class="lesson-section" style="display:none;">
+            <div class="definition">
+                <h3>Mô hình Ballbot phẳng (Planar Ballbot) bằng Cơ học Lagrange</h3>
+                <p>Xét quả bóng bán kính $R$, khối lượng $m_b$, mô-men quán tính $I_b$ lăn không trượt với góc quay $\phi$ (vị trí $x = R\phi$), và thân robot khối lượng $m_r$, trọng tâm cách tâm bóng đoạn $\ell$, góc nghiêng $\theta$ so với phương thẳng đứng:</p>
+            </div>
+            <div class="formula-box">
+                <div class="formula-title">Hàm Lagrange $L = T - V$ và tuyến tính hóa quanh $\theta = 0$</div>
+                $$I_{\text{eff}}\ddot{\theta} - m_r g \ell \sin\theta = -\tau_{\text{ctrl}}, \qquad \tau_{\text{ctrl}} = K_p \theta + K_d \dot{\theta} + K_i \int \theta\,dt$$
+            </div>
+            <div class="key-concept">
+                <h3>Cấu trúc 2 vòng điều khiển lồng nhau (Cascaded Loops)</h3>
+                <p>Trong ROB 311, <strong>vòng trong (inner balance loop)</strong> chạy ở tần số cao đọc góc nghiêng từ cảm biến IMU đã lọc để giữ thân robot thẳng đứng ($\theta \to \theta_{\text{ref}}$), còn <strong>vòng ngoài (outer velocity loop)</strong> đặt góc nghiêng tham chiếu nhỏ $\theta_{\text{ref}}$ để điều khiển ballbot lăn tới vị trí mong muốn.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(name, btn) {
+            document.querySelectorAll('.lesson-section').forEach(s => { s.style.display = 'none'; s.classList.remove('active'); });
+            document.querySelectorAll('.nav-button').forEach(b => b.classList.remove('active'));
+            const sec = document.getElementById('tab-' + name);
+            if (sec) { sec.style.display = 'block'; sec.classList.add('active'); }
+            if (btn) btn.classList.add('active');
+        }
+
+        // Planar Ballbot PID physics simulator
+        let bb = { th: 0.14, w: 0, x: 0, vx: 0, intTh: 0, fallen: false, playing: true, hist: [] };
+
+        function readParams() {
+            const kp = parseFloat(document.getElementById('bbKp').value);
+            const kd = parseFloat(document.getElementById('bbKd').value);
+            const ki = parseFloat(document.getElementById('bbKi').value);
+            document.getElementById('bbKpVal').textContent = kp.toFixed(0);
+            document.getElementById('bbKdVal').textContent = kd.toFixed(1);
+            document.getElementById('bbKiVal').textContent = ki.toFixed(1);
+            return { kp, kd, ki };
+        }
+
+        function resetBB() {
+            bb = { th: 0.14, w: 0, x: 0, vx: 0, intTh: 0, fallen: false, playing: true, hist: [] };
+            document.getElementById('bbPlayBtn').textContent = '⏸ Tạm dừng';
+            readParams();
+        }
+
+        function stepBB(dt) {
+            if (bb.fallen) return;
+            const { kp, kd, ki } = readParams();
+            bb.intTh = Math.max(-1.5, Math.min(1.5, bb.intTh + bb.th * dt));
+            const u = Math.max(-90, Math.min(90, kp * bb.th + kd * bb.w + ki * bb.intTh));
+            // Inverted pendulum on rolling ball dynamics (scaled educational model)
+            const gTerm = 18.0 * Math.sin(bb.th);
+            const alpha = gTerm - 0.55 * u - 0.35 * bb.w;
+            const ax = 0.08 * u - 0.8 * bb.vx;
+            bb.w += alpha * dt;
+            bb.th += bb.w * dt;
+            bb.vx += ax * dt;
+            bb.x = Math.max(-2.2, Math.min(2.2, bb.x + bb.vx * dt));
+            if (Math.abs(bb.th) > 1.25) {
+                bb.fallen = true;
+            }
+            bb.hist.push(bb.th);
+            if (bb.hist.length > 220) bb.hist.shift();
+        }
+
+        function drawBB() {
+            const c = document.getElementById('ballbotCanvas');
+            if (!c) return;
+            const ctx = c.getContext('2d');
+            const W = c.width, H = c.height;
+            ctx.fillStyle = '#141824';
+            ctx.fillRect(0, 0, W, H);
+
+            const groundY = 265;
+            const ballR = 34;
+            const bx = W / 2 + bb.x * 110;
+            const by = groundY - ballR;
+
+            // Ground
+            ctx.strokeStyle = 'rgba(206,192,173,0.45)'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(24, groundY); ctx.lineTo(W - 24, groundY); ctx.stroke();
+
+            // Basketball
+            ctx.fillStyle = '#c0652d';
+            ctx.beginPath(); ctx.arc(bx, by, ballR, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#18213d'; ctx.lineWidth = 2;
+            ctx.stroke();
+            // Rolling seam indicator
+            const rot = bb.x * 3.2;
+            ctx.beginPath();
+            ctx.moveTo(bx - ballR * Math.cos(rot), by - ballR * Math.sin(rot));
+            ctx.lineTo(bx + ballR * Math.cos(rot), by + ballR * Math.sin(rot));
+            ctx.stroke();
+
+            // Omni wheel contact + Robot torso
+            const torsoLen = 145;
+            const tx = bx + torsoLen * Math.sin(bb.th);
+            const ty = by - torsoLen * Math.cos(bb.th);
+            ctx.strokeStyle = bb.fallen ? '#ff6b6b' : '#1aa3a1';
+            ctx.lineWidth = 10; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(bx, by - ballR * 0.65); ctx.lineTo(tx, ty); ctx.stroke();
+
+            // Top controller box (Raspberry Pi Pico + IMU)
+            ctx.save();
+            ctx.translate(tx, ty);
+            ctx.rotate(bb.th);
+            ctx.fillStyle = '#f5c542';
+            ctx.fillRect(-26, -16, 52, 24);
+            ctx.fillStyle = '#18213d';
+            ctx.font = 'bold 10px JetBrains Mono, monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText('PICO+IMU', 0, 0);
+            ctx.restore();
+
+            // Bottom mini-plot of tilt angle theta(t)
+            const py0 = 330;
+            ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(30, py0); ctx.lineTo(W - 30, py0); ctx.stroke();
+            ctx.strokeStyle = '#6bd68a'; ctx.lineWidth = 2;
+            ctx.beginPath();
+            bb.hist.forEach((th, i) => {
+                const px = 30 + (i / 220) * (W - 60);
+                const py = py0 - th * 38;
+                if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            });
+            ctx.stroke();
+            ctx.fillStyle = '#cbd5e1'; ctx.font = '12px JetBrains Mono, monospace'; ctx.textAlign = 'left';
+            ctx.fillText('Lịch sử góc nghiêng θ(t) (rad)', 32, 294);
+
+            const deg = (bb.th * 180 / Math.PI).toFixed(1);
+            document.getElementById('bbStats').innerHTML =
+                `Góc nghiêng <code>θ = ${deg}°</code> · Vận tốc góc <code>θ̇ = ${bb.w.toFixed(2)} rad/s</code><br>` +
+                (bb.fallen
+                    ? '<strong style="color:#c0652d;">✗ Robot đã ngã!</strong> Hãy tăng Kₚ / K_d rồi bấm Đặt lại.'
+                    : '<strong>✓ Đang giữ thăng bằng</strong> trên quả bóng rổ.');
+        }
+
+        function loop() {
+            if (bb.playing) stepBB(0.016);
+            drawBB();
+            requestAnimationFrame(loop);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            ['bbKp', 'bbKd', 'bbKi'].forEach(id => document.getElementById(id).addEventListener('input', readParams));
+            document.getElementById('bbPokeBtn').onclick = () => { if (!bb.fallen) bb.w += 0.6; };
+            document.getElementById('bbPlayBtn').onclick = () => {
+                bb.playing = !bb.playing;
+                document.getElementById('bbPlayBtn').textContent = bb.playing ? '⏸ Tạm dừng' : '▶ Tiếp tục';
+            };
+            document.getElementById('bbResetBtn').onclick = resetBB;
+            resetBB();
+            requestAnimationFrame(loop);
+        });
+    </script>
+    <script src="../js/site-nav-data.js" data-site-nav="data"></script>
+    <script src="../js/site-nav.js" data-site-nav="boot"></script>
+<script src="../js/site-nav-data.js" data-site-nav="data"></script>
+<script src="../js/site-nav.js" data-site-nav="boot"></script>
+</body>
+</html>
