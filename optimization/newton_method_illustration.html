@@ -154,6 +154,21 @@
 <body>
     <div class="container">
         <h1>🔬 Minh họa Newton's Method</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Dùng độ cong bậc hai (Hessian) để nhảy thẳng vào đáy thung lũng</h3>
+    <p>Gradient Descent chỉ nhìn độ dốc bậc nhất như đi mò bằng gậy. Phương pháp Newton xấp xỉ mặt hàm bằng một chiếc parabol bậc hai nhờ ma trận Hessian $\nabla^2 f$ và nhảy thẳng tới đáy parabol đó với tốc độ hội tụ bậc hai!</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="backtracking_line_search.html">Backtracking Line Search</a> → <strong>Trọng tâm: Phương pháp Newton bậc hai & hội tụ bậc hai</strong> → Mở rộng: <a href="quasi_newton_illustration.html">Quasi-Newton (BFGS)</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Newton trên hàm bậc hai $f(x) = \frac{1}{2}x^T Q x - b^T x$</h3>
+    <p>1. Bước Newton: $x_1 = x_0 - (\nabla^2 f)^{-1} \nabla f(x_0) = x_0 - Q^{-1}(Qx_0 - b) = Q^{-1}b = x^*$.<br>2. Với mọi hàm bậc hai lồi chặt, Newton tìm đúng nghiệm chính xác chỉ sau <strong>1 bước duy nhất</strong>!</p>
+  </div>
+</section>
+
         
         <!-- Historical Section -->
         <div style="background: linear-gradient(135deg, #2d1b69 0%, #11998e 100%); padding: 25px; border-radius: 15px; margin-bottom: 30px; border: 2px solid rgba(255, 255, 255, 0.1);">

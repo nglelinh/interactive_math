@@ -200,6 +200,21 @@
 <body>
     <div class="container">
         <h1>🎯 Minh họa Proximal Gradient Descent</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Tách bài toán 'trơn + không trơn' để đạt tốc độ hội tụ nhanh $O(1/k)$</h3>
+    <p>Rất nhiều bài toán ML (như Lasso: MSE + $\lambda\|w\|_1$) gồm một phần trơn $f(x)$ và một phần không trơn đơn giản $g(x)$. Proximal Gradient (ISTA) đi 1 bước Gradient trên $f$ rồi áp ngay toán tử Proximal của $g$!</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="proximal_operator_demo.html">Toán tử Proximal</a> → <strong>Trọng tâm: Thuật toán Proximal Gradient (ISTA / FISTA)</strong> → Mở rộng: <a href="proximal_gradient_demo.html">Proximal Gradient 3D</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: 1 vòng lặp ISTA cho Lasso 1D $\frac{1}{2}(x-2)^2 + 0{,}5|x|$</h3>
+    <p>1. Bước Gradient tại $x_0 = 0$ với $t = 0{,}5$: $v = 0 - 0{,}5(0 - 2) = 1{,}0$.<br>2. Bước Proximal ($\lambda t = 0{,}25$): $x_1 = \text{soft}(1{,}0,\; 0{,}25) = 0{,}75$.</p>
+  </div>
+</section>
+
         
         <div class="controls">
             <div class="control-group">

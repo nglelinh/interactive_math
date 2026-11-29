@@ -202,6 +202,21 @@
 <body>
     <div class="container">
         <h1>📊 Least-Squares Problems - Tối Ưu Hóa Bình Phương Nhỏ Nhất</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Gauss tìm lại tiểu hành tinh Ceres năm 1801 bằng Bình phương Tối thiểu</h3>
+    <p>Khi số phương trình đo đạc nhiều hơn số ẩn ($Ax \approx b$), hệ vô nghiệm chính xác. Phương pháp Bình phương Tối thiểu tìm $x^*$ sao cho hình chiếu $Ax^*$ gần $b$ nhất — sai số $b - Ax^*$ vuông góc hoàn toàn với không gian cột của $A$!</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="../linear-algebra/svd_visualization.html">Phân tích SVD</a> → <strong>Trọng tâm: Bình phương tối thiểu (OLS), Phương trình Chuẩn & QR/SVD</strong> → Mở rộng: <a href="../machine-learning/linear_regression_demo.html">Hồi quy Tuyến tính</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Phương trình chuẩn $A^T A x = A^T b$</h3>
+    <p>1. Đặt $f(x) = \frac{1}{2}\|Ax - b\|_2^2 \implies \nabla f(x) = A^T(Ax - b) = 0$.<br>2. Suy ra $x^* = (A^T A)^{-1} A^T b$ (khi $A$ đủ hạng cột).</p>
+  </div>
+</section>
+
         
         <!-- Theory Section -->
         <div class="theory-section">

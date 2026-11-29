@@ -1060,6 +1060,21 @@
         draw();
     </script>
 
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Biến đổi Legendre–Fenchel — nhìn một đường cong qua họ tiếp tuyến của nó</h3>
+    <p>Thay vì mô tả hàm lồi $f(x)$ bằng tập hợp các điểm $(x, f(x))$, ta có thể mô tả nó bằng hệ số góc $y$ và tung độ gốc của các đường tiếp tuyến. Hàm liên hợp lồi $f^*(y) = \sup_x (y^T x - f(x))$ là chiếc cầu nối thẳng sang lý thuyết đối ngẫu.</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="convex_optimization_illustration.html">Tối ưu hóa lồi</a> → <strong>Trọng tâm: Hàm liên hợp lồi $f^*(y)$ & Đối ngẫu Fenchel</strong> → Mở rộng: <a href="../optimization/kkt_conditions_demo.html">Điều kiện KKT</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Liên hợp lồi của $f(x) = \frac{1}{2}x^2$</h3>
+    <p>1. Tối đa hóa $g(x) = yx - \frac{1}{2}x^2 \implies g'(x) = y - x = 0 \implies x^* = y$.<br>2. Thay lại: $f^*(y) = y^2 - \frac{1}{2}y^2 = \frac{1}{2}y^2$ (hàm tự liên hợp!).</p>
+  </div>
+</section>
+
 <section class="video-tham-khao" aria-label="Video tham khảo">
   <style>
     .video-tham-khao {

@@ -1160,6 +1160,21 @@
     drawVisualization();
   </script>
 
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Toán tử Proximal — phép 'co ngưỡng mềm' biến nghiệm thưa (sparse) chính xác về 0</h3>
+    <p>Thay vì dùng subgradient chậm chạp cho chuẩn $L_1$, toán tử Proximal giải một bài toán phụ siêu đơn giản $\text{prox}_{\lambda g}(v) = \arg\min_x (g(x) + \frac{1}{2\lambda}\|x-v\|^2)$. Với $g(x)=|x|$, nó chính là hàm Soft-Thresholding đưa các hệ số nhỏ về đúng bằng 0!</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="subgradient_demo.html">Subgradient 3D</a> → <strong>Trọng tâm: Toán tử Proximal & Soft-Thresholding</strong> → Mở rộng: <a href="proximal_gradient_illustration.html">Proximal Gradient (ISTA)</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: $\text{prox}_{\lambda |\cdot|}(v)$ với $\lambda = 0{,}5$</h3>
+    <p>1. Với $v = 1{,}2$: $\text{sign}(1{,}2)\max(|1{,}2| - 0{,}5, 0) = 0{,}7$.<br>2. Với $v = 0{,}3$: $\max(0{,}3 - 0{,}5, 0) = 0$ (triệt tiêu chính xác nhiễu nhỏ về 0!).</p>
+  </div>
+</section>
+
 <section class="video-tham-khao" aria-label="Video tham khảo">
   <style>
     .video-tham-khao {

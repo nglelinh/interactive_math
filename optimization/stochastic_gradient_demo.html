@@ -649,6 +649,21 @@
     render();
   </script>
 
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Chọn kích thước Mini-Batch — bài toán cân bằng giữa tốc độ và độ ổn định</h3>
+    <p>Batch size quá nhỏ gây quỹ đạo nhiễu mạnh; batch size quá lớn mất lợi thế tính toán và dễ rơi vào cực tiểu sắc (sharp minima). Quan sát quỹ đạo 3D khi thay đổi batch size và learning rate.</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="stochastic_gradient_illustration.html">Minh họa SGD</a> → <strong>Trọng tâm: Quỹ đạo SGD 3D & cân bằng Batch Size</strong> → Mở rộng: <a href="loss_function_landscapes.html">Địa hình Hàm Mất Mát</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Phương sai giảm theo cỡ batch $B$</h3>
+    <p>1. Nếu phương sai gradient 1 mẫu là $\sigma^2$, phương sai của mini-batch cỡ $B$ giảm còn $\sigma^2 / B$ (tăng batch gấp 4 lần giảm độ lệch chuẩn nhiễu đi một nửa).</p>
+  </div>
+</section>
+
 <section class="video-tham-khao" aria-label="Video tham khảo">
   <style>
     .video-tham-khao {

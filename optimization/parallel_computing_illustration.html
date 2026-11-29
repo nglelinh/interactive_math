@@ -244,6 +244,21 @@
 <body>
     <div class="container">
         <h1>🚀 Parallel Computing trong Machine Learning</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Định luật Amdahl — tại sao dùng 16 GPU không nhanh gấp đúng 16 lần?</h3>
+    <p>Khi chia việc huấn luyện mạng nơ-ron sang nhiều GPU (Data Parallelism / Model Parallelism), thời gian đồng bộ gradient (AllReduce) và phần việc tuần tự không thể chia nhỏ sẽ tạo thành nút cổ chai giới hạn tốc độ tăng tốc tối đa.</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="../linear-algebra/cannon_algorithm_illustration.html">Thuật toán Cannon</a> → <strong>Trọng tâm: Tối ưu song song (Data vs Model Parallelism & Định luật Amdahl)</strong> → Mở rộng: <a href="../machine-learning/neural_network_illustration.html">Mạng Nơ-ron</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Định luật Amdahl với $p = 90\%$ công việc song song hóa được</h3>
+    <p>1. Với $N = 8$ GPU: $\text{Speedup} = \frac{1}{(1-0{,}9) + 0{,}9/8} = \frac{1}{0{,}2125} \approx 4{,}71\times$ (không phải $8\times$).<br>2. Ngay cả khi $N \to \infty$, tốc độ tối đa cũng bị chặn trần ở $\frac{1}{0{,}1} = 10\times$!</p>
+  </div>
+</section>
+
         
         <div class="theory-section">
             <h3>📚 Lý thuyết Parallel Computing</h3>

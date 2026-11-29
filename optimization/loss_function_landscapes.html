@@ -1038,6 +1038,21 @@
         
     </script>
 
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Địa hình hàm mất mát của Deep Learning đầy điểm yên ngựa chứ không chỉ cực tiểu xấu</h3>
+    <p>Trong không gian hàng triệu chiều, xác suất mọi trị riêng Hessian đều dương tại điểm dừng cực nhỏ — hầu hết điểm dừng là <strong>điểm yên ngựa (saddle points)</strong>. Quan sát địa hình 3D giúp hiểu vì sao Momentum và Adam vượt yên ngựa tốt hơn GD thuần.</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="gradient_descent_demo.html">Gradient Descent 3D</a> → <strong>Trọng tâm: Địa hình hàm mất mát (Local Minima, Saddle Points, Sharp vs Flat)</strong> → Mở rộng: <a href="parallel_computing_illustration.html">Tính toán Song song</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Phân loại điểm dừng $(0, 0)$ của $f(x, y) = x^2 - y^2$</h3>
+    <p>1. $\nabla f(0,0) = (0,0)$, ma trận Hessian $H = \text{diag}(2, -2)$ có 1 trị riêng dương và 1 trị riêng âm.<br>2. Suy ra $(0,0)$ là điểm yên ngựa: cực tiểu dọc trục $x$ nhưng cực đại dọc trục $y$.</p>
+  </div>
+</section>
+
 <section class="video-tham-khao" aria-label="Video tham khảo">
   <style>
     .video-tham-khao {

@@ -628,6 +628,21 @@
     render();
   </script>
 
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Tại sao phương pháp Subgradient không đảm bảo hàm giảm ở MỌI bước?</h3>
+    <p>Khác với Gradient Descent trên hàm trơn, một bước đi ngược subgradient có thể tạm thời làm giá trị hàm tăng nhẹ — vì vậy ta luôn lưu lại điểm tốt nhất $f_{\text{best}}$ đã gặp và dùng bước giảm dần $1/\sqrt{k}$.</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="subgradient_illustration.html">Minh họa Subgradient</a> → <strong>Trọng tâm: Quỹ đạo Subgradient 3D trên mặt không trơn</strong> → Mở rộng: <a href="proximal_operator_demo.html">Toán tử Proximal</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Điều kiện bước hội tụ $O(1/\sqrt{k})$</h3>
+    <p>1. Với bước $\alpha_k = c / \sqrt{k}$ (thỏa $\sum \alpha_k = \infty$ và $\sum \alpha_k^2 < \infty$ khi chọn $1/k$), khoảng cách tới nghiệm $x^*$ co dần về 0.</p>
+  </div>
+</section>
+
 <section class="video-tham-khao" aria-label="Video tham khảo">
   <style>
     .video-tham-khao {

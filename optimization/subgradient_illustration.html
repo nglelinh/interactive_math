@@ -254,6 +254,21 @@
 <body>
     <div class="container">
         <h1>📐 Minh họa Phương pháp Subgradient</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Điều gì xảy ra tại 'đỉnh nhọn' của hàm $|x|$ nơi không có đạo hàm?</h3>
+    <p>Các hàm phổ biến trong AI như chuẩn $L_1$ ($\|x\|_1$) hay Hinge Loss của SVM có góc gãy sắc nơi đạo hàm không tồn tại. <strong>Dưới vi phân (Subgradient)</strong> mở rộng tiếp tuyến thành cả một bó đường thẳng đỡ phía dưới đồ thị!</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="gradient_descent_illustration.html">Gradient Descent</a> → <strong>Trọng tâm: Dưới vi phân (Subgradient) cho hàm lồi không khả vi</strong> → Mở rộng: <a href="subgradient_demo.html">Subgradient 3D</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Tập dưới vi phân $\partial |x|$ tại $x = 0$</h3>
+    <p>1. Mọi hệ số góc $g \in [-1, 1]$ đều thỏa $|y| \ge |0| + g(y - 0)$ với mọi $y \in \mathbb{R}$.<br>2. Do đó $\partial |0| = [-1, 1]$ — và vì $0 \in \partial |0|$, $x^* = 0$ chính là cực tiểu toàn cục!</p>
+  </div>
+</section>
+
         
         <div class="controls">
             <div class="control-group">

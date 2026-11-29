@@ -434,6 +434,21 @@
   <div class="container">
     <div class="header">
       <h1><span class="emoji">🔍</span>Nelder-Mead Algorithm</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Tối ưu hộp đen khi không có công thức đạo hàm (Derivative-Free Optimization)</h3>
+    <p>Khi hàm mục tiêu là kết quả của một mô phỏng vật lý phức tạp hoặc đo thực nghiệm có nhiễu, ta không thể tính $\nabla f$. Nelder–Mead chỉ so sánh giá trị hàm tại 3 đỉnh của một tam giác (simplex) và tự lật đỉnh xấu nhất qua cạnh đối diện!</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="gradient_descent_illustration.html">Gradient Descent</a> → <strong>Trọng tâm: Thuật toán Nelder–Mead Simplex (không dùng đạo hàm)</strong> → Mở rộng: <a href="parallel_computing_illustration.html">Tính toán Song song</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Phép phản xạ (Reflection) của tam giác</h3>
+    <p>1. Sắp xếp 3 đỉnh $f(x_b) \le f(x_g) \le f(x_w)$, tâm cạnh tốt là $m = \frac{x_b + x_g}{2}$.<br>2. Điểm phản xạ $x_r = m + (m - x_w) = 2m - x_w$ đối xứng với đỉnh tệ nhất $x_w$ qua $m$.</p>
+  </div>
+</section>
+
       <div class="subtitle">Interactive Learning of Derivative-Free Optimization</div>
     </div>
     

@@ -291,6 +291,21 @@
 </head>
 <body>
   <h1>🔷 Convex Functions - Interactive Demo</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Khi bước Gradient văng ra ngoài biên ràng buộc, làm sao kéo về gần nhất?</h3>
+    <p>Trong tối ưu có ràng buộc (Projected Gradient Descent), sau mỗi bước giảm gradient ta chiếu điểm mới về điểm <em>gần nhất</em> trong tập lồi $C$. Nhờ tính lồi đóng, điểm chiếu $\Pi_C(x)$ luôn tồn tại duy nhất!</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="convex_demo.html">Demo Hàm lồi</a> → <strong>Trọng tâm: Phép chiếu Euclidean $\Pi_C(x)$ & góc tù đặc trưng</strong> → Mở rộng: <a href="../optimization/proximal_operator_demo.html">Toán tử Proximal</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Chiếu điểm $x = (3, 4)$ lên hình tròn đơn vị $\|p\|_2 \le 1$</h3>
+    <p>1. Độ dài $\|x\|_2 = \sqrt{3^2+4^2} = 5 > 1$.<br>2. Điểm chiếu duy nhất: $\Pi_C(x) = \frac{x}{\|x\|_2} = (0{,}6,\; 0{,}8)$.</p>
+  </div>
+</section>
+
   
   <div class="main-container">
     <!-- Theory Panel -->

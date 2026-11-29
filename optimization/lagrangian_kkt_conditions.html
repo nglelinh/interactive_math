@@ -355,6 +355,21 @@
         <!-- Header -->
         <header class="app-header">
             <h1 class="app-title">⚖️ Lagrangian & Điều Kiện KKT</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Khi gradient hàm mục tiêu phải song song với pháp tuyến của biên ràng buộc</h3>
+    <p>Trong tối ưu có ràng buộc, nghiệm tối ưu hiếm khi có $\nabla f(x^*) = 0$. Thay vào đó, lực kéo của $-\nabla f(x^*)$ bị cân bằng hoàn toàn bởi phản lực từ các tường ràng buộc đang chạm phải — đó chính là ý nghĩa hình học của điều kiện KKT!</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="../linear-programming/general_duality_illustration.html">Đối ngẫu Tổng quát</a> → <strong>Trọng tâm: Hàm Lagrange & 4 điều kiện KKT</strong> → Mở rộng: <a href="kkt_conditions_demo.html">KKT 3D</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: $\min x^2+y^2$ thỏa $x+y \ge 2$</h3>
+    <p>1. Lagrangian: $\mathcal{L} = x^2+y^2 - \lambda(x+y-2)$ với $\lambda \ge 0$.<br>2. Dừng: $2x = \lambda, 2y = \lambda \implies x = y$. Thay vào $x+y=2 \implies x^*=y^*=1, \lambda^* = 2 > 0$ (thỏa đủ 4 điều kiện KKT!).</p>
+  </div>
+</section>
+
             <p class="app-subtitle">Tối ưu hóa có ràng buộc - Interactive Learning</p>
         </header>
         

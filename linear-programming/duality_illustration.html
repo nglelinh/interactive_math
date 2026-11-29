@@ -349,6 +349,21 @@
 <body>
     <div class="container">
         <h1>🔄 Minh họa Duality trong Linear Programming</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Giá bóng (Shadow Price) — bạn sẵn sàng trả bao nhiêu để mua thêm 1 giờ máy?</h3>
+    <p>Mỗi bài toán LP gốc (Primal — tối đa hóa lợi nhuận) luôn đi kèm một bài toán Đối ngẫu (Dual — tối thiểu hóa chi phí định giá tài nguyên). Giá trị nghiệm đối ngẫu $y_i^*$ chính là mức lợi nhuận tăng thêm nếu bạn có thêm 1 đơn vị tài nguyên thứ $i$.</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="simplex_optimization_demo.html">Simplex 3D</a> → <strong>Trọng tâm: Bài toán Gốc (Primal) ↔ Đối ngẫu (Dual) & Giá bóng</strong> → Mở rộng: <a href="duality_linear_programming.html">Đối ngẫu LP 3D</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Đối ngẫu yếu $c^T x \le b^T y$</h3>
+    <p>1. Với mọi nghiệm khả thi gốc $x$ và nghiệm khả thi đối ngẫu $y$: $c^T x \le (A^T y)^T x = y^T (Ax) \le y^T b$.<br>2. Khi hai vế bằng nhau ($Z_{\text{primal}} = W_{\text{dual}}$), ta có ngay chứng chỉ tối ưu 100%!</p>
+  </div>
+</section>
+
         
         <div class="controls">
             <div class="control-group">

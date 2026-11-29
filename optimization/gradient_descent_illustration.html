@@ -309,6 +309,21 @@
         <div class="theory-content">
             <div class="theory-header">
                 <h1>Gradient Descent</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Xuống núi trong sương mù — bước quá nhỏ thì chậm, quá lớn thì văng khỏi thung lũng</h3>
+    <p>Gradient Descent cập nhật $x_{k+1} = x_k - \eta \nabla f(x_k)$. Nếu tốc độ học $\eta$ quá lớn so với độ cong $L$ của hàm, thuật toán sẽ bật qua bật lại ngày càng mạnh và phân kỳ!</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="../calculus/gradient_illustration.html">Gradient</a> → <strong>Trọng tâm: Gradient Descent, tốc độ học η & điều kiện hội tụ</strong> → Mở rộng: <a href="backtracking_line_search.html">Backtracking Line Search</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: $f(x) = \frac{1}{2} L x^2$ với $L = 4$</h3>
+    <p>1. Cập nhật: $x_{k+1} = (1 - 4\eta) x_k$.<br>2. Để hội tụ ($|1 - 4\eta| < 1$), bắt buộc $0 < \eta < \frac{2}{L} = 0{,}5$; bước tối ưu $\eta = 1/L = 0{,}25$ đưa về 0 chỉ sau 1 bước!</p>
+  </div>
+</section>
+
                 <p>The fundamental optimization algorithm powering machine learning and deep learning</p>
             </div>
 

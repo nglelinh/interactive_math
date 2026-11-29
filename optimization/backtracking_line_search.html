@@ -395,6 +395,21 @@
         <div class="theory-content">
             <div class="theory-header">
                 <h1>Backtracking Line Search</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Tự động chọn độ dài bước thông minh bằng điều kiện Armijo</h3>
+    <p>Thay vì đoán mò tốc độ học $\eta$ cố định, Backtracking Line Search bắt đầu với bước lớn $t = 1$ rồi giảm dần $t \leftarrow \beta t$ cho đến khi hàm thực sự giảm đủ sâu theo điều kiện Armijo: $f(x - t\nabla f) \le f(x) - \alpha t \|\nabla f\|^2$.</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="gradient_descent_illustration.html">Gradient Descent</a> → <strong>Trọng tâm: Tìm kiếm theo đường (Backtracking Line Search & Armijo)</strong> → Mở rộng: <a href="newton_method_illustration.html">Phương pháp Newton</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: 1 vòng kiểm tra Armijo với $\alpha = 0{,}5, \beta = 0{,}5$</h3>
+    <p>1. Cho $f(x) = x^2$ tại $x = 2$ ($f(2)=4, f'(2)=4$): thử $t = 1 \implies x_{\text{new}} = 2 - 4 = -2$, $f(-2) = 4 > 4 - 0{,}5(1)(16) = -4$ (từ chối!).<br>2. Giảm $t = 0{,}5 \implies x_{\text{new}} = 0$, $f(0) = 0 \le 4 - 0{,}5(0{,}5)(16) = 0$ (chấp nhận ngay!).</p>
+  </div>
+</section>
+
                 <p>Kỹ thuật chọn độ dài bước thích ứng trong Gradient Descent</p>
             </div>
 

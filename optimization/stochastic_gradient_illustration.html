@@ -184,6 +184,21 @@
 <body>
     <div class="container">
         <h1>🎲 Minh họa Stochastic Gradient Descent</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Tại sao dùng 1 mẫu dữ liệu nhiễu lại nhanh hơn duyệt cả 1 triệu mẫu?</h3>
+    <p>Tính gradient chính xác trên toàn bộ tập dữ liệu lớn (Batch GD) cực chậm mỗi bước. SGD ước lượng gradient chỉ từ 1 mẫu hoặc 1 mini-batch nhỏ — quỹ đạo hơi rung lắc nhưng đi nhanh gấp hàng trăm lần và còn giúp thoát khỏi cực tiểu nông!</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="gradient_descent_illustration.html">Gradient Descent</a> → <strong>Trọng tâm: Stochastic Gradient Descent (SGD), Mini-batch & phương sai nhiễu</strong> → Mở rộng: <a href="stochastic_gradient_demo.html">SGD 3D</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Ước lượng không chệch của SGD</h3>
+    <p>1. Với hàm mục tiêu $F(w) = \frac{1}{N}\sum_{i=1}^N f_i(w)$, chọn ngẫu nhiên $i$ đều trên $\{1..N\}$ cho $\mathbb{E}[\nabla f_i(w)] = \nabla F(w)$.<br>2. Chi phí mỗi bước giảm đúng $N$ lần, đổi lại cần giảm dần tốc độ học $\eta_k \to 0$ để triệt tiêu rung lắc.</p>
+  </div>
+</section>
+
         
         <div class="controls">
             <div class="control-group">

@@ -152,6 +152,21 @@
 <body>
     <div class="container">
         <h1>🔬 Quasi-Newton Methods Illustration</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: BFGS — có gần trọn sức mạnh của Newton mà không cần tính ma trận Hessian!</h3>
+    <p>Với $n = 10{,}000$ biến, tính và nghịch đảo ma trận Hessian $n\times n$ tốn $O(n^3)$ cực kỳ đắt đỏ. Các thuật toán Quasi-Newton (BFGS, L-BFGS) chỉ dùng sự thay đổi của gradient $y_k = \nabla f_{k+1} - \nabla f_k$ để xấp xỉ dần $H_k^{-1}$ với chi phí chỉ $O(n^2)$!</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="newton_method_illustration.html">Phương pháp Newton</a> → <strong>Trọng tâm: Quasi-Newton (BFGS / L-BFGS) & phương trình cát tuyến</strong> → Mở rộng: <a href="stochastic_gradient_illustration.html">Stochastic Gradient Descent</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Phương trình cát tuyến (Secant Equation) 1D</h3>
+    <p>1. Từ $s_k = x_{k+1} - x_k$ và $y_k = f'(x_{k+1}) - f'(x_k)$, độ cong xấp xỉ là $B_{k+1} = y_k / s_k$.<br>2. Trong nhiều chiều, BFGS cập nhật hạng 2 giữ nguyên tính đối xứng xác định dương của $B_k$.</p>
+  </div>
+</section>
+
         
         <div class="info-panel">
             <h3>📚 Giới thiệu về Quasi-Newton Methods</h3>
