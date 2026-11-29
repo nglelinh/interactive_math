@@ -1275,3 +1275,226 @@ h4[style*="color:"] {
     grid-template-columns: 1fr !important;
   }
 }
+
+/* ── WiredKit Shared Interactive Library Components (.wk-*) ───── */
+.wk-global-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--wired-line-soft);
+}
+
+.wk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--wired-cond) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: var(--wired-navy) !important;
+  background: var(--wired-card) !important;
+  border: 1px solid var(--wired-line) !important;
+  border-radius: 7px !important;
+  padding: 6px 12px !important;
+  cursor: pointer;
+  line-height: 1.2;
+  box-shadow: none !important;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.wk-btn:hover:not(:disabled) {
+  background: #f1e6d4 !important;
+  border-color: var(--wired-teal) !important;
+}
+
+.wk-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.wk-btn-mini {
+  font-size: 12px !important;
+  padding: 5px 9px !important;
+}
+
+.wk-btn-icon {
+  min-width: 34px;
+  padding: 6px 8px !important;
+}
+
+.wk-btn-primary,
+.wk-btn.is-active {
+  background: var(--wired-teal) !important;
+  color: #ffffff !important;
+  border-color: var(--wired-teal-deep) !important;
+}
+
+.wk-btn-primary:hover:not(:disabled),
+.wk-btn.is-active:hover:not(:disabled) {
+  background: var(--wired-teal-deep) !important;
+}
+
+.wk-btn-pill {
+  border-radius: 999px !important;
+  padding: 5px 12px !important;
+  font-size: 12.5px !important;
+}
+
+/* Step Scrubber */
+.wk-scrubber {
+  margin: 14px 0;
+  padding: 12px 14px;
+  background: var(--wired-card);
+  border: 1px solid var(--wired-line);
+  border-radius: 10px;
+}
+
+.wk-scrubber-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.wk-scrubber-range {
+  flex: 1 1 160px;
+  min-width: 120px;
+  accent-color: var(--wired-teal);
+  cursor: pointer;
+}
+
+.wk-scrubber-count {
+  font-family: var(--wired-mono);
+  font-size: 12.5px;
+  color: var(--wired-navy);
+  white-space: nowrap;
+}
+
+.wk-speed-group {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.wk-scrubber-caption {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--wired-line-soft);
+  font-size: 14px;
+  color: var(--wired-ink);
+}
+
+/* Micro-Challenge Bar */
+.wk-challenge {
+  margin: 14px 0;
+  padding: 12px 16px;
+  background: rgba(249, 242, 229, 0.92);
+  border: 1px solid var(--wired-line);
+  border-left: 4px solid var(--wired-copper);
+  border-radius: 9px;
+}
+
+.wk-challenge.is-passed {
+  border-left-color: var(--wired-teal);
+  background: rgba(232, 246, 244, 0.72);
+}
+
+.wk-challenge-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 6px;
+}
+
+.wk-badge {
+  font-family: var(--wired-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--wired-copper);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.wk-challenge.is-passed .wk-badge {
+  background: var(--wired-teal-deep);
+}
+
+.wk-challenge-title {
+  font-family: var(--wired-cond);
+  font-size: 14.5px;
+  color: var(--wired-navy);
+}
+
+.wk-challenge-status {
+  font-family: var(--wired-mono);
+  font-size: 12px;
+  color: var(--wired-muted);
+  margin-left: auto;
+}
+
+.wk-challenge.is-passed .wk-challenge-status {
+  color: var(--wired-teal-deep);
+  font-weight: 600;
+}
+
+.wk-challenge-actions {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.wk-challenge-prompt {
+  margin: 4px 0 0 !important;
+  font-size: 14.5px;
+  color: var(--wired-ink);
+}
+
+.wk-challenge-hint {
+  margin: 8px 0 0 !important;
+  font-size: 13.5px;
+  color: var(--wired-copper);
+}
+
+.wk-challenge-insight {
+  margin: 8px 0 0 !important;
+  padding-top: 8px;
+  border-top: 1px solid rgba(26, 163, 161, 0.25);
+  font-size: 13.5px;
+  color: var(--wired-navy);
+}
+
+/* Presets Bar */
+.wk-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: 10px 0 12px;
+}
+
+.wk-presets-label {
+  font-family: var(--wired-cond);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--wired-muted);
+  margin-right: 2px;
+}
+
+/* Interactive Drag Hint Pill */
+.wk-drag-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--wired-cond);
+  font-size: 12.5px;
+  color: var(--wired-teal-deep);
+  background: rgba(26, 163, 161, 0.1);
+  border: 1px solid rgba(26, 163, 161, 0.28);
+  border-radius: 999px;
+  padding: 3px 10px;
+  margin-bottom: 8px;
+}
