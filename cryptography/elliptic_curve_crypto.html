@@ -219,6 +219,9 @@
         </div>
         
         <canvas id="curveCanvas" class="curve-canvas" width="800" height="600"></canvas>
+<div class="wk-drag-hint">✋ Kéo trực tiếp điểm P (cam) và Q (xanh ngọc) trượt dọc đường cong y² = x³ + ax + b để xem cát tuyến và P + Q</div>
+                <div id="wk-ecc-presets"></div>
+                <div id="wk-ecc-challenge"></div>
         
         <div class="demo-grid">
             <div class="control-panel">
@@ -1128,5 +1131,160 @@
 <script src="../js/site-nav-data.js" data-site-nav="data"></script>
 <script src="../js/site-nav.js" data-site-nav="boot"></script>
 <script src="../js/interactive-kit.js" data-site-nav="kit"></script>
+<script data-wk-upgrade="wave1a">
+(function () {
+  if (!window.WiredKit) return;
+  var canvas = document.getElementById("curveCanvas");
+  if (!canvas) return;
+  var scale = 50;
+
+  function toPx(x, y) {
+    return { x: canvas.width / 2 + x * scale, y: canvas.height / 2 - y * scale };
+  }
+  function toMath(px, py) {
+    return { x: (px - canvas.width / 2) / scale, y: (canvas.height / 2 - py) / scale };
+  }
+  function getAB() {
+    var a = parseFloat((document.getElementById("paramA") || {}).value);
+    var b = parseFloat((document.getElementById("paramB") || {}).value);
+    return { a: isNaN(a) ? -2 : a, b: isNaN(b) ? 2 : b };
+  }
+  function snapToCurve(x, desiredY) {
+    var ab = getAB();
+    var cx = Math.max(-5, Math.min(5, x));
+    var rhs = cx * cx * cx + ab.a * cx + ab.b;
+    if (rhs < 0) {
+      // search rightwards for nearest valid x on curve
+      for (var step = 0.05; step <= 6; step += 0.05) {
+        var tx = cx + step;
+        var r = tx * tx * tx + ab.a * tx + ab.b;
+        if (r >= 0) { cx = tx; rhs = r; break; }
+      }
+    }
+    var y = Math.sqrt(Math.max(0, rhs));
+    return { x: Math.round(cx * 100) / 100, y: Math.round((desiredY < 0 ? -y : y) * 100) / 100 };
+  }
+
+  var pPt = snapToCurve(-1.2, 1.8);
+  var qPt = snapToCurve(1.4, 1.5);
+
+  function sumPQ() {
+    var ab = getAB();
+    var dx = qPt.x - pPt.x;
+    var m;
+    if (Math.abs(dx) < 0.08) {
+      if (Math.abs(pPt.y) < 0.05) return null;
+      m = (3 * pPt.x * pPt.x + ab.a) / (2 * pPt.y);
+    } else {
+      m = (qPt.y - pPt.y) / dx;
+    }
+    var xr = m * m - pPt.x - qPt.x;
+    var yr = -(pPt.y + m * (xr - pPt.x));
+    return { x: xr, y: yr, m: m };
+  }
+
+  var challenge = WiredKit.createChallenge(document.getElementById("wk-ecc-challenge"), {
+    id: "elliptic_curve_crypto",
+    challenges: [
+      {
+        title: "Chạm giới hạn phép nhân đôi điểm 2P",
+        prompt: "Kéo điểm P trượt dọc đường cong lại sát điểm Q (|x_P − x_Q| < 0.25 và cùng nhánh y) để cát tuyến hội tụ thành tiếp tuyến.",
+        hint: "Kéo chấm cam P tiến sát chấm xanh Q trên cùng nửa trên hoặc nửa dưới của đường cong.",
+        insight: "Trong ECC, phép nhân đôi 2P chính là giới hạn của phép cộng P + Q khi Q → P: đường cát tuyến trở thành tiếp tuyến.",
+        check: function () {
+          var ok = Math.abs(pPt.x - qPt.x) < 0.25 && (pPt.y * qPt.y >= 0);
+          return { passed: ok, progress: "|x_P − x_Q| = " + Math.abs(pPt.x - qPt.x).toFixed(2) };
+        }
+      },
+      {
+        title: "Tìm cặp điểm đối nhau (P + Q = O)",
+        prompt: "Kéo P và Q sao cho có cùng hoành độ (|x_P − x_Q| < 0.2) nhưng nằm ở hai nhánh đối xứng nhau qua trục Ox (y_P · y_Q < 0).",
+        hint: "Giữ Q ở nhánh trên rồi kéo P xuống ngay bên dưới Q ở nhánh âm.",
+        insight: "Đường thẳng nối P và −P thẳng đứng nên không cắt đường cong tại điểm hữu hạn thứ 3 — tổng của chúng là điểm ở vô cực O (phần tử đơn vị).",
+        check: function () {
+          var ok = Math.abs(pPt.x - qPt.x) < 0.2 && (pPt.y * qPt.y < -0.1);
+          return { passed: ok, progress: "Δx=" + Math.abs(pPt.x - qPt.x).toFixed(2) + ", y_P·y_Q=" + (pPt.y * qPt.y).toFixed(2) };
+        }
+      }
+    ]
+  });
+
+  var dragCtrl = null;
+  function drawOverlay() {
+    var ctx = canvas.getContext("2d");
+    var P = toPx(pPt.x, pPt.y);
+    var Q = toPx(qPt.x, qPt.y);
+    var R = sumPQ();
+    ctx.save();
+    if (R && isFinite(R.x) && isFinite(R.y) && Math.abs(R.x) < 12 && Math.abs(R.y) < 12) {
+      var Rneg = toPx(R.x, -R.y);
+      var Rpx = toPx(R.x, R.y);
+      // Secant/tangent line
+      ctx.strokeStyle = "rgba(192, 101, 45, 0.72)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(P.x - (Q.x - P.x) * 2, P.y - (Q.y - P.y) * 2);
+      ctx.lineTo(Rneg.x + (Rneg.x - P.x) * 0.5, Rneg.y + (Rneg.y - P.y) * 0.5);
+      ctx.stroke();
+      // Vertical reflection dashed line
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = "#18213d";
+      ctx.beginPath();
+      ctx.moveTo(Rneg.x, Rneg.y);
+      ctx.lineTo(Rpx.x, Rpx.y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      WiredKit.drawHandle(ctx, Rpx.x, Rpx.y, { color: "#18213d", radius: 7, label: "P+Q(" + R.x.toFixed(1) + "," + R.y.toFixed(1) + ")" });
+    }
+    var act = dragCtrl ? dragCtrl.getActiveId() : null;
+    WiredKit.drawHandle(ctx, P.x, P.y, { color: "#c0652d", active: act === "P", label: "P(" + pPt.x.toFixed(1) + "," + pPt.y.toFixed(1) + ")" });
+    WiredKit.drawHandle(ctx, Q.x, Q.y, { color: "#1aa3a1", active: act === "Q", label: "Q(" + qPt.x.toFixed(1) + "," + qPt.y.toFixed(1) + ")" });
+    ctx.restore();
+    if (challenge) challenge.evaluate();
+  }
+
+  if (typeof drawCurve === "function") {
+    var origDrawCurve = drawCurve;
+    drawCurve = function () {
+      origDrawCurve();
+      drawOverlay();
+    };
+  }
+
+  function setAB(a, b) {
+    var elA = document.getElementById("paramA");
+    var elB = document.getElementById("paramB");
+    if (elA) elA.value = a;
+    if (elB) elB.value = b;
+    pPt = snapToCurve(pPt.x, pPt.y);
+    qPt = snapToCurve(qPt.x, qPt.y);
+    if (typeof updateCurve === "function") updateCurve();
+  }
+
+  WiredKit.createPresets(document.getElementById("wk-ecc-presets"), [
+    { label: "Đường cong chuẩn (a=-2, b=2)", apply: function () { setAB(-2, 2); } },
+    { label: "Hai thành phần (a=-3, b=1)", apply: function () { setAB(-3, 1); } },
+    { label: "Gần kỳ dị (a=-3, b=2)", apply: function () { setAB(-3, 2); } }
+  ]);
+
+  dragCtrl = WiredKit.makeDraggable(canvas, {
+    getHandles: function () {
+      return [
+        { id: "P", x: toPx(pPt.x, pPt.y).x, y: toPx(pPt.x, pPt.y).y },
+        { id: "Q", x: toPx(qPt.x, qPt.y).x, y: toPx(qPt.x, qPt.y).y }
+      ];
+    },
+    onDrag: function (h, pos) {
+      var m = toMath(pos.x, pos.y);
+      var snapped = snapToCurve(m.x, m.y);
+      if (h.id === "P") pPt = snapped;
+      else qPt = snapped;
+      if (typeof drawCurve === "function") drawCurve();
+    }
+  });
+
+  setTimeout(function () { if (typeof drawCurve === "function") drawCurve(); }, 180);
+})();
+</script>
 </body>
 </html>

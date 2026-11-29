@@ -48,6 +48,9 @@
             <div class="content-layout">
                 <div class="visualization-area">
                     <canvas id="ballbotCanvas" width="680" height="390" style="width:100%;max-width:680px;background:#141824;"></canvas>
+<div class="wk-drag-hint">✋ Nhấp trực tiếp sang trái/phải thân Ballbot để đẩy xung nhiễu · Quan sát quỹ đạo pha (θ, θ̇) ở góc trên phải</div>
+                    <div id="wk-bb-presets"></div>
+                    <div id="wk-bb-challenge"></div>
                 </div>
                 <div class="controls-panel">
                     <div class="control-group">
@@ -264,5 +267,147 @@
 <script src="../js/site-nav-data.js" data-site-nav="data"></script>
 <script src="../js/site-nav.js" data-site-nav="boot"></script>
 <script src="../js/interactive-kit.js" data-site-nav="kit"></script>
+<script data-wk-upgrade="wave1a">
+(function () {
+  if (!window.WiredKit) return;
+  var canvas = document.getElementById("ballbotCanvas");
+  if (!canvas || typeof bb === "undefined") return;
+  var impulseFlash = { ttl: 0, dir: 1 };
+  var phaseTrail = [];
+  var kickedOnce = false;
+
+  var challenge = WiredKit.createChallenge(document.getElementById("wk-bb-challenge"), {
+    id: "ballbot_control_rob311",
+    challenges: [
+      {
+        title: "Ổn định Ballbot sau cú đẩy nhiễu",
+        prompt: "Nhấp đẩy vào thân Ballbot trên sân khấu, sau đó chỉnh Kₚ, K_d, K_i sao cho robot hồi về thẳng đứng (|θ| < 1.5° và |θ̇| < 0.08 rad/s).",
+        hint: "Tăng K_d quanh 7–10 để dập tắt dao động nhanh sau cú đẩy.",
+        insight: "Thành phần đạo hàm K_d đóng vai trò giảm chấn chủ động, rút năng lượng dao động khỏi quỹ đạo pha (θ, θ̇).",
+        check: function () {
+          var deg = Math.abs(bb.theta * 180 / Math.PI);
+          var vel = Math.abs(bb.omega);
+          var ok = kickedOnce && deg < 1.5 && vel < 0.08;
+          return {
+            passed: ok,
+            progress: (kickedOnce ? "" : "Hãy nhấp đẩy robot · ") + "|θ|=" + deg.toFixed(1) + "°, |θ̇|=" + vel.toFixed(2)
+          };
+        }
+      },
+      {
+        title: "Quan sát mất ổn định khi thiếu độ cứng",
+        prompt: "Chọn kịch bản 'Kₚ quá nhỏ' để thấy lực hồi phục không thắng nổi mô-men trọng lực mgl·sin(θ).",
+        hint: "Khi Kₚ nhỏ hơn độ cứng trọng lực tối thiểu, điểm cân bằng (0, 0) trở thành điểm yên ngựa mất ổn định.",
+        insight: "Điều kiện ổn định tuyến tính hoá của con lắc ngược đòi hỏi Kₚ > mgl và K_d > 0.",
+        check: function () {
+          var kpEl = document.getElementById("bbKp");
+          var kp = kpEl ? parseFloat(kpEl.value) : 45;
+          var deg = Math.abs(bb.theta * 180 / Math.PI);
+          return { passed: kp <= 15 && deg > 20, progress: "Kₚ=" + kp + ", |θ|=" + deg.toFixed(1) + "°" };
+        }
+      }
+    ]
+  });
+
+  function applyPID(kp, kd, ki) {
+    var eP = document.getElementById("bbKp");
+    var eD = document.getElementById("bbKd");
+    var eI = document.getElementById("bbKi");
+    if (eP) { eP.value = kp; eP.dispatchEvent(new Event("input", { bubbles: true })); }
+    if (eD) { eD.value = kd; eD.dispatchEvent(new Event("input", { bubbles: true })); }
+    if (eI) { eI.value = ki; eI.dispatchEvent(new Event("input", { bubbles: true })); }
+    phaseTrail = [];
+    if (typeof resetBB === "function") resetBB();
+  }
+
+  WiredKit.createPresets(document.getElementById("wk-bb-presets"), [
+    { label: "Ổn định êm (ROB 311)", apply: function () { applyPID(48, 9, 4); } },
+    { label: "Thiếu giảm chấn (K_d thấp)", apply: function () { applyPID(48, 1.5, 2); } },
+    { label: "Kₚ quá nhỏ (Mất ổn định)", apply: function () { applyPID(10, 4, 0); } }
+  ]);
+
+  // Click-to-push impulse disturbance directly on canvas
+  canvas.style.cursor = "crosshair";
+  canvas.addEventListener("pointerdown", function (evt) {
+    var rect = canvas.getBoundingClientRect();
+    var cx = (evt.clientX - rect.left) / Math.max(1, rect.width);
+    var dir = cx < 0.5 ? 1 : -1;
+    bb.omega += dir * 1.15;
+    kickedOnce = true;
+    impulseFlash = { ttl: 24, dir: dir };
+    WiredKit.notify("Đã tác dụng xung nhiễu " + (dir > 0 ? "sang phải →" : "← sang trái") + " lên thân Ballbot!");
+  });
+
+  // Wrap drawBB to overlay live phase portrait (theta, omega) & impulse arrow
+  if (typeof drawBB === "function") {
+    var origDrawBB = drawBB;
+    drawBB = function () {
+      origDrawBB();
+      phaseTrail.push({ t: bb.theta, w: bb.omega });
+      if (phaseTrail.length > 160) phaseTrail.shift();
+
+      var ctx = canvas.getContext("2d");
+      var W = canvas.width;
+      // Mini phase portrait box at top-right
+      var bx = W - 154, by = 14, bw = 140, bh = 104;
+      ctx.save();
+      ctx.fillStyle = "rgba(18, 24, 38, 0.88)";
+      ctx.strokeStyle = "rgba(26, 163, 161, 0.55)";
+      ctx.lineWidth = 1;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      var ox = bx + bw / 2, oy = by + bh / 2;
+      ctx.strokeStyle = "rgba(255,255,255,0.18)";
+      ctx.beginPath();
+      ctx.moveTo(bx + 6, oy); ctx.lineTo(bx + bw - 6, oy);
+      ctx.moveTo(ox, by + 16); ctx.lineTo(ox, by + bh - 6);
+      ctx.stroke();
+
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "11px 'JetBrains Mono', monospace";
+      ctx.fillText("Pha (θ, θ̇)", bx + 8, by + 13);
+
+      ctx.strokeStyle = "#1aa3a1";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      for (var i = 0; i < phaseTrail.length; i++) {
+        var px = ox + Math.max(-1, Math.min(1, phaseTrail[i].t / 0.8)) * (bw * 0.42);
+        var py = oy - Math.max(-1, Math.min(1, phaseTrail[i].w / 2.5)) * (bh * 0.36);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Current state dot
+      var curX = ox + Math.max(-1, Math.min(1, bb.theta / 0.8)) * (bw * 0.42);
+      var curY = oy - Math.max(-1, Math.min(1, bb.omega / 2.5)) * (bh * 0.36);
+      ctx.fillStyle = "#f59e0b";
+      ctx.beginPath();
+      ctx.arc(curX, curY, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Impulse arrow flash
+      if (impulseFlash.ttl > 0) {
+        impulseFlash.ttl--;
+        ctx.strokeStyle = "#f59e0b";
+        ctx.fillStyle = "#f59e0b";
+        ctx.lineWidth = 3;
+        var yA = 145;
+        var x1 = impulseFlash.dir > 0 ? 190 : 490;
+        var x2 = impulseFlash.dir > 0 ? 275 : 405;
+        ctx.beginPath();
+        ctx.moveTo(x1, yA);
+        ctx.lineTo(x2, yA);
+        ctx.stroke();
+        ctx.font = "600 13px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText("Xung nhiễu!", Math.min(x1, x2), yA - 10);
+      }
+      ctx.restore();
+
+      if (challenge) challenge.evaluate();
+    };
+  }
+})();
+</script>
 </body>
 </html>
