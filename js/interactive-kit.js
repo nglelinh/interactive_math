@@ -802,8 +802,207 @@
     setTimeout(restoreState, 120);
   }
 
+
+  /* ── 8. Smart Parametric AutoLab (Presets + Sweep Scrubber + Challenges) ─ */
+  function mountAutoLab(config) {
+    if (!config || !config.id) return null;
+    if (document.getElementById("wk-autolab-" + config.id)) return null;
+
+    var anchor =
+      document.querySelector(".wired-stage-main") ||
+      document.querySelector(".visualization-area") ||
+      document.querySelector(".canvas-container") ||
+      (document.querySelector("canvas") && document.querySelector("canvas").parentElement) ||
+      (document.querySelector(".js-plotly-plot") && document.querySelector(".js-plotly-plot").parentElement) ||
+      (document.querySelector("svg:not(#site-nav svg)") && document.querySelector("svg:not(#site-nav svg)").parentElement) ||
+      document.querySelector(".container") ||
+      document.body;
+
+    var wrap = el("div", "wk-autolab tex2jax_ignore", { id: "wk-autolab-" + config.id });
+    if (config.hint) {
+      var hintEl = el("div", "wk-drag-hint");
+      hintEl.textContent = config.hint;
+      wrap.appendChild(hintEl);
+    }
+
+    var presetsHost = el("div");
+    var scrubberHost = el("div");
+    var challengeHost = el("div");
+    wrap.appendChild(presetsHost);
+    wrap.appendChild(scrubberHost);
+    wrap.appendChild(challengeHost);
+    anchor.appendChild(wrap);
+
+    var primaryEl = config.primaryId ? document.getElementById(config.primaryId) : null;
+    var selectEl = config.selectId ? document.getElementById(config.selectId) : null;
+
+    function fireControl(node, val) {
+      if (!node) return;
+      node.value = String(val);
+      node.dispatchEvent(new Event("input", { bubbles: true }));
+      node.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+
+    function getRangeBounds(node) {
+      if (!node) return { min: 0, max: 10, val: 5, step: 0.5 };
+      var min = parseFloat(node.min);
+      var max = parseFloat(node.max);
+      var val = parseFloat(node.value);
+      if (!isFinite(val)) val = 1;
+      if (!isFinite(min)) min = Math.min(0, val - 5);
+      if (!isFinite(max)) max = Math.max(min + 10, val + 5);
+      if (max <= min) max = min + 10;
+      var step = parseFloat(node.step);
+      if (!isFinite(step) || step <= 0) step = (max - min) / 20;
+      return { min: min, max: max, val: val, step: step };
+    }
+
+    var bounds = getRangeBounds(primaryEl);
+    var defaultVal = bounds.val;
+    var defaultSelect = selectEl ? selectEl.value : null;
+    var challenge = null;
+
+    function roundToStep(v, b) {
+      var k = Math.round((v - b.min) / b.step);
+      var out = b.min + k * b.step;
+      out = Math.max(b.min, Math.min(b.max, out));
+      var dec = (String(b.step).split(".")[1] || "").length;
+      return Number(out.toFixed(Math.min(3, dec)));
+    }
+
+    // Build presets
+    var presetItems = [];
+    if (primaryEl) {
+      var lowV = roundToStep(bounds.min + (bounds.max - bounds.min) * 0.18, bounds);
+      var midV = roundToStep(defaultVal, bounds);
+      var highV = roundToStep(bounds.min + (bounds.max - bounds.min) * 0.86, bounds);
+      presetItems.push({
+        label: "Mặc định chuẩn (" + midV + ")",
+        apply: function () {
+          fireControl(primaryEl, midV);
+          if (selectEl && defaultSelect !== null) fireControl(selectEl, defaultSelect);
+          if (challenge) challenge.evaluate();
+        }
+      });
+      presetItems.push({
+        label: "Biên nhỏ (" + lowV + ")",
+        apply: function () {
+          fireControl(primaryEl, lowV);
+          if (challenge) challenge.evaluate();
+        }
+      });
+      presetItems.push({
+        label: "Biên cực trị (" + highV + ")",
+        apply: function () {
+          fireControl(primaryEl, highV);
+          if (challenge) challenge.evaluate();
+        }
+      });
+    }
+    if (selectEl && selectEl.options && selectEl.options.length > 1) {
+      var altOpt = selectEl.options[selectEl.selectedIndex === 0 ? 1 : 0];
+      if (altOpt) {
+        presetItems.push({
+          label: "Chế độ: " + altOpt.textContent.trim().slice(0, 22),
+          apply: function () {
+            fireControl(selectEl, altOpt.value);
+            if (challenge) challenge.evaluate();
+          }
+        });
+      }
+    }
+    if (presetItems.length > 0) {
+      createPresets(presetsHost, presetItems);
+    }
+
+    // Build Parameter Sweep Scrubber (11 steps from min -> max, or select options)
+    var scrubber = null;
+    if (primaryEl) {
+      var sweepVals = [];
+      var sweepLabels = [];
+      var pLabel = config.primaryLabel || primaryEl.id;
+      for (var i = 0; i <= 10; i++) {
+        var v = roundToStep(bounds.min + (bounds.max - bounds.min) * (i / 10), bounds);
+        sweepVals.push(v);
+        sweepLabels.push("Quét tham số " + pLabel + " = " + v + " (bước " + (i + 1) + "/11)");
+      }
+      scrubber = createScrubber(scrubberHost, {
+        totalSteps: sweepVals.length,
+        labels: sweepLabels,
+        speedMs: 550,
+        onStep: function (idx) {
+          fireControl(primaryEl, sweepVals[idx]);
+          if (challenge) challenge.evaluate();
+        }
+      });
+    } else if (selectEl && selectEl.options && selectEl.options.length > 1) {
+      var opts = Array.prototype.slice.call(selectEl.options);
+      scrubber = createScrubber(scrubberHost, {
+        totalSteps: opts.length,
+        labels: opts.map(function (o, idx) { return "Kịch bản " + (idx + 1) + ": " + o.textContent.trim(); }),
+        speedMs: 1100,
+        onStep: function (idx) {
+          fireControl(selectEl, opts[idx].value);
+          if (challenge) challenge.evaluate();
+        }
+      });
+    }
+
+    // Build Micro-Challenges
+    var chList = [];
+    if (primaryEl) {
+      var pName = config.primaryLabel || primaryEl.id;
+      var highTarget = roundToStep(bounds.min + (bounds.max - bounds.min) * 0.80, bounds);
+      var lowTarget = roundToStep(bounds.min + (bounds.max - bounds.min) * 0.25, bounds);
+      chList.push({
+        title: "Khảo sát vùng biên cực trị (" + pName + " ≥ " + highTarget + ")",
+        prompt: "Kéo thanh trượt hoặc dùng thanh quét đưa " + pName + " lên vùng ≥ " + highTarget + " để quan sát hành vi tiệm cận của mô hình.",
+        hint: "Bạn có thể bấm phím Space để quét liên tục hoặc chọn nhanh kịch bản 'Biên cực trị'.",
+        insight: config.insightHigh || "Quan sát vùng biên giúp bộc lộ độ nhạy, tốc độ hội tụ hoặc giới hạn ổn định của mô hình toán học.",
+        check: function () {
+          var cur = parseFloat(primaryEl.value);
+          return { passed: isFinite(cur) && cur >= highTarget - 1e-6, progress: pName + " = " + primaryEl.value + " / mục tiêu ≥ " + highTarget };
+        }
+      });
+      chList.push({
+        title: "Đối chiếu vùng biên nhỏ (" + pName + " ≤ " + lowTarget + ")",
+        prompt: "Đưa " + pName + " về vùng ≤ " + lowTarget + " để so sánh hình học và tốc độ biến thiên với trạng thái cực trị vừa rồi.",
+        hint: "Kéo thanh trượt sang trái hoặc nhấn phím ← trên thanh quét tham số.",
+        insight: config.insightLow || "So sánh hai đầu biên cho thấy vai trò định tính của tham số trong phương trình gốc.",
+        check: function () {
+          var cur = parseFloat(primaryEl.value);
+          return { passed: isFinite(cur) && cur <= lowTarget + 1e-6, progress: pName + " = " + primaryEl.value + " / mục tiêu ≤ " + lowTarget };
+        }
+      });
+    } else if (selectEl && selectEl.options && selectEl.options.length > 1) {
+      chList.push({
+        title: "So sánh ít nhất 2 kịch bản bài toán",
+        prompt: "Chuyển sang một kịch bản bài toán khác bằng thanh tua hoặc danh sách chọn để đối chiếu cấu trúc nghiệm.",
+        hint: "Nhấn nút ▶ hoặc chọn kịch bản kế tiếp trên thanh điều khiển.",
+        insight: config.insightHigh || "Mỗi cấu hình bài toán cho thấy một dạng hình học nghiệm khác nhau trên miền khả thi.",
+        check: function () {
+          return { passed: selectEl.value !== defaultSelect, progress: "Đang chọn: " + (selectEl.options[selectEl.selectedIndex] ? selectEl.options[selectEl.selectedIndex].textContent.trim().slice(0, 24) : selectEl.value) };
+        }
+      });
+    }
+
+    if (chList.length > 0) {
+      challenge = createChallenge(challengeHost, { id: config.id, challenges: chList });
+      if (primaryEl) {
+        primaryEl.addEventListener("input", function () { challenge.evaluate(); });
+        primaryEl.addEventListener("change", function () { challenge.evaluate(); });
+      }
+      if (selectEl) {
+        selectEl.addEventListener("change", function () { challenge.evaluate(); });
+      }
+    }
+
+    return { scrubber: scrubber, challenge: challenge };
+  }
+
   var WiredKit = {
-    version: "1.0.0",
+    version: "1.1.0",
+    mountAutoLab: mountAutoLab,
     setupHiDPI: setupHiDPI,
     makeDraggable: makeDraggable,
     drawHandle: drawHandle,
