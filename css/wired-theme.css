@@ -1694,3 +1694,91 @@ video {
     max-height: 72vh;
   }
 }
+
+/* ── WiredKit Stage Zoom & Pan Camera HUD (.wk-vp-*) ─────────── */
+.wk-vp-frame {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.wk-vp-frame.is-pan-mode,
+.wk-vp-frame.is-pan-mode canvas,
+.wk-vp-frame.is-pan-mode svg {
+  cursor: grab !important;
+  touch-action: none !important;
+}
+
+.wk-vp-frame.is-panning,
+.wk-vp-frame.is-panning canvas,
+.wk-vp-frame.is-panning svg {
+  cursor: grabbing !important;
+}
+
+.wk-vp-stage {
+  transform-origin: 0 0;
+  will-change: transform;
+  width: 100%;
+}
+
+.wk-cam-hud {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  background: rgba(249, 242, 229, 0.92);
+  border: 1px solid var(--wired-line);
+  border-radius: 9px;
+  box-shadow: 0 2px 8px rgba(24, 33, 61, 0.14);
+  backdrop-filter: blur(4px);
+}
+
+.wk-cam-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 7px !important;
+  font-family: var(--wired-mono) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: var(--wired-navy) !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 6px !important;
+  cursor: pointer;
+  line-height: 1;
+  box-shadow: none !important;
+}
+
+.wk-cam-btn:hover {
+  background: rgba(26, 163, 161, 0.14) !important;
+  border-color: var(--wired-line) !important;
+}
+
+.wk-cam-btn.is-active {
+  background: var(--wired-teal) !important;
+  color: #ffffff !important;
+  border-color: var(--wired-teal-deep) !important;
+}
+
+@media (max-width: 899px) {
+  .wk-cam-hud {
+    right: 6px;
+    bottom: 6px;
+    padding: 3px 5px;
+  }
+
+  .wk-cam-btn {
+    min-width: 34px;
+    height: 34px;
+    font-size: 13px !important;
+  }
+}

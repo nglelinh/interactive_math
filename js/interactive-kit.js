@@ -232,6 +232,9 @@
 
     function onPointerDown(evt) {
       if (evt.button !== undefined && evt.button !== 0 && evt.pointerType === "mouse") return;
+      if (evt.isPrimary === false) return;
+      var vpFrame = canvas.closest && canvas.closest(".wk-vp-frame");
+      if (vpFrame && (vpFrame.classList.contains("is-pan-mode") || vpFrame.dataset.wkPinching === "1")) return;
       var pos = getLogicalPos(evt);
       var hit = findHandle(pos, evt.pointerType === "touch");
       if (hit) {
@@ -795,11 +798,198 @@
     mo.observe(document.body, { attributes: true, attributeFilter: ["class"] });
   }
 
+
+  /* ── 9. Universal Stage Zoom In/Out & Pan (Mouse + 2-Finger Pinch) ─ */
+  function attachStageCamera(elNode) {
+    if (!elNode || !elNode.parentElement) return null;
+    if (elNode.dataset.wkCamera === "1") return null;
+    if (elNode.closest("#site-nav") || elNode.closest(".wired-3d-viewport") || elNode.closest(".js-plotly-plot") || elNode.closest(".wk-vp-frame")) {
+      return null;
+    }
+    var wAttr = parseInt(elNode.getAttribute("width") || "0", 10);
+    var rect0 = elNode.getBoundingClientRect();
+    if (Math.max(wAttr, rect0.width || 0) < 180) return null;
+
+    elNode.dataset.wkCamera = "1";
+
+    var frame = el("div", "wk-vp-frame");
+    var stage = el("div", "wk-vp-stage");
+    elNode.parentElement.insertBefore(frame, elNode);
+    stage.appendChild(elNode);
+    frame.appendChild(stage);
+
+    var scale = 1;
+    var tx = 0;
+    var ty = 0;
+    var panMode = false;
+    var isPanning = false;
+    var panStart = { x: 0, y: 0, tx: 0, ty: 0 };
+    var pinch = null;
+
+    var hud = el("div", "wk-cam-hud tex2jax_ignore", { "aria-label": "Thu phóng và di chuyển hình" });
+    var btnOut = el("button", "wk-cam-btn", { type: "button", title: "Thu nhỏ (−)" });
+    btnOut.textContent = "−";
+    var btnReset = el("button", "wk-cam-btn", { type: "button", title: "Đưa về 100% mặc định" });
+    btnReset.textContent = "100%";
+    var btnIn = el("button", "wk-cam-btn", { type: "button", title: "Phóng to (+)" });
+    btnIn.textContent = "+";
+    var btnPan = el("button", "wk-cam-btn", { type: "button", title: "Bật/tắt chế độ kéo di chuyển hình" });
+    btnPan.textContent = "✋";
+
+    hud.appendChild(btnOut);
+    hud.appendChild(btnReset);
+    hud.appendChild(btnIn);
+    hud.appendChild(btnPan);
+    frame.appendChild(hud);
+
+    function clampTransform() {
+      scale = Math.max(0.6, Math.min(4.0, scale));
+      var fw = frame.clientWidth || 320;
+      var fh = frame.clientHeight || 240;
+      var maxX = fw * 0.75;
+      var maxY = fh * 0.75;
+      var minX = fw * (1 - scale) - fw * 0.75;
+      var minY = fh * (1 - scale) - fh * 0.75;
+      tx = Math.max(minX, Math.min(maxX, tx));
+      ty = Math.max(minY, Math.min(maxY, ty));
+    }
+
+    function applyTransform() {
+      clampTransform();
+      stage.style.transform = "translate(" + tx.toFixed(1) + "px, " + ty.toFixed(1) + "px) scale(" + scale.toFixed(3) + ")";
+      btnReset.textContent = Math.round(scale * 100) + "%";
+    }
+
+    function zoomAt(factor, cx, cy) {
+      var prev = scale;
+      var next = Math.max(0.6, Math.min(4.0, prev * factor));
+      var ratio = next / prev;
+      tx = cx - (cx - tx) * ratio;
+      ty = cy - (cy - ty) * ratio;
+      scale = next;
+      applyTransform();
+    }
+
+    function resetCamera() {
+      scale = 1; tx = 0; ty = 0;
+      applyTransform();
+    }
+
+    btnIn.addEventListener("click", function () {
+      zoomAt(1.25, frame.clientWidth / 2, frame.clientHeight / 2);
+    });
+    btnOut.addEventListener("click", function () {
+      zoomAt(0.8, frame.clientWidth / 2, frame.clientHeight / 2);
+    });
+    btnReset.addEventListener("click", resetCamera);
+    btnPan.addEventListener("click", function () {
+      panMode = !panMode;
+      btnPan.classList.toggle("is-active", panMode);
+      frame.classList.toggle("is-pan-mode", panMode);
+    });
+
+    // Wheel zoom (Ctrl/Meta + wheel, trackpad pinch, or wheel when Pan Mode is ON)
+    frame.addEventListener("wheel", function (evt) {
+      if (!evt.ctrlKey && !evt.metaKey && !panMode) return;
+      evt.preventDefault();
+      var rect = frame.getBoundingClientRect();
+      var cx = evt.clientX - rect.left;
+      var cy = evt.clientY - rect.top;
+      var factor = evt.deltaY < 0 ? 1.14 : 0.88;
+      zoomAt(factor, cx, cy);
+    }, { passive: false });
+
+    // Mouse/Single-pointer pan when Pan Mode is ON, Middle-click, or Shift+Drag
+    frame.addEventListener("pointerdown", function (evt) {
+      if (evt.target.closest(".wk-cam-hud")) return;
+      var wantPan = panMode || evt.button === 1 || evt.shiftKey;
+      if (!wantPan) return;
+      isPanning = true;
+      frame.classList.add("is-panning");
+      panStart = { x: evt.clientX, y: evt.clientY, tx: tx, ty: ty };
+      try { frame.setPointerCapture(evt.pointerId); } catch (_) {}
+      evt.preventDefault();
+    });
+
+    frame.addEventListener("pointermove", function (evt) {
+      if (!isPanning) return;
+      tx = panStart.tx + (evt.clientX - panStart.x);
+      ty = panStart.ty + (evt.clientY - panStart.y);
+      applyTransform();
+      evt.preventDefault();
+    });
+
+    function stopPan(evt) {
+      if (!isPanning) return;
+      isPanning = false;
+      frame.classList.remove("is-panning");
+      try { frame.releasePointerCapture(evt.pointerId); } catch (_) {}
+    }
+    frame.addEventListener("pointerup", stopPan);
+    frame.addEventListener("pointercancel", stopPan);
+
+    // 2-Finger Pinch-to-Zoom & 2-Finger Pan on mobile touchscreens
+    frame.addEventListener("touchstart", function (evt) {
+      if (evt.touches.length === 2) {
+        var t1 = evt.touches[0], t2 = evt.touches[1];
+        var rect = frame.getBoundingClientRect();
+        pinch = {
+          dist: Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY) || 1,
+          midX: (t1.clientX + t2.clientX) / 2 - rect.left,
+          midY: (t1.clientY + t2.clientY) / 2 - rect.top,
+          scale: scale,
+          tx: tx,
+          ty: ty
+        };
+        frame.dataset.wkPinching = "1";
+      }
+    }, { passive: true });
+
+    frame.addEventListener("touchmove", function (evt) {
+      if (evt.touches.length === 2 && pinch) {
+        evt.preventDefault();
+        var t1 = evt.touches[0], t2 = evt.touches[1];
+        var rect = frame.getBoundingClientRect();
+        var curDist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY) || 1;
+        var curMidX = (t1.clientX + t2.clientX) / 2 - rect.left;
+        var curMidY = (t1.clientY + t2.clientY) / 2 - rect.top;
+        var nextScale = Math.max(0.6, Math.min(4.0, pinch.scale * (curDist / pinch.dist)));
+        var ratio = nextScale / pinch.scale;
+        scale = nextScale;
+        tx = curMidX - (pinch.midX - pinch.tx) * ratio;
+        ty = curMidY - (pinch.midY - pinch.ty) * ratio;
+        applyTransform();
+      }
+    }, { passive: false });
+
+    frame.addEventListener("touchend", function (evt) {
+      if (evt.touches.length < 2) {
+        pinch = null;
+        delete frame.dataset.wkPinching;
+      }
+    }, { passive: true });
+
+    return {
+      zoomIn: function () { zoomAt(1.25, frame.clientWidth / 2, frame.clientHeight / 2); },
+      zoomOut: function () { zoomAt(0.8, frame.clientWidth / 2, frame.clientHeight / 2); },
+      reset: resetCamera
+    };
+  }
+
+  function initAllStageCameras() {
+    if (!isLessonPage()) return;
+    var targets = document.querySelectorAll("canvas, svg");
+    targets.forEach(function (node) {
+      attachStageCamera(node);
+    });
+  }
+
   function boot() {
     captureDefaults();
     mountGlobalUtilityBar();
     bindGlobalKeyboard();
     observeSidebarResize();
+    setTimeout(initAllStageCameras, 260);
     setTimeout(restoreState, 120);
   }
 
@@ -1002,7 +1192,8 @@
   }
 
   var WiredKit = {
-    version: "1.1.0",
+    version: "1.2.0",
+    attachStageCamera: attachStageCamera,
     mountAutoLab: mountAutoLab,
     setupHiDPI: setupHiDPI,
     makeDraggable: makeDraggable,
