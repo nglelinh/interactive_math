@@ -46,6 +46,7 @@ SCRIPT_RE = re.compile(
     r'\n?<script src="(?:\.\./)*js/site-nav-data\.js" data-site-nav="data"></script>\n'
     r'<script src="(?:\.\./)*js/site-nav\.js" data-site-nav="boot"></script>'
     r'(?:\n<script src="(?:\.\./)*js/sound-kit\.js" data-site-nav="sound"></script>)?'
+    r'(?:\n<script src="(?:\.\./)*js/surface3d-kit\.js" data-site-nav="3d"></script>)?'
     r'(?:\n<script src="(?:\.\./)*js/interactive-kit\.js" data-site-nav="kit"></script>)?\n?'
 )
 
@@ -238,6 +239,7 @@ def inject_scripts() -> int:
             f'<script src="{prefix}js/site-nav-data.js" data-site-nav="data"></script>\n'
             f'<script src="{prefix}js/site-nav.js" data-site-nav="boot"></script>\n'
             f'<script src="{prefix}js/sound-kit.js" data-site-nav="sound"></script>\n'
+            f'<script src="{prefix}js/surface3d-kit.js" data-site-nav="3d"></script>\n'
             f'<script src="{prefix}js/interactive-kit.js" data-site-nav="kit"></script>\n'
         )
         marker = text.lower().rfind("</body>")
