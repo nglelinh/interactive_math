@@ -2919,5 +2919,96 @@
 <script src="../js/site-nav.js" data-site-nav="boot"></script>
 <script src="../js/sound-kit.js" data-site-nav="sound"></script>
 <script src="../js/interactive-kit.js" data-site-nav="kit"></script>
+<script data-ft-demos="1">
+function updateGaussianDemo() {
+    var canvas = document.getElementById('gaussianDemo');
+    var slider = document.getElementById('sigmaSlider');
+    var label = document.getElementById('sigmaValue');
+    if (!canvas || !slider) return;
+    var sigma = parseFloat(slider.value) || 1.0;
+    if (label) label.textContent = sigma.toFixed(1);
+    var ctx = canvas.getContext('2d');
+    var W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#141824';
+    ctx.fillRect(0, 0, W, H);
+
+    // Time-domain Gaussian (teal) & Frequency-domain Gaussian (amber)
+    ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+    ctx.beginPath(); ctx.moveTo(0, H - 24); ctx.lineTo(W, H - 24); ctx.stroke();
+
+    function drawCurve(sig, color) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        for (var x = 0; x < W; x++) {
+            var t = ((x / W) - 0.5) * 10;
+            var yVal = Math.exp(-(t * t) / (2 * sig * sig));
+            var py = (H - 24) - yVal * (H - 52);
+            if (x === 0) ctx.moveTo(x, py); else ctx.lineTo(x, py);
+        }
+        ctx.stroke();
+    }
+    drawCurve(sigma, '#1aa3a1');
+    drawCurve(1 / sigma, '#f59e0b');
+    ctx.font = '11.5px "JetBrains Mono", monospace';
+    ctx.fillStyle = '#1aa3a1'; ctx.fillText('Miền thời gian (σ=' + sigma.toFixed(1) + ')', 10, 16);
+    ctx.fillStyle = '#f59e0b'; ctx.fillText('Phổ tần số (1/σ=' + (1 / sigma).toFixed(2) + ')', W - 165, 16);
+}
+
+function updateSquareWaveDemo() {
+    var canvas = document.getElementById('squareWaveDemo');
+    var slider = document.getElementById('harmonicsSlider');
+    var label = document.getElementById('harmonicsValue');
+    if (!canvas || !slider) return;
+    var maxN = parseInt(slider.value, 10) || 5;
+    if (label) label.textContent = String(maxN);
+    var ctx = canvas.getContext('2d');
+    var W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#141824';
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+    ctx.beginPath(); ctx.moveTo(0, H / 2); ctx.lineTo(W, H / 2); ctx.stroke();
+
+    // Ideal square wave dashed
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.5)';
+    ctx.beginPath();
+    for (var x = 0; x < W; x++) {
+        var t = (x / W) * 4 * Math.PI;
+        var sq = Math.sin(t) >= 0 ? 1 : -1;
+        var py = H / 2 - sq * 62;
+        if (x === 0) ctx.moveTo(x, py); else ctx.lineTo(x, py);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    // Fourier odd-harmonic partial sum
+    ctx.strokeStyle = '#1aa3a1';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    for (var x2 = 0; x2 < W; x2++) {
+        var t2 = (x2 / W) * 4 * Math.PI;
+        var sum = 0;
+        for (var n = 1; n <= maxN; n += 2) {
+            sum += (4 / (Math.PI * n)) * Math.sin(n * t2);
+        }
+        var py2 = H / 2 - sum * 62;
+        if (x2 === 0) ctx.moveTo(x2, py2); else ctx.lineTo(x2, py2);
+    }
+    ctx.stroke();
+    ctx.font = '11.5px "JetBrains Mono", monospace';
+    ctx.fillStyle = '#f8fafc';
+    ctx.fillText('Tổng Fourier bậc lẻ n ≤ ' + maxN, 10, 16);
+}
+
+window.addEventListener('DOMContentLoaded', function () {
+    updateGaussianDemo();
+    updateSquareWaveDemo();
+});
+</script>
 </body>
 </html>

@@ -588,5 +588,198 @@ window.MathJax = {
 <script src="../js/site-nav.js" data-site-nav="boot"></script>
 <script src="../js/sound-kit.js" data-site-nav="sound"></script>
 <script src="../js/interactive-kit.js" data-site-nav="kit"></script>
+<script data-grad-core="1">
+function showSection(name) {
+    var theorySec = document.getElementById('theorySection');
+    var illusSec = document.getElementById('illustrationSection');
+    var theoryBtn = document.getElementById('theoryBtn');
+    var illusBtn = document.getElementById('illustrationBtn');
+    var showTheory = (name === 'theory');
+    if (theorySec) theorySec.style.display = showTheory ? 'block' : 'none';
+    if (illusSec) illusSec.style.display = showTheory ? 'none' : 'block';
+    if (theoryBtn) theoryBtn.classList.toggle('active', showTheory);
+    if (illusBtn) illusBtn.classList.toggle('active', !showTheory);
+    if (window.WiredSound) WiredSound.click();
+    if (!showTheory) {
+        setTimeout(function () {
+            updateVisualization();
+            window.dispatchEvent(new Event('resize'));
+        }, 40);
+    } else if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise([theorySec]).catch(function () {});
+    }
+}
+
+function evalGradFunc(type, x, y) {
+    if (type === 'rosenbrock') {
+        var a = 1 - x, b = y - x * x;
+        return 0.05 * (a * a + 10 * b * b);
+    }
+    if (type === 'himmelblau') {
+        var u = x * x + y - 3, v = x + y * y - 2;
+        return 0.1 * (u * u + v * v);
+    }
+    if (type === 'ackley') {
+        var r = Math.sqrt(0.5 * (x * x + y * y));
+        var c = 0.5 * (Math.cos(2 * Math.PI * x * 0.5) + Math.cos(2 * Math.PI * y * 0.5));
+        return -4 * Math.exp(-0.4 * r) - Math.exp(c) + 4 + Math.E;
+    }
+    return x * x + y * y;
+}
+
+function evalGradVec(type, x, y) {
+    var h = 1e-4;
+    var gx = (evalGradFunc(type, x + h, y) - evalGradFunc(type, x - h, y)) / (2 * h);
+    var gy = (evalGradFunc(type, x, y + h) - evalGradFunc(type, x, y - h)) / (2 * h);
+    return { gx: gx, gy: gy };
+}
+
+function updateVisualization() {
+    var canvas = document.getElementById('gradientCanvas');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var W = canvas.width, H = canvas.height;
+    var type = (document.getElementById('functionType') || {}).value || 'quadratic';
+    var px = parseFloat((document.getElementById('pointX') || {}).value || '0');
+    var py = parseFloat((document.getElementById('pointY') || {}).value || '0');
+    var density = parseInt((document.getElementById('gridDensity') || {}).value || '20', 10);
+    var vScale = parseFloat((document.getElementById('vectorScale') || {}).value || '1');
+    var showContours = !document.getElementById('showContours') || document.getElementById('showContours').checked;
+    var showField = !document.getElementById('showGradientField') || document.getElementById('showGradientField').checked;
+    var showPt = !document.getElementById('showGradientAtPoint') || document.getElementById('showGradientAtPoint').checked;
+
+    var elX = document.getElementById('xValue'); if (elX) elX.textContent = px.toFixed(1);
+    var elY = document.getElementById('yValue'); if (elY) elY.textContent = py.toFixed(1);
+    var elG = document.getElementById('gridValue'); if (elG) elG.textContent = String(density);
+    var elS = document.getElementById('scaleValue'); if (elS) elS.textContent = vScale.toFixed(1);
+
+    var range = 3.2;
+    function toCanvas(x, y) {
+        return { x: ((x + range) / (2 * range)) * W, y: H - ((y + range) / (2 * range)) * H };
+    }
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#141824';
+    ctx.fillRect(0, 0, W, H);
+
+    // Contour heatmap cells
+    if (showContours) {
+        var cols = 64, rows = 40;
+        var cw = W / cols, ch = H / rows;
+        for (var i = 0; i < cols; i++) {
+            for (var j = 0; j < rows; j++) {
+                var mx = -range + ((i + 0.5) / cols) * 2 * range;
+                var my = range - ((j + 0.5) / rows) * 2 * range;
+                var val = evalGradFunc(type, mx, my);
+                var norm = Math.min(1, Math.log1p(Math.max(0, val)) / 3.2);
+                var r = Math.round(20 + norm * 175);
+                var g = Math.round(35 + (1 - Math.abs(norm - 0.45)) * 115);
+                var b = Math.round(70 + (1 - norm) * 110);
+                ctx.fillStyle = 'rgb(' + r + ',' + g + ',' + b + ')';
+                ctx.fillRect(i * cw, j * ch, cw + 1, ch + 1);
+            }
+        }
+    }
+
+    // Axes
+    ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(0, H / 2); ctx.lineTo(W, H / 2);
+    ctx.moveTo(W / 2, 0); ctx.lineTo(W / 2, H);
+    ctx.stroke();
+
+    // Gradient vector field
+    if (showField) {
+        var steps = Math.max(8, Math.min(26, Math.round(density * 0.6)));
+        ctx.strokeStyle = 'rgba(248, 250, 252, 0.72)';
+        ctx.lineWidth = 1.4;
+        for (var ix = 1; ix < steps; ix++) {
+            for (var iy = 1; iy < steps; iy++) {
+                var gx0 = -range + (ix / steps) * 2 * range;
+                var gy0 = -range + (iy / steps) * 2 * range;
+                var gv = evalGradVec(type, gx0, gy0);
+                var mag = Math.hypot(gv.gx, gv.gy);
+                if (mag < 1e-4) continue;
+                var len = Math.min(26, Math.log1p(mag) * 12 * vScale);
+                var p0 = toCanvas(gx0, gy0);
+                var ux = gv.gx / mag, uy = -gv.gy / mag;
+                var p1x = p0.x + ux * len, p1y = p0.y + uy * len;
+                ctx.beginPath();
+                ctx.moveTo(p0.x, p0.y);
+                ctx.lineTo(p1x, p1y);
+                ctx.stroke();
+            }
+        }
+    }
+
+    // Selected point & its gradient arrow
+    var fVal = evalGradFunc(type, px, py);
+    var gPt = evalGradVec(type, px, py);
+    var gMag = Math.hypot(gPt.gx, gPt.gy);
+    var ptPx = toCanvas(px, py);
+
+    if (showPt) {
+        if (gMag > 1e-4) {
+            var aLen = Math.min(110, Math.max(24, gMag * 22 * vScale));
+            var ex = ptPx.x + (gPt.gx / gMag) * aLen;
+            var ey = ptPx.y - (gPt.gy / gMag) * aLen;
+            ctx.strokeStyle = '#f59e0b';
+            ctx.lineWidth = 3.5;
+            ctx.beginPath();
+            ctx.moveTo(ptPx.x, ptPx.y);
+            ctx.lineTo(ex, ey);
+            ctx.stroke();
+            ctx.fillStyle = '#f59e0b';
+            ctx.beginPath();
+            ctx.arc(ex, ey, 5, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        if (window.WiredKit && WiredKit.drawHandle) {
+            WiredKit.drawHandle(ctx, ptPx.x, ptPx.y, {
+                color: '#c0652d',
+                active: true,
+                label: 'P(' + px.toFixed(1) + ', ' + py.toFixed(1) + ')'
+            });
+        }
+    }
+
+    var details = document.getElementById('gradientDetails');
+    if (details) {
+        details.innerHTML =
+            '<strong>f(' + px.toFixed(1) + ', ' + py.toFixed(1) + ') = ' + fVal.toFixed(3) + '</strong> &nbsp;|&nbsp; ' +
+            '∇f = (' + gPt.gx.toFixed(3) + ', ' + gPt.gy.toFixed(3) + ') &nbsp;|&nbsp; ' +
+            '‖∇f‖ = ' + gMag.toFixed(3);
+    }
+}
+
+window.addEventListener('DOMContentLoaded', function () {
+    updateVisualization();
+    var canvas = document.getElementById('gradientCanvas');
+    if (canvas && window.WiredKit && WiredKit.makeDraggable) {
+        var range = 3.2;
+        WiredKit.makeDraggable(canvas, {
+            getHandles: function () {
+                var px = parseFloat((document.getElementById('pointX') || {}).value || '0');
+                var py = parseFloat((document.getElementById('pointY') || {}).value || '0');
+                return [{
+                    id: 'P',
+                    x: ((px + range) / (2 * range)) * canvas.width,
+                    y: canvas.height - ((py + range) / (2 * range)) * canvas.height
+                }];
+            },
+            onDrag: function (_h, pos) {
+                var nx = Math.max(-3, Math.min(3, Math.round((-range + (pos.x / canvas.width) * 2 * range) * 10) / 10));
+                var ny = Math.max(-3, Math.min(3, Math.round((range - (pos.y / canvas.height) * 2 * range) * 10) / 10));
+                var xEl = document.getElementById('pointX');
+                var yEl = document.getElementById('pointY');
+                if (xEl) xEl.value = String(nx);
+                if (yEl) yEl.value = String(ny);
+                updateVisualization();
+            }
+        });
+    }
+});
+</script>
 </body>
 </html>
