@@ -171,7 +171,8 @@
       var textW = ctx.measureText(label).width;
       var bx = x + r + 8;
       var by = y - 10;
-      if (bx + textW + padX * 2 > ctx.canvas.clientWidth - 6) {
+      var maxCanvasX = (ctx.canvas.dataset.wkHidpi === "1") ? ctx.canvas.clientWidth : ctx.canvas.width;
+      if (bx + textW + padX * 2 > maxCanvasX - 6) {
         bx = x - r - 8 - textW - padX * 2;
       }
       ctx.fillStyle = "rgba(249, 242, 229, 0.94)";
