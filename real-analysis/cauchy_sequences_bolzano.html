@@ -48,6 +48,9 @@
             <div class="content-layout">
                 <div class="visualization-area">
                     <canvas id="cauchyCanvas" width="680" height="360" style="width:100%;max-width:680px;background:#141824;"></canvas>
+<div class="wk-drag-hint">✋ Kéo trực tiếp vạch ngưỡng N (cam) sang trái/phải hoặc mép dải ε (xanh ngọc) lên/xuống ngay trên đồ thị</div>
+                    <div id="wk-cauchy-presets"></div>
+                    <div id="wk-cauchy-challenge"></div>
                 </div>
                 <div class="controls-panel">
                     <div class="control-group">
@@ -285,5 +288,114 @@
 <script src="../js/site-nav-data.js" data-site-nav="data"></script>
 <script src="../js/site-nav.js" data-site-nav="boot"></script>
 <script src="../js/interactive-kit.js" data-site-nav="kit"></script>
+<script data-wk-upgrade="wave1b">
+(function () {
+  if (!window.WiredKit) return;
+  var canvas = document.getElementById("cauchyCanvas");
+  var epsEl = document.getElementById("epsSlider");
+  var nEl = document.getElementById("nThreshSlider");
+  var seqEl = document.getElementById("seqType");
+  if (!canvas || !epsEl || !nEl) return;
+
+  var W = canvas.width, H = canvas.height;
+  var padL = 52, padR = 24, padT = 26, padB = 38;
+  var maxN = 30;
+  function nToX(n) { return padL + ((n - 1) / (maxN - 1)) * (W - padL - padR); }
+  function xToN(px) { return Math.max(2, Math.min(maxN - 2, Math.round(1 + ((px - padL) / (W - padL - padR)) * (maxN - 1)))); }
+  function yToPx(val) { return H / 2 - val * 110; }
+  function pxToEps(py) { return Math.max(0.05, Math.min(0.8, Math.round(Math.abs(H / 2 - py) / 110 * 100) / 100)); }
+
+  function checkCauchyCondition() {
+    var N = parseInt(nEl.value, 10) || 10;
+    var eps = parseFloat(epsEl.value) || 0.2;
+    if (typeof getSeq !== "function") return false;
+    var vals = [];
+    for (var k = N; k <= maxN; k++) vals.push(getSeq(k));
+    var maxDiff = 0;
+    for (var i = 0; i < vals.length; i++) {
+      for (var j = i + 1; j < vals.length; j++) {
+        var d = Math.abs(vals[i] - vals[j]);
+        if (d > maxDiff) maxDiff = d;
+      }
+    }
+    return { ok: maxDiff < eps, maxDiff: maxDiff, N: N, eps: eps };
+  }
+
+  var challenge = WiredKit.createChallenge(document.getElementById("wk-cauchy-challenge"), {
+    id: "cauchy_sequences_bolzano",
+    challenges: [
+      {
+        title: "Tìm ngưỡng N cho dải Cauchy hẹp (ε ≤ 0.15)",
+        prompt: "Kéo mép ε xuống ≤ 0.15 rồi kéo vạch N sang phải sao cho mọi cặp số hạng n, m ≥ N đều thoả mãn |x_m − x_n| < ε.",
+        hint: "Với dãy 1/n, khi ε = 0.15 ta cần kéo N lên khoảng 10–14 để đuôi dãy nằm gọn trong dải.",
+        insight: "Tiêu chuẩn Cauchy cho phép kiểm tra sự hội tụ chỉ bằng khoảng cách nội tại giữa các số hạng mà không cần biết trước giới hạn L.",
+        check: function () {
+          var st = checkCauchyCondition();
+          return {
+            passed: st.eps <= 0.15 && st.ok,
+            progress: "ε=" + st.eps.toFixed(2) + ", N=" + st.N + ", max|xₘ−xₙ|=" + st.maxDiff.toFixed(3)
+          };
+        }
+      }
+    ]
+  });
+
+  var dragCtrl = null;
+  function drawHandles() {
+    var ctx = canvas.getContext("2d");
+    var N = parseInt(nEl.value, 10) || 10;
+    var eps = parseFloat(epsEl.value) || 0.2;
+    var act = dragCtrl ? dragCtrl.getActiveId() : null;
+    WiredKit.drawHandle(ctx, nToX(N), H - padB, { color: "#c0652d", active: act === "N", label: "N=" + N });
+    WiredKit.drawHandle(ctx, W - padR - 46, yToPx(eps), { color: "#1aa3a1", active: act === "eps", label: "ε=" + eps.toFixed(2) });
+    if (challenge) challenge.evaluate();
+  }
+
+  if (typeof drawCauchy === "function") {
+    var origDraw = drawCauchy;
+    drawCauchy = function () {
+      origDraw();
+      drawHandles();
+    };
+  }
+
+  dragCtrl = WiredKit.makeDraggable(canvas, {
+    getHandles: function () {
+      var N = parseInt(nEl.value, 10) || 10;
+      var eps = parseFloat(epsEl.value) || 0.2;
+      return [
+        { id: "N", x: nToX(N), y: H - padB },
+        { id: "eps", x: W - padR - 46, y: yToPx(eps) }
+      ];
+    },
+    onDrag: function (h, pos) {
+      if (h.id === "N") {
+        nEl.value = String(xToN(pos.x));
+        nEl.dispatchEvent(new Event("input", { bubbles: true }));
+      } else {
+        epsEl.value = String(pxToEps(pos.y));
+        epsEl.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      if (typeof drawCauchy === "function") drawCauchy();
+    }
+  });
+
+  if (seqEl) {
+    var opts = Array.prototype.slice.call(seqEl.options);
+    WiredKit.createPresets(document.getElementById("wk-cauchy-presets"), opts.map(function (o) {
+      return {
+        label: o.textContent.trim().slice(0, 26),
+        apply: function () {
+          seqEl.value = o.value;
+          seqEl.dispatchEvent(new Event("change", { bubbles: true }));
+          if (typeof drawCauchy === "function") drawCauchy();
+        }
+      };
+    }));
+  }
+
+  setTimeout(function () { if (typeof drawCauchy === "function") drawCauchy(); }, 180);
+})();
+</script>
 </body>
 </html>

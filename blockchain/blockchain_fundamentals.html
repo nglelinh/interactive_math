@@ -915,6 +915,9 @@
   <div class="content-layout">
     <div class="visualization-area">
       <svg id="bc-lab-svg" viewBox="0 0 660 190" width="100%" style="background:#141824;border-radius:10px;"></svg>
+<div class="wk-drag-hint">✋ Thử sửa dữ liệu Khối #1 để thấy dây chuyền hàm băm đứt gãy tức thì sang Khối #2</div>
+                <div id="wk-bc-presets"></div>
+                <div id="wk-bc-challenge"></div>
     </div>
     <div class="controls-panel">
       <div class="control-group">
@@ -997,5 +1000,60 @@
 <script src="../js/site-nav-data.js" data-site-nav="data"></script>
 <script src="../js/site-nav.js" data-site-nav="boot"></script>
 <script src="../js/interactive-kit.js" data-site-nav="kit"></script>
+<script data-wk-upgrade="wave1b">
+(function () {
+  if (!window.WiredKit) return;
+  var inp = document.getElementById("bc-d1");
+  var hostP = document.getElementById("wk-bc-presets");
+  var hostC = document.getElementById("wk-bc-challenge");
+  if (!inp || !hostP || !hostC) return;
+
+  var origVal = inp.value || "Alice -> Bob: 5 BTC";
+  var tamperedOnce = false;
+
+  var challenge = WiredKit.createChallenge(hostC, {
+    id: "blockchain_fundamentals",
+    challenges: [
+      {
+        title: "Phát hiện giả mạo dây chuyền (Tamper Detection)",
+        prompt: "Thay đổi nội dung giao dịch của Khối #1 (hoặc bấm kịch bản 'Giả mạo Khối #1') để quan sát liên kết hash sang Khối #2 bị phá vỡ.",
+        hint: "Chỉ cần sửa 1 ký tự trong ô dữ liệu Khối #1, mã băm của Khối #1 đổi hoàn toàn khiến prevHash của Khối #2 không còn khớp.",
+        insight: "Tính bất biến của Blockchain đến từ liên kết mật mã nối đuôi: sửa 1 khối cũ buộc phải đào lại toàn bộ các khối sau nó.",
+        check: function () {
+          var isTampered = inp.value.trim() !== origVal.trim();
+          if (isTampered) tamperedOnce = true;
+          return { passed: isTampered, progress: isTampered ? "Chuỗi phát hiện giả mạo!" : "Chuỗi đang nguyên vẹn" };
+        }
+      },
+      {
+        title: "Khôi phục tính toàn vẹn của chuỗi",
+        prompt: "Sau khi giả mạo, hãy khôi phục dữ liệu Khối #1 về trạng thái hợp lệ ban đầu.",
+        hint: "Bấm nút kịch bản 'Khôi phục chuỗi hợp lệ' ở trên.",
+        insight: "Mọi nút trong mạng chỉ cần kiểm tra khớp chuỗi hash để xác minh toàn vẹn trong thời gian tuyến tính O(n).",
+        check: function () {
+          var restored = tamperedOnce && inp.value.trim() === origVal.trim();
+          return { passed: restored, progress: restored ? "Đã khôi phục hợp lệ" : "Hãy thử giả mạo rồi khôi phục" };
+        }
+      }
+    ]
+  });
+
+  function setTx(text) {
+    inp.value = text;
+    inp.dispatchEvent(new Event("input", { bubbles: true }));
+    if (challenge) challenge.evaluate();
+  }
+
+  inp.addEventListener("input", function () {
+    if (challenge) challenge.evaluate();
+  });
+
+  WiredKit.createPresets(hostP, [
+    { label: "Chuỗi hợp lệ ban đầu", apply: function () { setTx(origVal); } },
+    { label: "Giả mạo Khối #1 (+999 BTC)", apply: function () { setTx("Alice -> Bob: 999 BTC (Sửa!)"); } },
+    { label: "Đổi chỉ 1 ký tự", apply: function () { setTx(origVal + "."); } }
+  ]);
+})();
+</script>
 </body>
 </html>
