@@ -241,6 +241,7 @@
         activeHandle = hit;
         canvas.style.cursor = "grabbing";
         try { canvas.setPointerCapture(evt.pointerId); } catch (_) {}
+        if (global.WiredSound) global.WiredSound.dragDetent(0.5);
         if (typeof config.onDragStart === "function") config.onDragStart(hit, pos, evt);
         if (typeof config.onDrag === "function") config.onDrag(hit, pos, evt);
         evt.preventDefault();
@@ -363,6 +364,7 @@
     function setStep(idx, silent) {
       current = Math.max(0, Math.min(total - 1, idx));
       updateUI();
+      if (!silent && global.WiredSound) global.WiredSound.tick(current, total);
       if (!silent && typeof config.onStep === "function") {
         config.onStep(current);
       }
@@ -523,6 +525,7 @@
         markSolved(currentKey());
         box.classList.add("is-passed");
         if (ch.insight) insightEl.style.display = "block";
+        if (global.WiredSound) global.WiredSound.success();
         notify("Đạt thử thách: " + (ch.title || "Hoàn thành!"));
       }
       if (ok) {
@@ -586,6 +589,7 @@
       b.textContent = p.label;
       b.addEventListener("click", function () {
         buttons.forEach(function (btn, j) { btn.classList.toggle("is-active", j === i); });
+        if (global.WiredSound) global.WiredSound.click();
         if (typeof p.apply === "function") p.apply();
       });
       wrap.appendChild(b);
@@ -749,14 +753,20 @@
     btnShare.textContent = "🔗 Chia sẻ trạng thái";
     btnShare.addEventListener("click", shareState);
 
+    var btnSound = el("button", "wk-btn wk-btn-mini", { type: "button", title: "Bật/tắt hiệu ứng âm thanh (phím M)" });
+    btnSound.textContent = "🔊 Âm thanh (M)";
+    btnSound.addEventListener("click", function () { if (global.WiredSound) global.WiredSound.toggle(); });
+    if (global.WiredSound) global.WiredSound.registerToggleButton(btnSound);
+
     var btnKeys = el("button", "wk-btn wk-btn-mini", { type: "button", title: "Xem phím tắt hỗ trợ" });
     btnKeys.textContent = "⌨ Phím tắt";
     btnKeys.addEventListener("click", function () {
-      notify("Phím tắt: Space = Chạy/Dừng · R = Đặt lại · ← / → = Lùi/Tiến bước thuật toán");
+      notify("Phím tắt: Space = Chạy/Dừng · R = Đặt lại · M = Bật/tắt âm thanh · ← / → = Tua bước");
     });
 
     bar.appendChild(btnReset);
     bar.appendChild(btnShare);
+    bar.appendChild(btnSound);
     bar.appendChild(btnKeys);
 
     var target = document.querySelector(".wired-right-panel") ||
@@ -772,7 +782,9 @@
     document.addEventListener("keydown", function (evt) {
       if (evt.metaKey || evt.ctrlKey || evt.altKey) return;
       if (isTypingTarget(evt.target)) return;
-      if (evt.key === "r" || evt.key === "R") {
+      if (evt.key === "m" || evt.key === "M") {
+        if (global.WiredSound) { evt.preventDefault(); global.WiredSound.toggle(); }
+      } else if (evt.key === "r" || evt.key === "R") {
         evt.preventDefault();
         resetPage();
       } else if (evt.code === "Space" && evt.target.tagName !== "BUTTON") {
@@ -876,9 +888,11 @@
     }
 
     btnIn.addEventListener("click", function () {
+      if (global.WiredSound) global.WiredSound.zoom(1);
       zoomAt(1.25, frame.clientWidth / 2, frame.clientHeight / 2);
     });
     btnOut.addEventListener("click", function () {
+      if (global.WiredSound) global.WiredSound.zoom(-1);
       zoomAt(0.8, frame.clientWidth / 2, frame.clientHeight / 2);
     });
     btnReset.addEventListener("click", resetCamera);
@@ -1180,7 +1194,7 @@
     if (chList.length > 0) {
       challenge = createChallenge(challengeHost, { id: config.id, challenges: chList });
       if (primaryEl) {
-        primaryEl.addEventListener("input", function () { challenge.evaluate(); });
+        primaryEl.addEventListener("input", function () { if (global.WiredSound) { var v = parseFloat(primaryEl.value); if (isFinite(v)) global.WiredSound.sonify(v, bounds.min, bounds.max); } challenge.evaluate(); });
         primaryEl.addEventListener("change", function () { challenge.evaluate(); });
       }
       if (selectEl) {
@@ -1192,7 +1206,7 @@
   }
 
   var WiredKit = {
-    version: "1.2.0",
+    version: "1.3.0",
     attachStageCamera: attachStageCamera,
     mountAutoLab: mountAutoLab,
     setupHiDPI: setupHiDPI,
