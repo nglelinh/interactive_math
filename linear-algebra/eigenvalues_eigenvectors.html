@@ -1007,6 +1007,7 @@
       vTest.x = m.x;
       vTest.y = m.y;
       if (typeof drawEigen === "function") drawEigen();
+      if (window.WiredSound) { var _al = evalAlignment(); if (_al.deg < 5) WiredSound.chord([329.63, 440, 659.25], 0.22); else WiredSound.sonify(90 - _al.deg, 0, 90, { minGapMs: 90 }); }
     }
   });
 

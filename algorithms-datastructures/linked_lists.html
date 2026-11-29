@@ -1388,6 +1388,7 @@ public:
         '<span style="font-family:var(--wired-mono);font-weight:700;color:#18213d;margin:14px 6px 0;">' + arrow + '</span>';
       listBox.appendChild(wrap);
     });
+    if (window.WiredSound && idx === steps.length - 1) WiredSound.chord([392, 523.25, 659.25], 0.24);
     if (challenge) challenge.evaluate();
   }
 

@@ -1285,6 +1285,7 @@ window.MathJax = {
       if (h.id === "P") pPt = snapped;
       else qPt = snapped;
       if (typeof drawCurve === "function") drawCurve();
+      if (window.WiredSound) { var _r = sumPQ(); if (_r && isFinite(_r.x)) WiredSound.sonify(_r.x, -4, 4, { minGapMs: 95 }); }
     }
   });
 

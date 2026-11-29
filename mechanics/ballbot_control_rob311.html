@@ -332,6 +332,7 @@
     bb.omega += dir * 1.15;
     kickedOnce = true;
     impulseFlash = { ttl: 24, dir: dir };
+    if (window.WiredSound) WiredSound.impulse(0.85);
     WiredKit.notify("Đã tác dụng xung nhiễu " + (dir > 0 ? "sang phải →" : "← sang trái") + " lên thân Ballbot!");
   });
 

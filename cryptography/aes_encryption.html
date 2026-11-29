@@ -1263,6 +1263,7 @@ window.MathJax = {
       html += '<text x="' + (x + 41) + '" y="' + (y + 21) + '" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">0x' + valHex + '</text>';
     }
     svg.innerHTML = html;
+    if (window.WiredSound && idx > 0) WiredSound.impulse(Math.min(1, r.pct / 55));
     if (challenge) challenge.evaluate();
   }
 

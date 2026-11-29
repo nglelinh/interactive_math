@@ -615,6 +615,7 @@ window.MathJax = {
       points[h.idx].x = Math.max(0.2, Math.min(9.8, g.x));
       points[h.idx].y = Math.max(0.2, Math.min(9.8, g.y));
       refreshAll();
+      if (window.WiredSound && typeof bestFitLine !== "undefined" && bestFitLine) WiredSound.sonify(bestFitLine.r2 || 0, 0, 1, { minGapMs: 90 });
     }
   });
 

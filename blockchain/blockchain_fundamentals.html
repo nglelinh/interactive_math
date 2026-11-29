@@ -1050,6 +1050,7 @@ window.MathJax = {
   }
 
   inp.addEventListener("input", function () {
+    if (window.WiredSound) { if (inp.value.trim() !== origVal.trim()) WiredSound.error(); else WiredSound.chord([392, 523.25, 659.25], 0.22); }
     if (challenge) challenge.evaluate();
   });
 

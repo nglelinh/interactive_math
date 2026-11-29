@@ -1088,6 +1088,7 @@ window.MathJax = {
     ctx.font = "600 13px 'JetBrains Mono', monospace";
     ctx.fillText("Max Z = " + sc.c1 + "x₁ + " + sc.c2 + "x₂  |  Hiện tại: (" + pt.x + ", " + pt.y + ") → Z = " + Z, 18, 22);
 
+    if (window.WiredSound) WiredSound.sonify(Z, 0, 20, { minGapMs: 80 });
     if (challenge) challenge.evaluate();
   }
 

@@ -374,6 +374,7 @@
         epsEl.dispatchEvent(new Event("input", { bubbles: true }));
       }
       if (typeof drawCauchy === "function") drawCauchy();
+      if (window.WiredSound) { var _st = checkCauchyCondition(); WiredSound.sonify(Math.max(0, 1 - _st.maxDiff), 0, 1, { minGapMs: 100 }); }
     }
   });
 

@@ -1351,6 +1351,7 @@ void cocktailSort(int arr[], int n) {
     var sEl = document.getElementById("swapsCount");
     if (cEl) cEl.textContent = String(snap.comparisons);
     if (sEl) sEl.textContent = String(snap.swaps);
+    if (window.WiredSound && snap.comparing && snap.comparing.length) { WiredSound.sonify(snap.arr[snap.comparing[0]] || 50, 0, 100); }
     if (challenge) challenge.evaluate();
   }
 

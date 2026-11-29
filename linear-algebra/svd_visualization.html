@@ -1227,6 +1227,7 @@
         document.getElementById("a22").value = m.y;
       }
       if (typeof updateMatrix === "function") updateMatrix();
+      if (window.WiredSound && typeof svd !== "undefined" && svd.Sigma) { var _s2 = Math.abs(svd.Sigma[1]); if (_s2 < 0.18) WiredSound.error(); else WiredSound.sonify(_s2, 0, 4, { minGapMs: 95 }); }
     },
     onHover: function () {
       if (typeof draw === "function") draw();
