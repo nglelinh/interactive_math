@@ -192,6 +192,21 @@
 <body>
     <div class="container">
         <h1>✍️ Digital Signatures</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Làm sao chứng minh một tệp phần mềm hay giao dịch ngân hàng đúng là do chủ nhân ký mà không thể chối bỏ?</h3>
+    <p>Chữ ký số đảo ngược vai trò của khóa trong mã hóa bất đối xứng: người gửi băm tài liệu rồi ký bằng <strong>khóa bí mật</strong>; mọi người đều kiểm chứng được bằng <strong>khóa công khai</strong> để bảo đảm cả tính xác thực lẫn toàn vẹn dữ liệu.</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="hash_functions_demo.html">Hàm băm mật mã</a> → <strong>Trọng tâm: Chữ ký số (RSA-PSS / ECDSA) & Xác thực toàn vẹn</strong> → Mở rộng: <a href="quantum_cryptography.html">Mật mã Lượng tử (BB84)</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Quy trình Ký và Kiểm chứng</h3>
+    <p>1. Ký: $s = H(m)^d \bmod n$ (chỉ người giữ khóa bí mật $d$ tính được).<br>2. Kiểm chứng: tính $v = s^e \bmod n$ và so sánh $v \stackrel{?}{=} H(m)$ — sửa 1 ký tự trong $m$ làm $H(m)$ đổi ngay lập tức!</p>
+  </div>
+</section>
+
         <div style="text-align: center; color: #cbd5e0; font-size: 1.2em; margin-bottom: 30px;">
             Authentication, integrity, and non-repudiation through mathematical signatures
         </div>

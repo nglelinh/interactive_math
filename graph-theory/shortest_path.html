@@ -184,9 +184,21 @@
         <a href="index.html" class="back-link">← Quay lại Graph Theory Hub</a>
         
         <h1>🎯 Shortest Path Algorithms</h1>
-<div class="theory-box vi-pedagogical-guide" lang="vi">
-  <strong>🎯 Tóm tắt nhanh &amp; Dự đoán → Thử nghiệm (Đường đi ngắn nhất (Dijkstra / Bellman-Ford)):</strong> Quan sát cách hàng đợi ưu tiên chọn đỉnh gần nhất ở mỗi bước và dự đoán khi nào cạnh trọng số âm làm sai kết quả của Dijkstra.
-</div>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Google Maps tìm tuyến đường nhanh nhất giữa hàng triệu ngã tư trong vài mili-giây</h3>
+    <p>Thuật toán Dijkstra tham lam luôn chốt đỉnh chưa thăm có khoảng cách nhỏ nhất hiện tại. Nhờ hàng đợi ưu tiên (Min-Heap), độ phức tạp chỉ còn $O((V+E)\log V)$ — nhưng hãy cẩn thận: chỉ 1 cạnh trọng số âm là Dijkstra có thể sai!</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="graph_traversal.html">BFS & DFS</a> → <strong>Trọng tâm: Đường đi ngắn nhất (Dijkstra, Bellman–Ford & A*)</strong> → Mở rộng: <a href="network_flow.html">Luồng cực đại</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Phản ví dụ cạnh âm làm hỏng Dijkstra</h3>
+    <p>1. Đồ thị $A\xrightarrow{2}B$, $A\xrightarrow{5}C$, $C\xrightarrow{-4}B$: Dijkstra chốt $B$ trước với $d(B)=2$, bỏ lỡ đường $A\to C\to B$ có tổng chỉ $5-4=1$!<br>2. Khi có trọng số âm, phải dùng Bellman–Ford ($O(VE)$).</p>
+  </div>
+</section>
+
 
         
         <div class="info-panel">

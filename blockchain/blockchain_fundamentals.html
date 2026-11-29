@@ -370,6 +370,21 @@
 <body>
     <div class="container">
         <h1>⛓️ Blockchain Fundamentals</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Làm sao một sổ cái công khai không có ngân hàng trung ương vẫn chống được sửa đổi lịch sử?</h3>
+    <p>Mỗi khối giao dịch chứa mã băm (`prevHash`) của khối liền trước tạo thành chuỗi liên kết mật mã. Nếu kẻ gian sửa 1 giao dịch ở Block #1, mã băm Block #1 đổi kéo theo toàn bộ các khối phía sau bị đứt liên kết ngay lập tức!</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="../cryptography/hash_functions_demo.html">Hàm băm mật mã</a> → <strong>Trọng tâm: Cấu trúc chuỗi khối, Cây Merkle & Proof-of-Work</strong> → Mở rộng: <a href="smart_contracts_consensus.html">Đồng thuận & Smart Contracts</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Độ khó đào khối (Proof-of-Work)</h3>
+    <p>1. Nếu yêu cầu mã băm bắt đầu bằng $k = 4$ chữ số hex `0` (`0000...`, tức $16$ bit đầu bằng 0), xác suất 1 lần thử thành công là $2^{-16} = 1/65{,}536$.<br>2. Trung bình thợ đào phải thử $65{,}536$ giá trị `nonce` khác nhau mới tìm ra khối hợp lệ.</p>
+  </div>
+</section>
+
         
         <div class="intro">
             <h2>What is a Blockchain?</h2>

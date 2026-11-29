@@ -230,6 +230,21 @@
 <body>
     <div class="container">
         <h1>🔐 AES Encryption</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Sau khi bắt tay bằng khóa công khai, toàn bộ lưu lượng HTTPS được mã hóa tốc độ cao bằng AES</h3>
+    <p>AES (Rijndael) biến khối dữ liệu 128-bit thành ma trận $4\times 4$ byte và lặp qua 10–14 vòng gồm 4 phép biến đổi: <strong>SubBytes</strong> (hỗn loạn phi tuyến), <strong>ShiftRows</strong> &amp; <strong>MixColumns</strong> (khuếch tán) và <strong>AddRoundKey</strong> (trộn khóa).</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="elliptic_curve_crypto.html">Mật mã ECC</a> → <strong>Trọng tâm: Mã hóa khối đối xứng AES-128/256 & 4 bước vòng lặp</strong> → Mở rộng: <a href="hash_functions_demo.html">Hàm băm mật mã</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Phép dịch vòng ShiftRows trên hàng $r$</h3>
+    <p>1. Hàng 0 giữ nguyên; hàng 1 dịch trái 1 ô; hàng 2 dịch trái 2 ô; hàng 3 dịch trái 3 ô.<br>2. Chỉ sau 2 vòng kết hợp MixColumns, thay đổi 1 byte đầu vào đã lan tỏa ra toàn bộ cả 16 byte của khối!</p>
+  </div>
+</section>
+
         <div style="text-align: center; color: #cbd5e0; font-size: 1.2em; margin-bottom: 30px;">
             Advanced Encryption Standard - Symmetric key cryptography
         </div>

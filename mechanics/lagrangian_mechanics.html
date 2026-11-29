@@ -18,6 +18,21 @@
     <div class="container">
         <h1>Cơ học Lagrange &amp; Nguyên lý Tác dụng Cực tiểu</h1>
 
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Tự nhiên luôn 'tiết kiệm' — chọn đúng quỹ đạo làm cực tiểu hóa Tác dụng $S$</h3>
+    <p>Thay vì vẽ hàng loạt vector lực ràng buộc dễ nhầm lẫn, Cơ học Lagrange chỉ cần viết năng lượng vô hướng $L = T - V$ và giải phương trình Euler–Lagrange. Phương pháp này là nền tảng cho cả điều khiển robot hiện đại lẫn vật lý lý thuyết!</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="rigid_body_mechanics.html">Cơ học Vật rắn</a> → <strong>Trọng tâm: Hàm Lagrange $L = T - V$, Euler–Lagrange & Định lý Noether</strong> → Mở rộng: <a href="hamiltonian_mechanics.html">Cơ học Hamilton</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Suy ra $F = ma$ từ $L = \frac{1}{2}m\dot{x}^2 - V(x)$</h3>
+    <p>1. $\frac{\partial L}{\partial \dot{x}} = m\dot{x} \implies \frac{d}{dt}\left(\frac{\partial L}{\partial \dot{x}}\right) = m\ddot{x}$.<br>2. $\frac{\partial L}{\partial x} = -V'(x) = F(x) \implies m\ddot{x} - F(x) = 0 \iff F = ma$!</p>
+  </div>
+</section>
+
+
         <div class="lesson-nav">
             <button type="button" class="nav-button active" onclick="switchTab('pendulum', this)">1. Con lắc &amp; Không gian pha</button>
             <button type="button" class="nav-button" onclick="switchTab('action', this)">2. Nguyên lý Tác dụng Cực tiểu</button>

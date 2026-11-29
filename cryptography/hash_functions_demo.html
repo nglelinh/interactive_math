@@ -172,6 +172,21 @@
 <body>
     <div class="container">
         <h1>🧮 Hash Functions & SHA</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Dấu vân tay số — chỉ đổi một dấu phẩy trong hợp đồng 100 trang, mã băm biến dạng hoàn toàn!</h3>
+    <p>Hàm băm mật mã (SHA-256) nén dữ liệu bất kỳ thành chuỗi bit cố định thỏa 3 tính chất sắt đá: một chiều (preimage resistance), kháng đụng độ (collision resistance) và <strong>hiệu ứng tuyết lở</strong> (sửa 1 bit đổi ~50% bit đầu ra).</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="aes_encryption.html">Mã hóa AES</a> → <strong>Trọng tâm: Hàm băm mật mã (SHA-256) & Hiệu ứng Tuyết lở</strong> → Mở rộng: <a href="digital_signatures.html">Chữ ký số</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Nghịch lý sinh nhật & độ khó tìm đụng độ (Collision)</h3>
+    <p>1. Với hàm băm $n = 256$ bit, không gian đầu ra là $2^{256}$.<br>2. Theo nghịch lý sinh nhật, cần xấp xỉ $2^{n/2} = 2^{128} \approx 3{,}4 \times 10^{38}$ phép thử để có 50% cơ hội gặp đụng độ — bất khả thi về mặt vật lý!</p>
+  </div>
+</section>
+
         <div style="text-align: center; color: #bae6fd; font-size: 1.2em; margin-bottom: 30px;">
             Cryptographic hash functions: the foundation of digital integrity and blockchain technology
         </div>

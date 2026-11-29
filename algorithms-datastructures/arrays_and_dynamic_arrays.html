@@ -317,6 +317,21 @@
 <body>
     <div class="container">
         <h1>📊 Arrays & Dynamic Arrays</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Tại sao `push_back` của mảng động tốn $O(1)$ trung bình dù thỉnh thoảng phải copy toàn bộ mảng?</h3>
+    <p>Khi mảng động đầy, nó cấp phát vùng nhớ mới <strong>gấp đôi</strong> kích thước cũ và chép toàn bộ phần tử sang. Nhờ tăng gấp đôi theo lũy thừa 2, tổng chi phí sao chép cho $n$ lần thêm chỉ là $1 + 2 + 4 + \dots + n < 2n$, nên chi phí khấu hao (amortized) vẫn là $O(1)$!</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> <strong>Trọng tâm: Mảng tĩnh, Mảng động ($O(1)$ khấu hao), Two Pointers & Sliding Window</strong> → Mở rộng: <a href="linked_lists.html">Danh sách Liên kết</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Chi phí khấu hao sau $n = 8$ lần `append`</h3>
+    <p>1. Các lần mở rộng kích thước xảy ra tại $1\to 2\to 4\to 8$: tổng số phép copy $= 1 + 2 + 4 = 7$.<br>2. Cộng 8 phép ghi trực tiếp $= 15$ thao tác cho 8 phần tử ⇒ trung bình chỉ $1{,}875 = O(1)$ thao tác/phần tử!</p>
+  </div>
+</section>
+
         
         <div class="lesson-nav">
             <button class="nav-button active" onclick="showSection('overview')">🎯 Overview</button>

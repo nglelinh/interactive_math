@@ -198,6 +198,21 @@
 <body>
     <div class="container">
         <h1>🌸 Bloom Filter - Bộ Lọc Xác Suất</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Trình duyệt kiểm tra 1 tỷ URL độc hại chỉ trong vài megabyte RAM bằng cách nào?</h3>
+    <p>Lưu toàn bộ danh sách URL cần hàng chục GB. <strong>Bloom Filter</strong> dùng một mảng bit nhỏ cùng $k$ hàm băm: nếu trả lời 'KHÔNG' thì chắc chắn 100% không có; nếu trả lời 'CÓ' thì chỉ có một tỷ lệ dương tính giả rất nhỏ kiểm soát được!</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="bubble_sort_visualization.html">Bubble Sort</a> → <strong>Trọng tâm: Cấu trúc xác suất Bloom Filter & tỷ lệ dương tính giả</strong> → Mở rộng: <a href="drunken_bishop.html">Drunken Bishop (SSH)</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Xác suất dương tính giả với $m = 16$ bit, $k = 3$ hàm băm, $n = 3$ phần tử</h3>
+    <p>1. Xác suất 1 bit vẫn bằng 0 sau khi chèn $n$ phần tử: $p_0 \approx e^{-kn/m} = e^{-9/16} \approx 0{,}570$.<br>2. Xác suất dương tính giả: $p_{\text{FP}} \approx (1 - p_0)^k = (0{,}430)^3 \approx 7{,}95\%$.</p>
+  </div>
+</section>
+
         
         <div class="section">
             <h2>📖 Bloom Filter là gì?</h2>

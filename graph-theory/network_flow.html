@@ -201,9 +201,21 @@
         <a href="index.html" class="back-link">← Quay lại Graph Theory Hub</a>
         
         <h1>🌊 Network Flow Problems - Interactive Exploration</h1>
-<div class="theory-box vi-pedagogical-guide" lang="vi">
-  <strong>🎯 Tóm tắt nhanh &amp; Dự đoán → Thử nghiệm (Luồng cực đại & Lát cắt cực tiểu (Max-Flow Min-Cut)):</strong> Theo dõi các đường tăng luồng (augmenting paths) trong mạng dư cho tới khi tổng luồng từ nguồn S tới đích T bằng đúng dung lượng lát cắt nhỏ nhất.
-</div>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Nút cổ chai lớn nhất quyết định toàn bộ băng thông mạng Internet</h3>
+    <p>Định lý Max-Flow Min-Cut của Ford–Fulkerson khẳng định tổng lượng dữ liệu tối đa truyền được từ nguồn $S$ đến đích $T$ bằng đúng dung lượng của lát cắt (cut) hẹp nhất chia tách $S$ và $T$ — đây chính là một dạng Đối ngẫu Quy hoạch Tuyến tính!</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="shortest_path.html">Đường đi ngắn nhất</a> → <strong>Trọng tâm: Luồng cực đại, Mạng dư (Residual Graph) & Lát cắt cực tiểu</strong> → Mở rộng: <a href="social_network_analysis.html">Phân tích Mạng xã hội</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Đường tăng luồng (Augmenting Path)</h3>
+    <p>1. Trên đường $S \xrightarrow{10} u \xrightarrow{4} v \xrightarrow{7} T$, nút cổ chai là $\min(10, 4, 7) = 4$.<br>2. Đẩy luồng $+4$ qua đường này làm dung lượng dư các cạnh còn $(6, 0, 3)$ và sinh cạnh ngược dung lượng $4$.</p>
+  </div>
+</section>
+
 
         
         <div class="content-grid">

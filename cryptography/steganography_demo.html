@@ -260,6 +260,21 @@
 <body>
     <div class="container">
         <h1>🖼️ Steganography: Hidden Messages in Images</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Mật mã giấu nội dung thông điệp — Steganography giấu luôn sự tồn tại của thông điệp!</h3>
+    <p>Trong kỹ thuật LSB (Least Significant Bit), ta thay thế bit ít trọng số nhất của từng kênh màu RGB (ví dụ `11001010` → `11001011`). Giá trị màu chỉ lệch $\pm 1/255$ — mắt người hoàn toàn không phân biệt nổi nhưng bức ảnh đang mang cả một văn bản bí mật bên trong!</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="quantum_cryptography.html">Mật mã Lượng tử</a> → <strong>Trọng tâm: Ẩn tin trong ảnh số (LSB Steganography)</strong> → Mở rộng: <a href="../blockchain/blockchain_fundamentals.html">Nền tảng Blockchain</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Dung lượng ẩn tin của ảnh màu $512\times 512$</h3>
+    <p>1. Mỗi pixel có 3 kênh RGB, ẩn 1 bit/kênh ⇒ chứa được $3$ bit/pixel.<br>2. Tổng dung lượng: $512 \times 512 \times 3 / 8 = 98{,}304$ byte ($\approx 96\,\text{KB}$ văn bản thuần!).</p>
+  </div>
+</section>
+
         
         <div class="intro">
             <h2>What is Steganography?</h2>

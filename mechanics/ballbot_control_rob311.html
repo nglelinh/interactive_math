@@ -18,6 +18,21 @@
     <div class="container">
         <h1>Ballbot: Tự giữ thăng bằng trên bóng rổ (U-M ROB 311)</h1>
 
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Giữ thăng bằng chiếc chổi trên lòng bàn tay — và phiên bản robot 3 bánh omni trên quả bóng rổ!</h3>
+    <p>Ballbot của môn ROB 311 (University of Michigan) hội tụ trọn vẹn cơ học Lagrange, động cơ–hộp số, lọc nhiễu IMU và điều khiển phản hồi PID: để không ngã về bên phải, robot phải chủ động lăn quả bóng <em>đuổi theo</em> về bên phải!</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="lagrangian_mechanics.html">Cơ học Lagrange</a> → <strong>Trọng tâm: Mô hình hóa, cảm biến & điều khiển cân bằng Ballbot (U-M ROB 311)</strong> → Mở rộng: <a href="../optimization/gradient_descent_illustration.html">Tối ưu hóa & Điều khiển</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Vai trò của $K_p$ và $K_d$ khi robot nghiêng $\theta = 0{,}1\,\text{rad}$</h3>
+    <p>1. Với $K_p = 55, K_d = 14$ khi đang nghiêng $\theta = 0{,}1\,\text{rad},\; \dot{\theta} = 0{,}5\,\text{rad/s}$: mô-men phục hồi $u = 55(0{,}1) + 14(0{,}5) = 5{,}5 + 7{,}0 = 12{,}5$.<br>2. Nếu đặt $K_d = 0$, robot không có giảm chấn nên sẽ lắc qua lắc lại rồi ngã đổ!</p>
+  </div>
+</section>
+
+
         <div class="lesson-nav">
             <button type="button" class="nav-button active" onclick="switchTab('sim', this)">1. Phòng thí nghiệm Điều khiển Ballbot</button>
             <button type="button" class="nav-button" onclick="switchTab('rob311', this)">2. Lộ trình U-M ROB 311 (22 bài giảng)</button>

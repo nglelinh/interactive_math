@@ -162,9 +162,21 @@
         <a href="index.html" class="back-link">← Quay lại Graph Theory Hub</a>
         
         <h1>🗺️ Graph Traversal Algorithms - Interactive Exploration</h1>
-<div class="theory-box vi-pedagogical-guide" lang="vi">
-  <strong>🎯 Tóm tắt nhanh &amp; Dự đoán → Thử nghiệm (Duyệt đồ thị BFS & DFS):</strong> So sánh trực tiếp thứ tự thăm đỉnh của BFS (hàng đợi — tìm đường ngắn nhất theo số cạnh) và DFS (ngăn xếp/đệ quy — đi sâu theo nhánh).
-</div>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Tìm đường ra khỏi mê cung bằng sợi chỉ (DFS) hay bằng làn sóng nước (BFS)?</h3>
+    <p>BFS loang đều theo từng lớp khoảng cách bằng hàng đợi (Queue) nên luôn tìm ra đường ít bước nhất trên đồ thị không trọng số. DFS đi sâu hết một nhánh bằng ngăn xếp (Stack) — lý tưởng để phát hiện chu trình và sắp xếp topo.</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="graph_fundamentals.html">Nền tảng Đồ thị</a> → <strong>Trọng tâm: Duyệt đồ thị BFS (Queue) vs DFS (Stack) — $O(V + E)$</strong> → Mở rộng: <a href="shortest_path.html">Đường đi ngắn nhất</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Thứ tự duyệt từ đỉnh $A$ trên cây nhị phân $A\to(B,C),\; B\to(D,E)$</h3>
+    <p>1. BFS (theo từng tầng): $A \to B \to C \to D \to E$.<br>2. DFS (đi sâu nhánh trái trước): $A \to B \to D \to E \to C$.</p>
+  </div>
+</section>
+
 
         
         <div class="content-grid">

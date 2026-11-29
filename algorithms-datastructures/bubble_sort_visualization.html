@@ -364,6 +364,21 @@
 <body>
     <div class="container">
         <h1>📊 Bubble Sort Algorithm</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Bọt khí nổi lên mặt nước — bài học đầu tiên về độ phức tạp $O(n^2)$</h3>
+    <p>Bubble Sort so sánh từng cặp phần tử kề nhau và hoán đổi nếu sai thứ tự; sau mỗi lượt duyệt, phần tử lớn nhất 'nổi' về đúng cuối mảng. Dù chậm ($O(n^2)$) với dữ liệu lớn, nó giúp hiểu rõ số phép so sánh, tính ổn định (stability) và điều kiện dừng sớm $O(n)$.</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="stacks_and_queues.html">Stack & Queue</a> → <strong>Trọng tâm: Bubble Sort, tính ổn định & phân tích $O(n^2)$</strong> → Mở rộng: <a href="bloom_filter.html">Bloom Filter</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Số cặp so sánh tối đa với mảng $n = 10$ phần tử</h3>
+    <p>1. Tổng số phép so sánh trường hợp xấu nhất (mảng ngược): $\frac{n(n-1)}{2} = \frac{10 \times 9}{2} = 45$.<br>2. Nếu mảng đã có thứ tự sẵn và bật cờ `swapped`, thuật toán dừng ngay sau lượt đầu ($9$ phép so sánh = $O(n)$).</p>
+  </div>
+</section>
+
         
         <div class="lesson-nav">
             <button class="nav-button active" onclick="showSection('overview')">🎯 Overview</button>

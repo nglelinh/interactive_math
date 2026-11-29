@@ -18,6 +18,21 @@
     <div class="container">
         <h1>Động lực học Phi tuyến, Hỗn loạn &amp; Điểm hút Lorenz</h1>
 
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Tại sao dự báo thời tiết chỉ chính xác trong khoảng 1–2 tuần dù siêu máy tính cực mạnh?</h3>
+    <p>Năm 1963, Edward Lorenz làm tròn dữ liệu đầu vào từ $0{,}506127$ thành $0{,}506$ rồi chạy lại mô phỏng khí quyển — kết quả thời tiết hoàn toàn đảo lộn! Đó là bản chất của <strong>hỗn loạn tất định</strong>: không có ngẫu nhiên nhưng sai số nhỏ nhân lên theo hàm mũ.</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="hamiltonian_mechanics.html">Cơ học Hamilton</a> → <strong>Trọng tâm: Động lực học Phi tuyến, Điểm hút Lorenz & Phân nhánh Logistic</strong> → Mở rộng: <a href="ballbot_control_rob311.html">Điều khiển Ballbot (U-M ROB 311)</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Điểm cân bằng của ánh xạ Logistic $x_{n+1} = r x_n (1 - x_n)$</h3>
+    <p>1. Giải $x^* = r x^*(1 - x^*) \implies x^* = 0$ hoặc $x^* = 1 - 1/r$.<br>2. Đạo hàm tại $x^*$: $f'(x^*) = 2 - r$. Khi $r > 3$ thì $|f'(x^*)| > 1$ ⇒ điểm cân bằng mất ổn định và phân nhánh thành chu kỳ 2!</p>
+  </div>
+</section>
+
+
         <div class="lesson-nav">
             <button type="button" class="nav-button active" onclick="switchTab('lorenz', this)">1. Điểm hút Lorenz &amp; Hiệu ứng Cánh bướm</button>
             <button type="button" class="nav-button" onclick="switchTab('logistic', this)">2. Sơ đồ Phân nhánh (Logistic Map)</button>

@@ -213,9 +213,21 @@
         <a href="index.html" class="back-link">← Quay lại Graph Theory Hub</a>
         
         <h1>🧠 Graph Neural Networks</h1>
-<div class="theory-box vi-pedagogical-guide" lang="vi">
-  <strong>🎯 Tóm tắt nhanh &amp; Dự đoán → Thử nghiệm (Mạng Nơ-ron Đồ thị (GNN & Message Passing)):</strong> Mỗi tầng GNN tổng hợp đặc trưng từ các đỉnh lân cận (message passing). Dự đoán điều gì xảy ra khi xếp quá nhiều tầng GNN (hiện tượng over-smoothing)!
-</div>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Học sâu trên phân tử thuốc và mạng xã hội — nơi dữ liệu không phải lưới ảnh</h3>
+    <p>CNN chỉ trượt được trên lưới pixel đều đặn. Mạng Nơ-ron Đồ thị (GNN) tổng quát hóa tích chập thành cơ chế <strong>Message Passing</strong>: ở mỗi tầng, mỗi đỉnh tổng hợp thông điệp từ các đỉnh lân cận rồi cập nhật vector đặc trưng của mình.</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="social_network_analysis.html">Mạng xã hội</a> → <strong>Trọng tâm: Graph Neural Networks (GCN, Message Passing & Over-smoothing)</strong> → Mở rộng: <a href="../machine-learning/neural_network_illustration.html">Mạng Nơ-ron</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: 1 bước tổng hợp trung bình GCN cho đỉnh $v$</h3>
+    <p>1. Nếu đỉnh $v$ có vector $h_v = (2, 0)$ và 2 láng giềng có $h_{u_1}=(0, 2),\; h_{u_2}=(1, 1)$:<br>2. Trung bình tự nối (self-loop): $\tilde{h}_v = \frac{1}{3}[(2,0)+(0,2)+(1,1)] = (1, 1)$ trước khi nhân ma trận trọng số $W$.</p>
+  </div>
+</section>
+
 
         
         <div class="info-panel">

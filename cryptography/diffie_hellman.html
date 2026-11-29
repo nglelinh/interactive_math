@@ -302,6 +302,21 @@
 <body>
     <div class="container">
         <h1>🤝 Diffie-Hellman Key Exchange</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Hai người chưa từng gặp nhau thống nhất được mật khẩu chung giữa căn phòng đầy kẻ nghe lén!</h3>
+    <p>Năm 1976, Diffie và Hellman giải bài toán tưởng chừng bất khả thi của mật mã học: trao đổi khóa bí mật qua kênh công khai nhờ tính một chiều của bài toán Logarit rời rạc ($g^a \bmod p$ tính dễ nhưng tìm ngược $a$ cực khó).</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="number_theory_foundations.html">Nền tảng Số học</a> → <strong>Trọng tâm: Trao đổi khóa Diffie–Hellman & Logarit rời rạc</strong> → Mở rộng: <a href="rsa_encryption_demo.html">Mã hóa RSA</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Với $p = 23, g = 5$, Alice chọn $a = 6$, Bob chọn $b = 15$</h3>
+    <p>1. Công khai: $A = 5^6 \bmod 23 = 8$, $B = 5^{15} \bmod 23 = 19$.<br>2. Khóa bí mật chung: Alice tính $19^6 \bmod 23 = 2$; Bob tính $8^{15} \bmod 23 = 2$ — khớp tuyệt đối!</p>
+  </div>
+</section>
+
         <div style="text-align: center; color: #cbd5e0; font-size: 1.2em; margin-bottom: 30px;">
             Secure key establishment over insecure channels
         </div>

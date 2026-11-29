@@ -216,6 +216,21 @@
 <body>
     <div class="container">
         <h1>🔐 RSA Encryption Demo</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Nhân hai số nguyên tố mất 1 mili-giây, nhưng tách ngược tích của chúng mất hàng tỷ năm!</h3>
+    <p>RSA khai thác sự bất đối xứng tuyệt đẹp giữa phép nhân và bài toán phân tích thừa số nguyên tố lớn $n = p\cdot q$. Bất kỳ ai cũng có thể dùng khóa công khai $(e, n)$ để khóa hộp thư, nhưng chỉ người giữ khóa bí mật $d$ (tính từ $\varphi(n) = (p-1)(q-1)$) mới mở được.</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="diffie_hellman.html">Diffie–Hellman</a> → <strong>Trọng tâm: Mã hóa khóa công khai RSA ($c = m^e \bmod n$, $m = c^d \bmod n$)</strong> → Mở rộng: <a href="elliptic_curve_crypto.html">Mật mã Đường cong Elliptic (ECC)</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: $p = 11, q = 13 \implies n = 143, \varphi(n) = 120$</h3>
+    <p>1. Chọn $e = 7 \implies d = 103$ vì $7 \times 103 = 721 = 6\cdot 120 + 1 \equiv 1 \pmod{120}$.<br>2. Mã hóa $m = 42$: $c = 42^7 \bmod 143 = 81$; giải mã $81^{103} \bmod 143 = 42$!</p>
+  </div>
+</section>
+
         <div class="subtitle">
             Interactive exploration of RSA public-key cryptography with real-time mathematical computations
         </div>

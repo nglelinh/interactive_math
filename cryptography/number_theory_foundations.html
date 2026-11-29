@@ -188,6 +188,21 @@
 <body>
     <div class="container">
         <h1>🔢 Number Theory Foundations</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Số học đồng hồ 12 giờ trở thành lá chắn bảo mật cho cả Internet</h3>
+    <p>Số học mô-đun (Modular Arithmetic), ước chung lớn nhất (Euclid) và Định lý nhỏ Fermat từng bị coi là toán học thuần túy 'vô dụng'. Ngày nay chúng bảo vệ mọi giao dịch ngân hàng, HTTPS và chữ ký số trên toàn cầu.</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> <strong>Trọng tâm: Số học mô-đun, thuật toán Euclid mở rộng & Hàm phi Euler φ(n)</strong> → Mở rộng: <a href="diffie_hellman.html">Trao đổi khóa Diffie–Hellman</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Tìm nghịch đảo mô-đun $7^{-1} \bmod 26$</h3>
+    <p>1. Euclid: $26 = 3\cdot 7 + 5$; $7 = 1\cdot 5 + 2$; $5 = 2\cdot 2 + 1$.<br>2. Truy ngược: $1 = 5 - 2(7-5) = 3(26 - 3\cdot 7) - 2\cdot 7 = 3\cdot 26 - 11\cdot 7 \implies 7^{-1} \equiv -11 \equiv 15 \pmod{26}$ (kiểm tra: $7\times 15 = 105 = 4\cdot 26 + 1$!).</p>
+  </div>
+</section>
+
         <div class="subtitle">
             Essential mathematical concepts for cryptography: primes, modular arithmetic, and algorithmic number theory
         </div>

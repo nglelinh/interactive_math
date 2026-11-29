@@ -393,6 +393,21 @@
 <body>
     <div class="container">
         <h1>🔗 Linked Lists</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Chèn một toa tàu vào giữa đoàn tàu mà không phải đẩy lùi cả trăm toa phía sau</h3>
+    <p>Mảng bắt bạn dịch chuyển $O(n)$ phần tử khi chèn ở đầu/giữa. Danh sách liên kết lưu các nút rải rác trong RAM và nối nhau bằng con trỏ `next` — chỉ cần đổi 2 con trỏ ($O(1)$) là chèn hoặc xóa xong!</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="arrays_and_dynamic_arrays.html">Mảng & Mảng động</a> → <strong>Trọng tâm: Danh sách liên kết đơn/đôi & kỹ thuật Con trỏ Nhanh–Chậm (Floyd)</strong> → Mở rộng: <a href="stacks_and_queues.html">Ngăn xếp & Hàng đợi</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Đổi 2 con trỏ để chèn nút $X$ sau nút $A$ trong $A \to B$</h3>
+    <p>1. Bước 1: `X.next = A.next` (trỏ $X$ tới $B$ trước để không làm mất phần đuôi).<br>2. Bước 2: `A.next = X` ⇒ thu được $A \to X \to B$ chỉ với $O(1)$ thao tác!</p>
+  </div>
+</section>
+
         
         <div class="lesson-nav">
             <button class="nav-button active" onclick="showSection('overview')">🎯 Overview</button>
