@@ -464,6 +464,9 @@
             <div class="validator-grid" id="validatorGrid">
                 <!-- Validators will be generated here -->
             </div>
+<div class="wk-drag-hint">✋ Kiểm tra ngưỡng an toàn đồng thuận BFT (f &lt; N/3) theo số nút xác thực và nút độc hại</div>
+        <div id="wk-bft-presets"></div>
+        <div id="wk-bft-challenge"></div>
             
             <div id="consensusRounds"></div>
         </div>
@@ -1126,5 +1129,44 @@
 <script src="../js/site-nav-data.js" data-site-nav="data"></script>
 <script src="../js/site-nav.js" data-site-nav="boot"></script>
 <script src="../js/interactive-kit.js" data-site-nav="kit"></script>
+<script data-wk-upgrade="wave1c">
+(function () {
+  if (!window.WiredKit) return;
+  var nEl = document.getElementById("validatorCount");
+  var fEl = document.getElementById("maliciousCount");
+  if (!nEl || !fEl) return;
+
+  var challenge = WiredKit.createChallenge(document.getElementById("wk-bft-challenge"), {
+    id: "smart_contracts_consensus",
+    challenges: [{
+      title: "Tìm ngưỡng chịu lỗi Byzantine cực đại (N = 10)",
+      prompt: "Đặt tổng số validator N = 10 và chọn số nút độc hại f lớn nhất mà mạng BFT vẫn còn an toàn (3f < N).",
+      hint: "Với N = 10, điều kiện 3f < 10 cho giá trị nguyên lớn nhất là f = 3.",
+      insight: "Định lý PBFT chứng minh mạng phân tán cần tối thiểu 3f + 1 nút để chịu được f nút gian lận tuỳ ý mà không bị chia tách đồng thuận.",
+      check: function () {
+        var N = parseInt(nEl.value, 10) || 0;
+        var f = parseInt(fEl.value, 10) || 0;
+        var safe = 3 * f < N;
+        return { passed: N === 10 && f === 3, progress: "N=" + N + ", f=" + f + " (" + (safe ? "An toàn 3f < N" : "Mất an toàn 3f ≥ N") + ")" };
+      }
+    }]
+  });
+
+  function setNF(N, f) {
+    nEl.value = String(N); fEl.value = String(f);
+    nEl.dispatchEvent(new Event("input", { bubbles: true }));
+    fEl.dispatchEvent(new Event("input", { bubbles: true }));
+    if (challenge) challenge.evaluate();
+  }
+  nEl.addEventListener("input", function () { if (challenge) challenge.evaluate(); });
+  fEl.addEventListener("input", function () { if (challenge) challenge.evaluate(); });
+
+  WiredKit.createPresets(document.getElementById("wk-bft-presets"), [
+    { label: "An toàn (N=9, f=2)", apply: function () { setNF(9, 2); } },
+    { label: "Ngưỡng tối đa (N=10, f=3)", apply: function () { setNF(10, 3); } },
+    { label: "Vượt ngưỡng hỏng (N=9, f=3)", apply: function () { setNF(9, 3); } }
+  ]);
+})();
+</script>
 </body>
 </html>

@@ -385,6 +385,10 @@
             <div class="canvas-container">
                 <h4>🔍 Difference Analysis</h4>
                 <canvas id="diffCanvas"></canvas>
+<div class="wk-drag-hint">✋ Tua qua 8 mặt phẳng bit (Bit 7 MSB → Bit 0 LSB) để thấy vì sao giấu tin ở Bit 0 không làm biến dạng ảnh</div>
+        <canvas id="wk-lsb-canvas" width="480" height="190" style="width:100%;max-width:480px;background:#141824;border-radius:10px;display:block;margin:10px 0;"></canvas>
+        <div id="wk-lsb-scrubber"></div>
+        <div id="wk-lsb-challenge"></div>
                 <div id="diffInfo"></div>
             </div>
         </div>
@@ -895,5 +899,63 @@
 <script src="../js/site-nav-data.js" data-site-nav="data"></script>
 <script src="../js/site-nav.js" data-site-nav="boot"></script>
 <script src="../js/interactive-kit.js" data-site-nav="kit"></script>
+<script data-wk-upgrade="wave1c">
+(function () {
+  if (!window.WiredKit) return;
+  var canvas = document.getElementById("wk-lsb-canvas");
+  if (!canvas) return;
+  var curBit = 7;
+  var labels = [];
+  for (var b = 7; b >= 0; b--) {
+    var weight = Math.pow(2, b);
+    var psnr = (20 * Math.log10(255 / weight)).toFixed(1);
+    labels.push("Mặt phẳng Bit " + b + " (trọng số 2^" + b + " = " + weight + ") · Thay đổi bit này cho PSNR ≈ " + psnr + " dB");
+  }
+
+  var challenge = WiredKit.createChallenge(document.getElementById("wk-lsb-challenge"), {
+    id: "steganography_demo",
+    challenges: [{
+      title: "Tìm mặt phẳng bit ẩn tin an toàn (PSNR > 45 dB)",
+      prompt: "Tua từ Bit 7 (MSB) xuống Bit 0 (LSB) để thấy cấu trúc ảnh biến mất thành nhiễu trắng và PSNR vượt 45 dB.",
+      hint: "Kéo thanh tua về bước cuối (Bit 0 — trọng số chỉ 1/255).",
+      insight: "Thay đổi bit ít quan trọng nhất (LSB) chỉ làm lệch cường độ sáng ±1 mức, hoàn toàn vô hình với mắt thường (PSNR ≈ 48–51 dB).",
+      check: function () {
+        var bit = 7 - curBit;
+        return { passed: bit === 0, progress: "Bit " + bit + " · trọng số ±" + Math.pow(2, bit) };
+      }
+    }]
+  });
+
+  function render(idx) {
+    curBit = idx;
+    var bit = 7 - idx;
+    var ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#141824"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    var cols = 28, rows = 10;
+    for (var r = 0; r < rows; r++) {
+      for (var c = 0; c < cols; c++) {
+        // Synthetic smooth gradient + circle image
+        var dist = Math.hypot(c - 14, r - 5);
+        var val = Math.max(0, Math.min(255, Math.round(230 - dist * 16 + ((c * 37 + r * 17) % 13))));
+        var on = ((val >> bit) & 1) === 1;
+        ctx.fillStyle = on ? (bit === 0 ? "#1aa3a1" : "#f8fafc") : "#0f172a";
+        ctx.fillRect(20 + c * 15, 36 + r * 14, 13, 12);
+      }
+    }
+    ctx.fillStyle = "#f59e0b"; ctx.font = "600 12.5px 'JetBrains Mono', monospace";
+    ctx.fillText("Bit Plane " + bit + (bit === 7 ? " (MSB · Cấu trúc chính)" : (bit === 0 ? " (LSB · Vùng giấu tin bí mật)" : "")), 20, 22);
+    if (challenge) challenge.evaluate();
+  }
+
+  WiredKit.createScrubber(document.getElementById("wk-lsb-scrubber"), {
+    totalSteps: 8,
+    labels: labels,
+    speedMs: 650,
+    onStep: render
+  });
+  render(0);
+})();
+</script>
 </body>
 </html>

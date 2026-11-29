@@ -235,6 +235,11 @@
                     <div class="prime-visual" id="primeVisualization">
                         <p>Click "Sieve of Eratosthenes" to see prime visualization</p>
                     </div>
+<div class="wk-drag-hint">✋ Tua từng phép chia có dư trong thuật toán Euclid tìm gcd(a, b)</div>
+        <canvas id="wk-gcd-canvas" width="580" height="190" style="width:100%;max-width:580px;background:#141824;border-radius:10px;display:block;margin:10px 0;"></canvas>
+        <div id="wk-gcd-presets"></div>
+        <div id="wk-gcd-scrubber"></div>
+        <div id="wk-gcd-challenge"></div>
                 </div>
             </div>
             
@@ -792,5 +797,86 @@
 <script src="../js/site-nav-data.js" data-site-nav="data"></script>
 <script src="../js/site-nav.js" data-site-nav="boot"></script>
 <script src="../js/interactive-kit.js" data-site-nav="kit"></script>
+<script data-wk-upgrade="wave1c">
+(function () {
+  if (!window.WiredKit) return;
+  var canvas = document.getElementById("wk-gcd-canvas");
+  if (!canvas) return;
+  var steps = [], cur = 0;
+
+  function buildGCD(a, b) {
+    var out = [];
+    while (b > 0) {
+      var q = Math.floor(a / b), r = a % b;
+      out.push({ a: a, b: b, q: q, r: r, label: a + " = " + q + " × " + b + " + " + r + (r === 0 ? (" → Dừng! gcd = " + b) : (" → Tiếp tục với (" + b + ", " + r + ")")) });
+      a = b; b = r;
+    }
+    return out;
+  }
+
+  var challenge = WiredKit.createChallenge(document.getElementById("wk-gcd-challenge"), {
+    id: "number_theory_foundations",
+    challenges: [{
+      title: "Quan sát trường hợp chậm nhất của Euclid (cặp Fibonacci)",
+      prompt: "Chọn kịch bản 'Cặp Fibonacci (89, 55)' và tua đến bước cuối để xác nhận gcd(89, 55) = 1 sau 9 phép chia.",
+      hint: "Hai số Fibonacci liên tiếp luôn cho thương q = 1 ở mọi bước, tạo ra số bước cực đại theo định lý Lamé.",
+      insight: "Dù ở trường hợp xấu nhất (cặp Fibonacci), thuật toán Euclid vẫn chỉ tốn O(log min(a, b)) bước — nền tảng để tính khóa nghịch đảo trong RSA.",
+      check: function () {
+        var s = steps[cur];
+        return { passed: steps.length >= 8 && cur === steps.length - 1 && s.r === 0 && s.b === 1, progress: "Bước " + (cur + 1) + "/" + steps.length + " · dư r=" + s.r };
+      }
+    }]
+  });
+
+  function render(idx) {
+    cur = idx;
+    var s = steps[idx];
+    var ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#141824"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    var maxVal = Math.max(1, steps[0].a);
+    var scale = 520 / maxVal;
+    ctx.font = "600 13px 'JetBrains Mono', monospace";
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillText("a = " + s.a + "  =  " + s.q + " × " + s.b + "  +  " + s.r, 24, 30);
+
+    // Bar for a
+    ctx.fillStyle = "#334155"; ctx.fillRect(24, 52, Math.max(8, s.a * scale), 30);
+    ctx.fillStyle = "#f8fafc"; ctx.fillText("a=" + s.a, 30, 72);
+    // q blocks of b + remainder r
+    var x = 24;
+    for (var k = 0; k < Math.min(s.q, 12); k++) {
+      var w = Math.max(6, s.b * scale - 2);
+      ctx.fillStyle = "#1aa3a1"; ctx.fillRect(x, 96, w, 30);
+      x += s.b * scale;
+    }
+    if (s.r > 0) {
+      ctx.fillStyle = "#c0652d"; ctx.fillRect(x, 96, Math.max(6, s.r * scale), 30);
+    }
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "12px 'JetBrains Mono', monospace";
+    ctx.fillText("Xanh: " + s.q + " khối b=" + s.b + "   |   Cam: số dư r=" + s.r, 24, 156);
+    if (challenge) challenge.evaluate();
+  }
+
+  var scrubber = null;
+  function loadPair(a, b) {
+    steps = buildGCD(a, b);
+    var labels = steps.map(function (s) { return s.label; });
+    if (!scrubber) {
+      scrubber = WiredKit.createScrubber(document.getElementById("wk-gcd-scrubber"), { totalSteps: steps.length, labels: labels, speedMs: 750, onStep: render });
+    } else {
+      scrubber.pause(); scrubber.setTotal(steps.length, labels); scrubber.setStep(0);
+    }
+    render(0);
+  }
+
+  WiredKit.createPresets(document.getElementById("wk-gcd-presets"), [
+    { label: "Chuẩn (252, 105)", apply: function () { loadPair(252, 105); } },
+    { label: "Cặp Fibonacci (89, 55)", apply: function () { loadPair(89, 55); } },
+    { label: "Nguyên tố cùng nhau (35, 18)", apply: function () { loadPair(35, 18); } }
+  ]);
+  loadPair(252, 105);
+})();
+</script>
 </body>
 </html>

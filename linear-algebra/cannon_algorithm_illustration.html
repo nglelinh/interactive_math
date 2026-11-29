@@ -302,6 +302,11 @@
             <div class="matrix-grid" id="result-matrix">
                 <!-- Result matrix will be generated here -->
             </div>
+<div class="wk-drag-hint">✋ Tua từng nhịp dịch chuyển tâm thu (Systolic Shift) của thuật toán Cannon 3×3</div>
+        <canvas id="wk-cannon-canvas" width="600" height="250" style="width:100%;max-width:600px;background:#141824;border-radius:10px;display:block;margin:10px 0;"></canvas>
+        <div id="wk-cannon-presets"></div>
+        <div id="wk-cannon-scrubber"></div>
+        <div id="wk-cannon-challenge"></div>
         </div>
 
         <div class="algorithm-steps">
@@ -646,5 +651,96 @@
 <script src="../js/site-nav-data.js" data-site-nav="data"></script>
 <script src="../js/site-nav.js" data-site-nav="boot"></script>
 <script src="../js/interactive-kit.js" data-site-nav="kit"></script>
+<script data-wk-upgrade="wave1c">
+(function () {
+  if (!window.WiredKit) return;
+  var canvas = document.getElementById("wk-cannon-canvas");
+  if (!canvas) return;
+  var n = 3;
+  var A = [[1,2,3],[4,5,6],[7,8,9]];
+  var B = [[9,8,7],[6,5,4],[3,2,1]];
+  var curStep = 0;
+
+  function buildSteps() {
+    var out = [];
+    // Step 0: Initial Skewing
+    var sA = A.map(function (row, i) { return row.map(function (_, j) { return A[i][(j + i) % n]; }); });
+    var sB = B.map(function (row, i) { return row.map(function (_, j) { return B[(i + j) % n][j]; }); });
+    var C = [[0,0,0],[0,0,0],[0,0,0]];
+    out.push({ A: sA.map(function (r) { return r.slice(); }), B: sB.map(function (r) { return r.slice(); }), C: C.map(function (r) { return r.slice(); }), label: "Bước 0 · Căn chỉnh lệch (Initial Skew): hàng i của A dịch trái i, cột j của B dịch lên j." });
+    for (var k = 1; k <= n; k++) {
+      for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) C[i][j] += sA[i][j] * sB[i][j];
+      out.push({
+        A: sA.map(function (r) { return r.slice(); }),
+        B: sB.map(function (r) { return r.slice(); }),
+        C: C.map(function (r) { return r.slice(); }),
+        label: "Nhịp " + k + " · Nhân cộng song song C[i,j] += A[i,j]·B[i,j], rồi dịch vòng A sang trái 1 và B lên trên 1."
+      });
+      sA = sA.map(function (row) { return [row[1], row[2], row[0]]; });
+      sB = [sB[1], sB[2], sB[0]];
+    }
+    return out;
+  }
+
+  var steps = buildSteps();
+  var challenge = WiredKit.createChallenge(document.getElementById("wk-cannon-challenge"), {
+    id: "cannon_algorithm",
+    challenges: [{
+      title: "Hoàn tất đủ 3 nhịp nhân song song trên lưới 3×3",
+      prompt: "Tua từ Bước 0 (Initial Skew) tới Nhịp 3 để xác nhận toàn bộ 9 bộ xử lý tính xong C = A × B mà không cần phát tán toàn cục.",
+      hint: "Nhấn ▶ Chạy hoặc phím → 3 lần để quan sát C[0,0] tích luỹ dần thành 30.",
+      insight: "Nhờ căn chỉnh lệch ban đầu, mỗi nút xử lý chỉ cần giao tiếp cục bộ với hàng xóm trái/trên đúng √p lần.",
+      check: function () { return { passed: curStep === 3, progress: "Nhịp " + curStep + "/3 · C[0,0]=" + steps[curStep].C[0][0] }; }
+    }]
+  });
+
+  function drawGrid(ctx, M, ox, oy, title, accent) {
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = "600 12.5px 'JetBrains Mono', monospace";
+    ctx.fillText(title, ox, oy - 10);
+    for (var i = 0; i < n; i++) {
+      for (var j = 0; j < n; j++) {
+        var x = ox + j * 48, y = oy + i * 48;
+        ctx.fillStyle = "#1e293b";
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 1.4;
+        ctx.fillRect(x, y, 42, 42);
+        ctx.strokeRect(x, y, 42, 42);
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "600 13px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(String(M[i][j]), x + 21, y + 26);
+      }
+    }
+    ctx.textAlign = "left";
+  }
+
+  function render(idx) {
+    curStep = idx;
+    var st = steps[idx];
+    var ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#141824";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    drawGrid(ctx, st.A, 28, 48, "A (dịch trái ←)", "#c0652d");
+    drawGrid(ctx, st.B, 224, 48, "B (dịch lên ↑)", "#1aa3a1");
+    drawGrid(ctx, st.C, 420, 48, "C tích luỹ", "#f59e0b");
+    if (challenge) challenge.evaluate();
+  }
+
+  var scrubber = WiredKit.createScrubber(document.getElementById("wk-cannon-scrubber"), {
+    totalSteps: steps.length,
+    labels: steps.map(function (s) { return s.label; }),
+    speedMs: 950,
+    onStep: render
+  });
+
+  WiredKit.createPresets(document.getElementById("wk-cannon-presets"), [
+    { label: "Ma trận chuẩn 1..9", apply: function () { A=[[1,2,3],[4,5,6],[7,8,9]]; B=[[9,8,7],[6,5,4],[3,2,1]]; steps=buildSteps(); scrubber.setStep(0); render(0); } },
+    { label: "Ma trận đơn vị I", apply: function () { A=[[2,1,0],[0,3,1],[1,0,4]]; B=[[1,0,0],[0,1,0],[0,0,1]]; steps=buildSteps(); scrubber.setStep(0); render(0); } }
+  ]);
+  render(0);
+})();
+</script>
 </body>
 </html> 

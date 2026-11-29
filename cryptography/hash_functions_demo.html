@@ -712,6 +712,9 @@
   <div class="content-layout">
     <div class="visualization-area">
       <svg id="hash-lab-svg" viewBox="0 0 640 160" width="100%" style="background:#141824;border-radius:10px;"></svg>
+<div class="wk-drag-hint">✋ So sánh 2 chuỗi chỉ khác nhau 1 ký tự để kiểm chứng hiệu ứng tuyết lở (Avalanche)</div>
+        <div id="wk-hash-presets"></div>
+        <div id="wk-hash-challenge"></div>
     </div>
     <div class="controls-panel">
       <div class="control-group">
@@ -787,5 +790,55 @@
 <script src="../js/site-nav-data.js" data-site-nav="data"></script>
 <script src="../js/site-nav.js" data-site-nav="boot"></script>
 <script src="../js/interactive-kit.js" data-site-nav="kit"></script>
+<script data-wk-upgrade="wave1c">
+(function () {
+  if (!window.WiredKit) return;
+  var i1 = document.getElementById("hl-in1");
+  var i2 = document.getElementById("hl-in2");
+  if (!i1 || !i2) return;
+
+  function miniHashBits(s) {
+    var h = 2166136261 >>> 0;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return h;
+  }
+  function bitDiff(a, b) {
+    var x = (miniHashBits(a) ^ miniHashBits(b)) >>> 0, c = 0;
+    while (x) { c += x & 1; x >>>= 1; }
+    return c;
+  }
+
+  var challenge = WiredKit.createChallenge(document.getElementById("wk-hash-challenge"), {
+    id: "hash_functions_demo",
+    challenges: [{
+      title: "Tạo hiệu ứng tuyết lở từ 1 ký tự khác biệt",
+      prompt: "Nhập hai chuỗi chỉ khác đúng 1 ký tự để thấy hơn 35% số bit băm thay đổi ngẫu nhiên.",
+      hint: "Thử nút kịch bản 'Khác đúng 1 ký tự' ở trên.",
+      insight: "Hàm băm mật mã lý tưởng có tính khuếch tán mạnh: lật 1 bit đầu vào làm mỗi bit đầu ra đổi với xác suất ~50%.",
+      check: function () {
+        var d = bitDiff(i1.value, i2.value);
+        var pct = (d / 32) * 100;
+        var lenDiff = Math.abs(i1.value.length - i2.value.length);
+        return { passed: i1.value !== i2.value && lenDiff <= 1 && pct >= 35, progress: d + "/32 bit khác (" + pct.toFixed(0) + "%)" };
+      }
+    }]
+  });
+
+  function applyPair(a, b) {
+    i1.value = a; i2.value = b;
+    i1.dispatchEvent(new Event("input", { bubbles: true }));
+    i2.dispatchEvent(new Event("input", { bubbles: true }));
+    if (challenge) challenge.evaluate();
+  }
+  i1.addEventListener("input", function () { if (challenge) challenge.evaluate(); });
+  i2.addEventListener("input", function () { if (challenge) challenge.evaluate(); });
+
+  WiredKit.createPresets(document.getElementById("wk-hash-presets"), [
+    { label: "Giống hệt (0% khác)", apply: function () { applyPair("Interactive Math", "Interactive Math"); } },
+    { label: "Khác đúng 1 ký tự", apply: function () { applyPair("Interactive Math", "Interactive MatH"); } },
+    { label: "Thêm 1 dấu chấm", apply: function () { applyPair("Interactive Math", "Interactive Math."); } }
+  ]);
+})();
+</script>
 </body>
 </html>

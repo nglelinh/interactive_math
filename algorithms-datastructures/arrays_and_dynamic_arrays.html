@@ -520,6 +520,10 @@ vec.erase(0);          // O(n) - remove at position 0
                 <div class="array-container" id="interactiveArray">
                     <!-- Dynamic content will be inserted here -->
                 </div>
+<div class="wk-drag-hint">✋ Tua quá trình chèn 1 → 16 phần tử để thấy mảng động nhân đôi dung lượng (Amortized O(1))</div>
+        <canvas id="wk-arr-canvas" width="600" height="200" style="width:100%;max-width:600px;background:#141824;border-radius:10px;display:block;margin:10px 0;"></canvas>
+        <div id="wk-arr-scrubber"></div>
+        <div id="wk-arr-challenge"></div>
 
                 <div class="controls">
                     <div class="control-group">
@@ -1023,5 +1027,72 @@ Therefore: Amortized O(1) per insertion
 <script src="../js/site-nav-data.js" data-site-nav="data"></script>
 <script src="../js/site-nav.js" data-site-nav="boot"></script>
 <script src="../js/interactive-kit.js" data-site-nav="kit"></script>
+<script data-wk-upgrade="wave1c">
+(function () {
+  if (!window.WiredKit) return;
+  var canvas = document.getElementById("wk-arr-canvas");
+  if (!canvas) return;
+  var steps = [];
+  var cap = 1, totalCost = 0;
+  for (var n = 1; n <= 16; n++) {
+    var copied = 0;
+    if (n > cap) { copied = cap; cap *= 2; }
+    var cost = 1 + copied;
+    totalCost += cost;
+    steps.push({
+      n: n, cap: cap, cost: cost, totalCost: totalCost, copied: copied,
+      label: "Chèn phần tử #" + n + " · dung lượng=" + cap + (copied ? (" (Nhân đôi! Chép lại " + copied + " phần tử)") : " (Chèn thẳng O(1))") + " · chi phí trung bình=" + (totalCost / n).toFixed(2)
+    });
+  }
+  var cur = 0;
+  var challenge = WiredKit.createChallenge(document.getElementById("wk-arr-challenge"), {
+    id: "arrays_and_dynamic_arrays",
+    challenges: [{
+      title: "Kiểm chứng chi phí khấu hao trung bình ≤ 3",
+      prompt: "Tua đến phần tử #16 để quan sát các đỉnh sao chép tại n = 2, 3, 5, 9 nhưng chi phí trung bình vẫn bị chặn dưới 3.",
+      hint: "Tổng chi phí sao chép 1 + 2 + 4 + 8 < n, nên tổng chi phí cho n lần chèn luôn < 3n.",
+      insight: "Nhân đôi dung lượng biến thao tác cấp phát tốn O(n) hiếm gặp thành chi phí trung bình (amortized) O(1) mỗi lần chèn.",
+      check: function () { var s = steps[cur]; return { passed: s.n === 16, progress: "n=" + s.n + ", cap=" + s.cap + ", avg=" + (s.totalCost / s.n).toFixed(2) }; }
+    }]
+  });
+
+  function render(idx) {
+    cur = idx;
+    var s = steps[idx];
+    var ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#141824"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#f8fafc"; ctx.font = "600 12.5px 'JetBrains Mono', monospace";
+    ctx.fillText("Size = " + s.n + " / Capacity = " + s.cap + "   |   Chi phí bước này = " + s.cost + "   |   Trung bình = " + (s.totalCost / s.n).toFixed(2), 16, 24);
+    // Capacity slots
+    var slotW = Math.min(32, Math.floor(560 / s.cap));
+    for (var i = 0; i < s.cap; i++) {
+      var x = 18 + i * (slotW + 2);
+      ctx.fillStyle = i < s.n ? (i === s.n - 1 ? "#c0652d" : "#1aa3a1") : "#1e293b";
+      ctx.strokeStyle = "#475569";
+      ctx.fillRect(x, 42, slotW, 28);
+      ctx.strokeRect(x, 42, slotW, 28);
+    }
+    // Cost bars up to n
+    for (var k = 0; k <= idx; k++) {
+      var bx = 22 + k * 34;
+      var bh = Math.min(92, steps[k].cost * 9);
+      ctx.fillStyle = steps[k].copied ? "#f59e0b" : "#38bdf8";
+      ctx.fillRect(bx, 178 - bh, 22, bh);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "10.5px 'JetBrains Mono', monospace";
+      ctx.fillText(String(steps[k].n), bx + 5, 193);
+    }
+    if (challenge) challenge.evaluate();
+  }
+
+  WiredKit.createScrubber(document.getElementById("wk-arr-scrubber"), {
+    totalSteps: steps.length,
+    labels: steps.map(function (s) { return s.label; }),
+    speedMs: 500,
+    onStep: render
+  });
+  render(0);
+})();
+</script>
 </body>
 </html>

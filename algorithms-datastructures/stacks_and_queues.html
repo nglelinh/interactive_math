@@ -909,6 +909,10 @@ dq.pop_back();      // Remove from rear
                         <div class="stack-visualization" id="interactiveStack">
                             <!-- Stack elements will be added here -->
                         </div>
+<div class="wk-drag-hint">✋ So sánh song song LIFO (Stack) và FIFO (Queue) trên cùng chuỗi lệnh A, B, C, D</div>
+        <canvas id="wk-sq-canvas" width="580" height="200" style="width:100%;max-width:580px;background:#141824;border-radius:10px;display:block;margin:10px 0;"></canvas>
+        <div id="wk-sq-scrubber"></div>
+        <div id="wk-sq-challenge"></div>
                         <p><strong>Size:</strong> <span id="stackSize">0</span> | <strong>Top:</strong> <span id="stackTop">Empty</span></p>
                     </div>
 
@@ -1654,5 +1658,67 @@ void BFS(Graph g, int start) {
 <script src="../js/site-nav-data.js" data-site-nav="data"></script>
 <script src="../js/site-nav.js" data-site-nav="boot"></script>
 <script src="../js/interactive-kit.js" data-site-nav="kit"></script>
+<script data-wk-upgrade="wave1c">
+(function () {
+  if (!window.WiredKit) return;
+  var canvas = document.getElementById("wk-sq-canvas");
+  if (!canvas) return;
+  var seq = [
+    { stack: [], queue: [], outS: [], outQ: [], label: "Khởi tạo: cả Stack (LIFO) và Queue (FIFO) đều rỗng." },
+    { stack: ["A"], queue: ["A"], outS: [], outQ: [], label: "Thêm A vào cả hai cấu trúc." },
+    { stack: ["A","B"], queue: ["A","B"], outS: [], outQ: [], label: "Thêm B: B nằm trên đỉnh Stack và sau đuôi Queue." },
+    { stack: ["A","B","C"], queue: ["A","B","C"], outS: [], outQ: [], label: "Thêm C: chuẩn bị bước lấy phần tử ra." },
+    { stack: ["A","B"], queue: ["B","C"], outS: ["C"], outQ: ["A"], label: "Lấy ra lần 1: Stack trả C (vào sau ra trước) · Queue trả A (vào trước ra trước)!" },
+    { stack: ["A"], queue: ["C"], outS: ["C","B"], outQ: ["A","B"], label: "Lấy ra lần 2: Stack trả B · Queue trả B." },
+    { stack: [], queue: [], outS: ["C","B","A"], outQ: ["A","B","C"], label: "Hoàn tất: Stack đảo ngược thành C→B→A, Queue giữ nguyên thứ tự A→B→C." }
+  ];
+  var cur = 0;
+  var challenge = WiredKit.createChallenge(document.getElementById("wk-sq-challenge"), {
+    id: "stacks_and_queues",
+    challenges: [{
+      title: "Chứng kiến sự đối lập LIFO vs FIFO",
+      prompt: "Tua hết 7 bước để thấy cùng đầu vào A, B, C nhưng Stack xuất C, B, A còn Queue xuất A, B, C.",
+      hint: "Chú ý sự khác biệt ngay ở Bước 5 khi phần tử đầu tiên được lấy ra.",
+      insight: "Stack tự nhiên đảo ngược thứ tự (dùng cho Undo, Call Stack, DFS), còn Queue bảo toàn công bằng thứ tự đến (dùng cho BFS, hàng đợi tác vụ).",
+      check: function () { return { passed: cur === seq.length - 1, progress: "Bước " + (cur + 1) + "/" + seq.length }; }
+    }]
+  });
+
+  function render(idx) {
+    cur = idx;
+    var s = seq[idx];
+    var ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#141824"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.font = "600 13px 'JetBrains Mono', monospace";
+    ctx.fillStyle = "#f97316"; ctx.fillText("STACK (LIFO)  Xuất: [" + s.outS.join(", ") + "]", 24, 28);
+    ctx.fillStyle = "#1aa3a1"; ctx.fillText("QUEUE (FIFO)  Xuất: [" + s.outQ.join(", ") + "]", 308, 28);
+
+    // Draw Stack vertically
+    ctx.strokeStyle = "#64748b"; ctx.strokeRect(86, 44, 96, 134);
+    s.stack.forEach(function (item, k) {
+      var y = 140 - k * 38;
+      ctx.fillStyle = "#c0652d"; ctx.fillRect(94, y, 80, 32);
+      ctx.fillStyle = "#fff"; ctx.fillText(item, 128, y + 21);
+    });
+    // Draw Queue horizontally
+    ctx.strokeStyle = "#64748b"; ctx.strokeRect(308, 86, 240, 52);
+    s.queue.forEach(function (item, k) {
+      var x = 318 + k * 74;
+      ctx.fillStyle = "#1aa3a1"; ctx.fillRect(x, 96, 62, 32);
+      ctx.fillStyle = "#fff"; ctx.fillText(item, x + 25, 117);
+    });
+    if (challenge) challenge.evaluate();
+  }
+
+  WiredKit.createScrubber(document.getElementById("wk-sq-scrubber"), {
+    totalSteps: seq.length,
+    labels: seq.map(function (s) { return s.label; }),
+    speedMs: 850,
+    onStep: render
+  });
+  render(0);
+})();
+</script>
 </body>
 </html>

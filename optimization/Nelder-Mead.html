@@ -1752,6 +1752,10 @@
   <div class="content-layout">
     <div class="visualization-area">
       <canvas id="nm-lab-canvas" width="560" height="340" style="width:100%;max-width:560px;background:#141824;"></canvas>
+<div class="wk-drag-hint">✋ Kéo trực tiếp 3 đỉnh tam giác Simplex trên sân khấu rồi tua các bước Phản xạ / Mở rộng / Co hẹp</div>
+        <div id="wk-nm-presets"></div>
+        <div id="wk-nm-scrubber"></div>
+        <div id="wk-nm-challenge"></div>
     </div>
     <div class="controls-panel">
       <div class="control-group" style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -1834,5 +1838,111 @@
 <script src="../js/site-nav-data.js" data-site-nav="data"></script>
 <script src="../js/site-nav.js" data-site-nav="boot"></script>
 <script src="../js/interactive-kit.js" data-site-nav="kit"></script>
+<script data-wk-upgrade="wave1c">
+(function () {
+  if (!window.WiredKit) return;
+  var canvas = document.getElementById("nm-lab-canvas");
+  if (!canvas) return;
+  var target = { x: 0, y: 0 };
+  function f(p) { return (p.x - target.x) * (p.x - target.x) + 1.8 * (p.y - target.y) * (p.y - target.y); }
+  function toPx(p) { return { x: canvas.width / 2 + p.x * 55, y: canvas.height / 2 - p.y * 42 }; }
+  function toMath(px, py) { return { x: (px - canvas.width / 2) / 55, y: (canvas.height / 2 - py) / 42 }; }
+
+  var initTri = [{ x: -3.2, y: 2.2 }, { x: -1.6, y: 2.7 }, { x: -2.4, y: 1.0 }];
+  var history = [];
+  var curStep = 0;
+
+  function buildHistory() {
+    var tri = initTri.map(function (p) { return { x: p.x, y: p.y }; });
+    var out = [{ tri: tri.map(function (p) { return { x: p.x, y: p.y }; }), op: "Khởi tạo tam giác Simplex ban đầu" }];
+    for (var it = 1; it <= 12; it++) {
+      tri.sort(function (a, b) { return f(a) - f(b); });
+      var c = { x: (tri[0].x + tri[1].x) / 2, y: (tri[0].y + tri[1].y) / 2 };
+      var xr = { x: c.x + (c.x - tri[2].x), y: c.y + (c.y - tri[2].y) };
+      var op = "Phản xạ (Reflection)";
+      if (f(xr) < f(tri[0])) {
+        var xe = { x: c.x + 2 * (xr.x - c.x), y: c.y + 2 * (xr.y - c.y) };
+        if (f(xe) < f(xr)) { tri[2] = xe; op = "Mở rộng (Expansion)"; } else { tri[2] = xr; }
+      } else if (f(xr) < f(tri[1])) {
+        tri[2] = xr;
+      } else {
+        tri[2] = { x: c.x + 0.5 * (tri[2].x - c.x), y: c.y + 0.5 * (tri[2].y - c.y) };
+        op = "Co hẹp (Contraction)";
+      }
+      out.push({ tri: tri.map(function (p) { return { x: p.x, y: p.y }; }), op: "Bước " + it + " · " + op + " (f_best=" + f(tri[0]).toFixed(3) + ")" });
+    }
+    return out;
+  }
+
+  history = buildHistory();
+  var challenge = WiredKit.createChallenge(document.getElementById("wk-nm-challenge"), {
+    id: "nelder_mead",
+    challenges: [{
+      title: "Hội tụ Simplex về sát cực tiểu (f < 0.08)",
+      prompt: "Kéo thử 3 đỉnh khởi tạo rồi tua các bước Nelder-Mead để tam giác tự bò về tâm (0, 0) đạt f_best < 0.08.",
+      hint: "Nhấn ▶ Chạy để xem chuỗi Phản xạ → Co hẹp thu nhỏ tam giác quanh cực tiểu.",
+      insight: "Nelder-Mead tối ưu hàm không cần đạo hàm bằng cách liên tục thay thế đỉnh tệ nhất bằng ảnh phản xạ qua trọng tâm.",
+      check: function () {
+        var tri = history[curStep].tri;
+        var best = Math.min(f(tri[0]), f(tri[1]), f(tri[2]));
+        return { passed: best < 0.08, progress: "Bước " + curStep + "/12 · f_best=" + best.toFixed(3) };
+      }
+    }]
+  });
+
+  function drawStep(idx) {
+    curStep = idx;
+    var ctx = canvas.getContext("2d");
+    var W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "#141824"; ctx.fillRect(0, 0, W, H);
+    // Contour ellipses
+    for (var r = 1; r <= 5; r++) {
+      ctx.strokeStyle = "rgba(26,163,161,0.28)";
+      ctx.beginPath();
+      ctx.ellipse(W / 2, H / 2, r * 52, r * 30, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.fillStyle = "#f59e0b";
+    ctx.beginPath(); ctx.arc(W / 2, H / 2, 4, 0, Math.PI * 2); ctx.fill();
+
+    var tri = history[idx].tri;
+    var pts = tri.map(toPx);
+    ctx.fillStyle = "rgba(192,101,45,0.28)";
+    ctx.strokeStyle = "#f97316"; ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y); ctx.lineTo(pts[1].x, pts[1].y); ctx.lineTo(pts[2].x, pts[2].y);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    pts.forEach(function (p, k) {
+      WiredKit.drawHandle(ctx, p.x, p.y, { color: k === 0 ? "#1aa3a1" : "#c0652d", radius: 6, label: "x" + (k + 1) });
+    });
+    if (challenge) challenge.evaluate();
+  }
+
+  var scrubber = WiredKit.createScrubber(document.getElementById("wk-nm-scrubber"), {
+    totalSteps: history.length,
+    labels: history.map(function (h) { return h.op; }),
+    speedMs: 650,
+    onStep: drawStep
+  });
+
+  WiredKit.makeDraggable(canvas, {
+    getHandles: function () { return initTri.map(function (p, i) { var q = toPx(p); return { id: String(i), idx: i, x: q.x, y: q.y }; }); },
+    onDrag: function (h, pos) {
+      initTri[h.idx] = toMath(pos.x, pos.y);
+      history = buildHistory();
+      scrubber.setTotal(history.length, history.map(function (x) { return x.op; }));
+      scrubber.setStep(0);
+      drawStep(0);
+    }
+  });
+
+  WiredKit.createPresets(document.getElementById("wk-nm-presets"), [
+    { label: "Xa cực tiểu", apply: function () { initTri=[{x:-3.2,y:2.2},{x:-1.6,y:2.7},{x:-2.4,y:1.0}]; history=buildHistory(); scrubber.setStep(0); drawStep(0); } },
+    { label: "Tam giác rộng", apply: function () { initTri=[{x:3.2,y:2.5},{x:1.0,y:-2.2},{x:-2.6,y:1.5}]; history=buildHistory(); scrubber.setStep(0); drawStep(0); } }
+  ]);
+  drawStep(0);
+})();
+</script>
 </body>
 </html>
