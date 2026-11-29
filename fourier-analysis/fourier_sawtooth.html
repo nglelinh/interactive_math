@@ -199,6 +199,21 @@
     <div class="main-container">
         <div class="header">
             <h1>Sóng Răng Cưa - Chuỗi Fourier</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Vì sao tiếng đàn violin và synthesizer nghe 'sáng' hơn tiếng sáo?</h3>
+    <p>Sóng răng cưa (sawtooth) chứa <em>đầy đủ</em> cả họa âm bậc chẵn lẫn bậc lẻ với biên độ giảm chậm $1/k$, tạo ra âm sắc giàu năng lượng tần số cao — trái ngược với sóng vuông chỉ có họa âm lẻ.</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="fourier_square_wave.html">Sóng vuông</a> → <strong>Trọng tâm: Sóng răng cưa & phổ họa âm đầy đủ $1/k$</strong> → Mở rộng: <a href="fourier_triagle.html">Sóng tam giác</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Chuỗi Fourier sóng răng cưa $f(t) = t$ trên $(-\pi, \pi)$</h3>
+    <p>1. $f(t) = 2\sum_{k=1}^{\infty} \frac{(-1)^{k+1}}{k}\sin(kt) = 2\left(\sin t - \frac{\sin 2t}{2} + \frac{\sin 3t}{3} - \dots\right)$.<br>2. Biên độ họa âm thứ 10 vẫn còn $1/10$ biên độ gốc nên cần nhiều số hạng hơn để làm mượt.</p>
+  </div>
+</section>
+
             <p>Minh họa tương tác về biểu diễn sóng răng cưa bằng epicycles Fourier</p>
         </div>
 

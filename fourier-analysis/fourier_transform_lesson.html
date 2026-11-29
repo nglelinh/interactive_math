@@ -478,6 +478,21 @@
 <body>
     <div class="container">
         <h1>🌊 Fourier Transform - Bài Học Tương Tác</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Từ lăng kính ánh sáng Newton đến chiếc 'máy tách hợp âm' của Fourier</h3>
+    <p>Nếu chuỗi Fourier xử lý tín hiệu lặp lại tuần hoàn, Biến đổi Fourier mở rộng sang <em>mọi</em> tín hiệu thực tế (giọng nói, ảnh MRI, sóng radar) bằng cách quét qua phổ tần số liên tục $F(\omega) = \int f(t)e^{-i\omega t}dt$.</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="fourier.html">Chuỗi Fourier cơ bản</a> → <strong>Trọng tâm: Biến đổi Fourier, Công thức Euler & Phổ biên độ/pha</strong> → Mở rộng: <a href="fast_fourier_transform.html">Biến đổi Fourier Nhanh (FFT)</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Biến đổi Fourier của xung chữ nhật bề rộng $2a$</h3>
+    <p>1. $\mathcal{F}[\text{rect}(t/2a)](\omega) = \int_{-a}^{a} e^{-i\omega t}dt = \frac{2\sin(\omega a)}{\omega} = 2a\,\text{sinc}(\omega a)$.<br>2. Xung càng hẹp trong thời gian ($a$ nhỏ), phổ tần số càng trải rộng — biểu hiện trực tiếp của Nguyên lý Bất định!</p>
+  </div>
+</section>
+
         
         <div class="lesson-nav">
             <button class="nav-button active" onclick="showSection('intro')">Giới Thiệu</button>

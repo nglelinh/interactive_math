@@ -18,6 +18,21 @@
     <div class="container">
         <h1>Dãy Cauchy, Hội tụ &amp; Định lý Giá trị Trung gian (Bolzano)</h1>
 
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Làm sao biết một dãy số hội tụ khi ta CHƯA BIẾT giới hạn của nó là bao nhiêu?</h3>
+    <p>Định nghĩa giới hạn thông thường bắt bạn phải đoán trước con số $L$. Tiêu chuẩn Cauchy chỉ cần kiểm tra các phần tử phía sau của dãy có tự tiến sát lại gần nhau hay không — và tính đầy đủ của $\mathbb{R}$ bảo đảm chắc chắn tồn tại giới hạn!</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="set_theory_real_analysis.html">Tập hợp & Số thực</a> → <strong>Trọng tâm: Dãy Cauchy, tính đầy đủ của ℝ & Định lý Bolzano</strong> → Mở rộng: <a href="continuity_differentiability.html">Liên tục & Khả vi</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Tìm $N$ để dãy $x_n = (-1)^n / n$ thỏa $|x_m - x_n| < 0{,}2$</h3>
+    <p>1. Với $m, n \ge N$: $|x_m - x_n| \le \frac{1}{m} + \frac{1}{n} \le \frac{2}{N}$.<br>2. Chọn $\frac{2}{N} < 0{,}2 \implies N > 10$ (tức $N = 11$ là đủ để toàn bộ đuôi dãy nằm gọn trong ống $\varepsilon = 0{,}2$!).</p>
+  </div>
+</section>
+
+
         <div class="lesson-nav">
             <button type="button" class="nav-button active" onclick="switchTab('cauchy', this)">1. Dãy Cauchy &amp; Ống ε</button>
             <button type="button" class="nav-button" onclick="switchTab('bolzano', this)">2. Định lý Bolzano &amp; Chia đôi</button>

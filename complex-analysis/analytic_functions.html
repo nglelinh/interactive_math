@@ -202,9 +202,21 @@
 <body>
     <div class="container">
         <h1>🔍 Analytic Functions & Cauchy-Riemann Conditions</h1>
-<div class="theory-box vi-pedagogical-guide" lang="vi">
-  <strong>🎯 Tóm tắt nhanh &amp; Dự đoán → Thử nghiệm (Hàm giải tích & Điều kiện Cauchy–Riemann):</strong> Hàm phức f(z) = u + iv khả vi phức khi và chỉ khi thỏa hệ Cauchy–Riemann (uₓ = vᵧ, uᵧ = -vₓ). Dự đoán xem hàm z̄ = x - iy có giải tích không rồi kiểm chứng trên đồ thị!
-</div>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Khả vi phức khắt khe đến mức chỉ cần khả vi 1 lần là tự động khả vi VÔ HẠN lần!</h3>
+    <p>Trong giải tích thực, hàm có thể có đạo hàm bậc 1 nhưng không có bậc 2. Trong giải tích phức, giới hạn $\frac{f(z+h)-f(z)}{h}$ phải giống nhau theo <em>mọi</em> hướng trong mặt phẳng 2D — sinh ra hệ phương trình Cauchy–Riemann cực kỳ chặt chẽ.</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="complex_functions_visualization.html">Trực quan Hàm Phức</a> → <strong>Trọng tâm: Hàm giải tích (Holomorphic) & Hệ Cauchy–Riemann</strong> → Mở rộng: <a href="conformal_mappings.html">Ánh xạ bảo giác</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Tại sao $f(z) = \bar{z} = x - iy$ KHÔNG giải tích?</h3>
+    <p>1. Có $u(x,y)=x, v(x,y)=-y \implies u_x = 1$ nhưng $v_y = -1$.<br>2. Vi phạm $u_x = v_y$ của hệ Cauchy–Riemann tại mọi điểm ⇒ không khả vi phức ở bất kỳ đâu!</p>
+  </div>
+</section>
+
 
         
         <div class="math-explanation">

@@ -238,9 +238,21 @@
 <body>
     <div class="container">
         <h1>Complex Numbers in Audio Processing - Advanced Applications</h1>
-<div class="theory-box vi-pedagogical-guide" lang="vi">
-  <strong>🎯 Tóm tắt nhanh &amp; Dự đoán → Thử nghiệm (Số phức trong Xử lý Âm thanh Nâng cao):</strong> Khám phá bộ lọc số (FIR/IIR) và phân bố điểm không/điểm cực (zeros/poles) trên mặt phẳng z quyết định dải tần nào được khuếch đại hay triệt tiêu.
-</div>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Bộ lọc âm thanh (EQ, Bass Boost) được thiết kế bằng các điểm cực trên mặt phẳng Z</h3>
+    <p>Đặt một điểm cực (pole) gần vòng tròn đơn vị tại tần số $f_0$ sẽ khuếch đại dải âm đó (tạo hiệu ứng cộng hưởng), còn đặt điểm không (zero) ngay trên vòng tròn đơn vị sẽ triệt tiêu hoàn toàn tần số nhiễu (notch filter)!</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="complex_numbers_audio_fundamentals.html">Âm thanh Cơ bản</a> → <strong>Trọng tâm: Bộ lọc số (FIR/IIR), Z-Transform & Zeros/Poles</strong> → Mở rộng: <a href="complex_numbers_audio_processing_original.html">Tổng hợp Tín hiệu Phức</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Bộ lọc trung bình trượt 2 mẫu $y[n] = \frac{1}{2}(x[n] + x[n-1])$</h3>
+    <p>1. Hàm truyền: $H(z) = \frac{1}{2}(1 + z^{-1})$ có điểm không tại $z = -1$ (tần số Nyquist $\omega = \pi$).<br>2. Tại $\omega = 0$ (DC): $|H(1)| = 1$; tại $\omega = \pi$: $|H(-1)| = 0$ ⇒ đây là bộ lọc thông thấp (Low-Pass)!</p>
+  </div>
+</section>
+
 
         
         <div class="navigation-section">

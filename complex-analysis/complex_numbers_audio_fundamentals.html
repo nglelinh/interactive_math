@@ -223,9 +223,21 @@
 <body>
     <div class="container">
         <h1>Complex Numbers in Audio Processing - Fundamentals</h1>
-<div class="theory-box vi-pedagogical-guide" lang="vi">
-  <strong>🎯 Tóm tắt nhanh &amp; Dự đoán → Thử nghiệm (Số phức trong Xử lý Âm thanh Cơ bản):</strong> Mỗi tần số âm thanh mang đồng thời biên độ (độ to) và pha (độ trễ thời gian) — số phức gói gọn cả hai đại lượng này vào một biểu diễn duy nhất.
-</div>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Vì sao kỹ sư âm thanh dùng số phức thay vì chỉ dùng sóng sin thực?</h3>
+    <p>Mỗi tần số âm thanh luôn có hai thông số đi cặp: độ lớn (biên độ) và độ trễ thời gian (pha). Số phức $A e^{i\phi}$ gói gọn cả hai vào một con số, biến phép dịch thời gian phức tạp thành phép nhân góc quay đơn giản.</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="complex_numbers_fundamentals.html">Số phức cơ bản</a> → <strong>Trọng tâm: Số phức trong Xử lý Âm thanh Cơ bản (Biên độ & Pha)</strong> → Mở rộng: <a href="complex_numbers_audio_advanced.html">Xử lý Âm thanh Nâng cao</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Cộng hai sóng cùng tần số lệch pha $90^\circ$</h3>
+    <p>1. Sóng 1: $1 \cdot e^{i0} = 1$; Sóng 2: $1 \cdot e^{i\pi/2} = i$.<br>2. Sóng tổng: $1 + i = \sqrt{2}\,e^{i\pi/4}$ (biên độ tăng lên $\sqrt{2} \approx 1{,}414$, pha mới $45^\circ$).</p>
+  </div>
+</section>
+
 
         
         <div class="navigation-section">
@@ -579,7 +591,7 @@
         <div class="navigation-section">
             <h3>🎯 What's Next?</h3>
             <p>You've learned the fundamentals of complex numbers in audio processing! Continue to Part 2 to explore advanced applications including digital filters, spectrograms, audio effects, and real-world implementations.</p>
-            <a href="complex-analysis/complex_numbers_audio_advanced.html" class="nav-button">🚀 Continue to Part 2: Advanced Applications</a>
+            <a href="complex_numbers_audio_advanced.html" class="nav-button">🚀 Continue to Part 2: Advanced Applications</a>
         </div>
     </div>
 

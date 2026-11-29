@@ -220,6 +220,21 @@
 <body>
     <div class="container">
         <h1>Expectation-Maximization Algorithm</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Bài toán 'con gà và quả trứng' khi phân cụm dữ liệu không nhãn (GMM)</h3>
+    <p>Nếu biết tâm các cụm Gaussian, ta dễ dàng đoán mỗi điểm thuộc cụm nào; ngược lại, nếu biết nhãn cụm, ta tính ngay được tâm cụm. Thuật toán <strong>Expectation–Maximization (EM)</strong> giải vòng lặp đó bằng cách luân phiên E-step (gán xác suất mềm) và M-step (cập nhật tham số), đảm bảo log-likelihood luôn tăng!</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="lasso_regression_demo.html">Hồi quy Lasso</a> → <strong>Trọng tâm: Thuật toán EM & Hỗn hợp Gaussian (GMM)</strong> → Mở rộng: <a href="neural_network_illustration.html">Mạng Nơ-ron</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Trách nhiệm mềm (Responsibility) trong E-step</h3>
+    <p>1. Nếu điểm $x$ có mật độ dưới cụm 1 là $0{,}3$ và cụm 2 là $0{,}1$ (trọng số cụm bằng nhau $0{,}5$):<br>2. Xác suất thuộc cụm 1 là $\gamma_1 = \frac{0{,}3}{0{,}3 + 0{,}1} = 0{,}75$ (75% cụm 1, 25% cụm 2).</p>
+  </div>
+</section>
+
         <p style="text-align: center; font-size: 1.2em; margin-bottom: 30px;">
             Interactive demonstration of the EM algorithm for Gaussian Mixture Models
         </p>

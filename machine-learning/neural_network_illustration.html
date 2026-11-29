@@ -115,6 +115,21 @@
 <body>
     <div class="container">
         <h1>🧠 Neural Network - Minh họa tương tác</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Định lý Xấp xỉ Phổ quát — ghép các nơ-ron đơn giản thành bất kỳ hàm nào</h3>
+    <p>Một nơ-ron chỉ làm phép tính tuyến tính cộng thêm một ngưỡng phi tuyến. Nhưng khi xếp thành nhiều tầng và huấn luyện bằng Lan truyền ngược (Backpropagation = Quy tắc dây chuyền đạo hàm), mạng nơ-ron có thể học ranh giới quyết định phức tạp tùy ý.</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="em_algorithm_demo.html">Thuật toán EM</a> → <strong>Trọng tâm: Mạng Nơ-ron, Forward Pass & Backpropagation</strong> → Mở rộng: <a href="../graph-theory/graph_neural_networks.html">Mạng Nơ-ron Đồ thị (GNN)</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: 1 bước truyền xuôi (Forward) qua 1 nơ-ron ReLU</h3>
+    <p>1. Đầu vào $x = (2, -1)$, trọng số $w = (0{,}5,\; -1)$, bias $b = 0{,}2$: $z = 2(0{,}5) + (-1)(-1) + 0{,}2 = 2{,}2$.<br>2. Qua kích hoạt: $a = \text{ReLU}(2{,}2) = 2{,}2$ (đạo hàm cục bộ $\text{ReLU}'(2{,}2) = 1$ cho bước Backprop).</p>
+  </div>
+</section>
+
         
         <!-- Historical Section -->
         <div style="background: linear-gradient(135deg, #2d1b69 0%, #11998e 100%); padding: 25px; border-radius: 15px; margin-bottom: 30px; border: 2px solid rgba(255, 255, 255, 0.1);">

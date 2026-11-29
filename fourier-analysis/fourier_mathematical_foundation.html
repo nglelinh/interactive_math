@@ -275,6 +275,21 @@
 <body>
     <div class="container">
         <h1>🌊 Fourier Analysis - Nền Tảng Toán Học & Ứng Dụng</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Tính trực giao — vì sao các hàm sin/cos không bao giờ 'dẫm chân' lên nhau?</h3>
+    <p>Giống như hai vector vuông góc $e_1 \cdot e_2 = 0$, tích phân của $\sin(mt)\sin(nt)$ trên một chu kỳ bằng 0 khi $m \neq n$. Nhờ tính trực giao này, ta chiết xuất chính xác từng hệ số $a_n, b_n$ mà không cần giải hệ phương trình!</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="fourier.html">Chuỗi Fourier</a> → <strong>Trọng tâm: Tính trực giao, hệ số Fourier & đẳng thức Parseval</strong> → Mở rộng: <a href="fourier_series_vs_transform.html">Chuỗi vs Biến đổi Fourier</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Kiểm tra trực giao $\int_0^{2\pi} \sin(t)\cos(t)\,dt$</h3>
+    <p>1. Dùng $\sin(t)\cos(t) = \frac{1}{2}\sin(2t)$: $\int_0^{2\pi} \frac{1}{2}\sin(2t)\,dt = \left[-\frac{\cos(2t)}{4}\right]_0^{2\pi} = 0$.<br>2. Bảo toàn năng lượng Parseval: tổng bình phương biên độ ở miền tần số bằng đúng năng lượng ở miền thời gian.</p>
+  </div>
+</section>
+
         
         <!-- Mathematical Theory Header -->
         <div class="theory-header">

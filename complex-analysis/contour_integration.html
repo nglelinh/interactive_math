@@ -224,9 +224,21 @@
 <body>
     <div class="container">
         <h1>🌀 Contour Integration & Residues</h1>
-<div class="theory-box vi-pedagogical-guide" lang="vi">
-  <strong>🎯 Tóm tắt nhanh &amp; Dự đoán → Thử nghiệm (Tích phân đường phức & Định lý Thặng dư Cauchy):</strong> Giá trị tích phân đường kín ∮ f(z)dz chỉ phụ thuộc vào các điểm cực (poles) nằm BÊN TRONG đường cong C! Hãy kéo bán kính đường tròn đi qua điểm cực z = 1 để thấy tích phân nhảy đột ngột từ 0 sang 2πi.
-</div>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Tích phân đường kín chỉ quan tâm bên trong vòng dây 'bắt' được những điểm cực nào!</h3>
+    <p>Định lý Thặng dư Cauchy biến phép tính tích phân đường phức tạp thành bài toán đếm các điểm cực (poles) nằm bên trong đường cong $C$: $\oint_C f(z)dz = 2\pi i \sum \text{Res}(f, z_k)$. Bạn có thể uốn méo đường cong tùy ý miễn không vượt qua điểm cực!</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="conformal_mappings.html">Ánh xạ bảo giác</a> → <strong>Trọng tâm: Tích phân đường phức & Định lý Thặng dư Cauchy</strong> → Mở rộng: <a href="power_series_laurent.html">Chuỗi Laurent</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: $\oint_{|z|=R} \frac{dz}{z - 1}$ khi $R = 0{,}5$ vs $R = 2$</h3>
+    <p>1. Khi $R = 0{,}5$: điểm cực $z = 1$ nằm ngoài đường tròn ⇒ tích phân bằng $0$.<br>2. Khi $R = 2$: điểm cực $z = 1$ nằm trong đường tròn với $\text{Res} = 1 \implies$ tích phân nhảy vọt lên $2\pi i$!</p>
+  </div>
+</section>
+
 
         
         <div class="math-explanation">

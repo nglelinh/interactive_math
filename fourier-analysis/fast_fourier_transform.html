@@ -341,6 +341,21 @@
         <div class="theory-content">
             <div class="theory-header">
                 <h1>Fast Fourier Transform (FFT)</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Thuật toán quan trọng bậc nhất thế kỷ 20 — từ $O(N^2)$ xuống $O(N\log N)$</h3>
+    <p>Tính DFT trực tiếp cho 1 giây âm thanh $N = 65{,}536$ mẫu cần hơn $4{,}2$ tỷ phép tính. Thuật toán Cooley–Tukey FFT chia đôi chẵn/lẻ đệ quy theo cấu trúc cánh bướm (butterfly), rút xuống chỉ còn khoảng $1$ triệu phép tính — nhanh hơn <strong>4.000 lần</strong>!</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="fourier_transform_lesson.html">Biến đổi Fourier</a> → <strong>Trọng tâm: Fast Fourier Transform (Cooley–Tukey Butterfly $O(N\log N)$)</strong> → Mở rộng: <a href="noise_cancellation_spectral_subtraction.html">Khử nhiễu & Trừ phổ</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Điểm gốc đơn vị cho FFT cỡ $N = 4$</h3>
+    <p>1. Nghiệm đơn vị: $W_4^k = e^{-i\frac{2\pi}{4}k} = (-i)^k \in \{1, -i, -1, i\}$.<br>2. Tách chẵn $E_k = x_0 + (-1)^k x_2$ và lẻ $O_k = x_1 + (-1)^k x_3$, rồi ghép $X_k = E_k + W_4^k O_k$.</p>
+  </div>
+</section>
+
                 <p>The computational revolution that made modern digital signal processing possible</p>
             </div>
 

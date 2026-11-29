@@ -628,6 +628,21 @@
 <body>
     <div class="container">
         <h1>🎵 Khử Tiếng Ồn với Spectral Subtraction</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Tai nghe chống ồn và lọc giọng nói Zoom tách tiếng quạt gió ra khỏi giọng bạn thế nào?</h3>
+    <p>Tiếng ồn nền (quạt, điều hòa) phân bố ổn định trên một số dải tần. Kỹ thuật Trừ phổ (Spectral Subtraction) đưa tín hiệu sang miền tần số bằng STFT, trừ đi ước lượng phổ nhiễu $|\hat{N}(f)|$ rồi biến đổi ngược lại miền thời gian.</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="fast_fourier_transform.html">Thuật toán FFT</a> → <strong>Trọng tâm: Lọc nhiễu âm thanh bằng Trừ phổ (Spectral Subtraction)</strong> → Mở rộng: <a href="../complex-analysis/complex_numbers_audio_fundamentals.html">Số phức trong Âm thanh</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Công thức trừ phổ biên độ</h3>
+    <p>1. Giả sử tại tần số $f$, biên độ tín hiệu nhiễu $|Y(f)| = 1{,}0$ và phổ nhiễu ước lượng $|\hat{N}(f)| = 0{,}35$.<br>2. Biên độ sạch ước lượng: $|\hat{X}(f)| = \max(|Y(f)| - \alpha|\hat{N}(f)|,\; 0) = 0{,}65$ (với $\alpha = 1$), giữ nguyên pha $\angle Y(f)$.</p>
+  </div>
+</section>
+
         
         <div class="lesson-nav">
             <button class="nav-button active" onclick="showSection('interactive')">🎮 Tương Tác</button>

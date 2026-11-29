@@ -123,6 +123,21 @@
 <body>
     <div class="container">
         <h1>Demo Hồi Quy Tuyến Tính</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Đường thẳng tốt nhất qua đám mây điểm — khi nào OLS tối ưu?</h3>
+    <p>Hồi quy tuyến tính tìm đường thẳng $\hat{y} = w x + b$ sao cho tổng bình phương khoảng cách thẳng đứng (residuals) từ các điểm dữ liệu tới đường thẳng là nhỏ nhất — vừa có nghiệm đóng đại số vừa giải được bằng Gradient Descent.</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="machine_learning_mathematical_foundation.html">Nền tảng Toán ML</a> → <strong>Trọng tâm: Hồi quy Tuyến tính (OLS, MSE & Hệ số R²)</strong> → Mở rộng: <a href="lasso_regression_demo.html">Hồi quy Lasso (L1)</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Tính MSE cho 3 điểm $(1,2), (2,3), (3,5)$ với $\hat{y} = 1{,}5x + 0{,}3$</h3>
+    <p>1. Dự đoán: $\hat{y} = (1{,}8,\; 3{,}3,\; 4{,}8) \implies$ phần dư $e = (0{,}2,\; -0{,}3,\; 0{,}2)$.<br>2. $\text{MSE} = \frac{0{,}04 + 0{,}09 + 0{,}04}{3} \approx 0{,}057$.</p>
+  </div>
+</section>
+
         <p class="subtitle">Tìm đường thẳng best-fit y = mx + c qua các điểm dữ liệu</p>
         
         <div class="demo-container">
