@@ -276,6 +276,21 @@
 </head>
 <body>
     <h1>Gradient - GPS của Neural Networks Training</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Chiếc la bàn dẫn đường cho mọi mô hình AI khi huấn luyện</h3>
+    <p>Một mạng nơ-ron có hàng tỷ tham số nằm trên bề mặt hàm mất mát phức tạp. Không thể nhìn thấy toàn bộ bản đồ, thuật toán Gradient Descent chỉ cần hỏi chiếc la bàn $\nabla f$: hướng nào tăng nhanh nhất, rồi bước ngược lại để đi xuống thung lũng cực tiểu.</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="differentiation_multidimension.html">Đạo hàm nhiều biến</a> → <strong>Trọng tâm: Vector Gradient, tính vuông góc đường mức & Gradient Descent</strong> → Mở rộng: <a href="level_curves.html">Đường mức (Level Curves)</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Một bước Gradient Descent trên $f(x, y) = x^2 + y^2$</h3>
+    <p>1. Xuất phát tại $(x_0, y_0) = (2, 1)$ với tốc độ học $\alpha = 0{,}1$: $\nabla f(2, 1) = (4, 2)$.<br>2. Cập nhật: $(x_1, y_1) = (2, 1) - 0{,}1(4, 2) = (1{,}6,\; 0{,}8)$ — giá trị hàm giảm ngay từ $5$ xuống $3{,}2$!</p>
+  </div>
+</section>
+
     
     <div class="toggle-buttons">
         <button class="toggle-btn active" id="theoryBtn" onclick="showSection('theory')">Theory</button>

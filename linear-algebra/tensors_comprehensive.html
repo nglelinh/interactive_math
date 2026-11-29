@@ -261,6 +261,21 @@
 <body>
     <div class="container">
         <h1>🧮 Tensors: From Mathematical Foundation to AI Applications</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Từ một con số tới một batch video 5 chiều trong PyTorch</h3>
+    <p>Scalar là bậc 0, vector là bậc 1, ma trận là bậc 2 — nhưng một batch ảnh màu RGB có 4 chiều $(B, C, H, W)$ và một batch video có 5 chiều. Tensor chính là ngôn ngữ thống nhất để biểu diễn và tính toán song song mọi dữ liệu đa chiều đó.</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="svd_visualization.html">Phân tích SVD</a> → <strong>Trọng tâm: Tensor đa chiều, Shape, Broadcasting & Contraction</strong> → Mở rộng: <a href="../calculus/differentiation_multidimension.html">Đạo hàm nhiều biến</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Kích thước Tensor ảnh màu chuẩn</h3>
+    <p>1. Một ảnh RGB $224\times 224$ có shape $(3, 224, 224)$ gồm $150{,}528$ phần tử.<br>2. Một batch 32 ảnh có shape $(32, 3, 224, 224)$ — tổng cộng $4{,}816{,}896$ số thực float32 ($\approx 19{,}3\,\text{MB}$ RAM).</p>
+  </div>
+</section>
+
         
         <div class="section theory-section">
             <h2>📚 Understanding Tensors: Intuitive to Rigorous</h2>

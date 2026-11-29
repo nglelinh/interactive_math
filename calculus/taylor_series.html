@@ -149,6 +149,21 @@
 </head>
 <body>
     <h1 style="text-align: center; color: #333;">Taylor Series</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Máy tính bỏ túi tính sin(0.5) hay e^x bằng cách nào?</h3>
+    <p>CPU chỉ biết cộng, trừ, nhân, chia — không có nút bấm lượng giác tự nhiên. Chuỗi Taylor xấp xỉ mọi hàm trơn quanh điểm $x_0$ bằng một đa thức chỉ dùng các phép cộng và nhân, càng thêm bậc càng bám sát đồ thị gốc.</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="differentiation.html">Đạo hàm 1 biến</a> → <strong>Trọng tâm: Khai triển Taylor & sai số xấp xỉ đa thức</strong> → Mở rộng: <a href="../fourier-analysis/fourier.html">Chuỗi Fourier</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Xấp xỉ $\sin(0{,}5)$ bằng Taylor bậc 3 quanh $x_0 = 0$</h3>
+    <p>1. Công thức: $\sin(x) \approx x - \frac{x^3}{6}$.<br>2. Thay $x = 0{,}5$: $0{,}5 - \frac{0{,}125}{6} \approx 0{,}47917$, so với giá trị đúng $\sin(0{,}5) \approx 0{,}47943$ (sai số chỉ $0{,}00026$!).</p>
+  </div>
+</section>
+
     
     <div class="toggle-buttons">
         <button class="toggle-btn active" id="theoryBtn" onclick="showSection('theory')">Theory</button>

@@ -223,6 +223,21 @@
 <body>
     <div class="container">
         <h1>🧮 Cannon's Algorithm for Parallel Matrix Multiplication</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Hàng nghìn GPU chia nhau nhân ma trận khổng lồ như thế nào?</h3>
+    <p>Huấn luyện LLM đòi hỏi nhân các ma trận kích thước hàng chục nghìn chiều. Thuật toán Cannon tổ chức các bộ xử lý thành lưới 2D và dịch vòng các khối ma trận theo nhịp đồng hồ để giảm tối đa chi phí truyền dữ liệu giữa các chip.</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="matrix_illustration.html">Phép toán Ma trận</a> → <strong>Trọng tâm: Nhân ma trận song song (Thuật toán Cannon)</strong> → Mở rộng: <a href="strassen_algorithm_illustration.html">Thuật toán Strassen</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Lưới $2\times 2$ bộ xử lý cho ma trận $4\times 4$</h3>
+    <p>1. Bước căn chỉnh ban đầu (Initial Skew): hàng $i$ của $A$ dịch trái $i$ ô, cột $j$ của $B$ dịch lên $j$ ô.<br>2. Sau mỗi bước nhân tích lũy $C_{ij} \mathrel{+}= A_{ij} B_{ij}$, dịch trái $A$ đi 1 và dịch lên $B$ đi 1 — chỉ cần đúng $p = 2$ nhịp đồng hồ là hoàn tất!</p>
+  </div>
+</section>
+
         
         <div class="info-panel">
             <h3>📚 Giới thiệu về Cannon's Algorithm</h3>

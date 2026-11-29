@@ -311,6 +311,21 @@
         <div class="theory-content">
             <div class="theory-header">
                 <h1>Singular Value Decomposition (SVD)</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Nén một bức ảnh lớn chỉ còn 10% dung lượng mà mắt vẫn thấy rõ</h3>
+    <p>Không phải ma trận nào cũng vuông để có trị riêng, nhưng <strong>mọi ma trận bất kỳ</strong> đều phân tích được bằng SVD ($A = U\Sigma V^T$): xoay → co giãn theo các trục vuông góc → xoay tiếp. Giữ lại vài giá trị kỳ dị lớn nhất là đủ tái tạo gần trọn bức ảnh.</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="eigenvalues_eigenvectors.html">Trị riêng & Vector riêng</a> → <strong>Trọng tâm: Phân tích giá trị kỳ dị (SVD: A = UΣVᵀ)</strong> → Mở rộng: <a href="tensors_comprehensive.html">Tensor trong Deep Learning</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Xấp xỉ hạng 1 (Rank-1 Approximation)</h3>
+    <p>1. Nếu $A$ có các giá trị kỳ dị $\sigma_1 = 10,\; \sigma_2 = 2,\; \sigma_3 = 0{,}2$, tổng năng lượng là $\sum \sigma_i^2 = 104{,}04$.<br>2. Chỉ giữ lại thành phần đầu $\sigma_1 u_1 v_1^T$ đã bảo toàn tới $\frac{100}{104{,}04} \approx 96{,}1\%$ năng lượng của ma trận!</p>
+  </div>
+</section>
+
                 <p>The most powerful matrix factorization technique in machine learning and data science</p>
             </div>
 

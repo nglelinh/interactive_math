@@ -346,6 +346,21 @@
     <div class="container">
         <h1>🌊 Nonlinear Transformations</h1>
 
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Tại sao mạng nơ-ron bắt buộc phải có hàm kích hoạt phi tuyến?</h3>
+    <p>Nếu xếp chồng 100 tầng biến đổi tuyến tính, tích của 100 ma trận vẫn chỉ là 1 ma trận duy nhất — không thể tách dữ liệu xoắn ốc hay vòng tròn lồng nhau. Biến đổi phi tuyến (ReLU, Tanh, Sigmoid) uốn cong không gian để dữ liệu trở nên tách được tuyến tính.</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="matrix_transformations.html">Biến đổi Tuyến tính</a> → <strong>Trọng tâm: Biến đổi phi tuyến & uốn cong không gian đặc trưng</strong> → Mở rộng: <a href="../machine-learning/neural_network_illustration.html">Mạng Nơ-ron</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Điểm $x = -2$ và $x = 2$ qua ReLU vs Sigmoid</h3>
+    <p>1. $\text{ReLU}(-2) = 0,\; \text{ReLU}(2) = 2$ (gấp khúc tại 0, triệt tiêu nhánh âm).<br>2. $\sigma(-2) \approx 0{,}119,\; \sigma(2) \approx 0{,}881$ (nén mượt toàn bộ trục thực vào $(0, 1)$).</p>
+  </div>
+</section>
+
+
         <!-- OVERVIEW SECTION -->
         <div id="overview" class="section active">
             <div class="theory-section">

@@ -323,6 +323,21 @@
 <body>
     <div class="container">
         <h1>🎲 3D Convex & Non-Convex Functions - Multiple Variables</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Tại sao giới tối ưu hóa lại mê mẩn 'cái bát lồi'?</h3>
+    <p>Trên một mặt không lồi đầy ổ gà, thuật toán tìm cực tiểu dễ mắc kẹt ở một hố nông cục bộ. Nhưng với hàm lồi nhiều biến (ma trận Hessian nửa xác định dương $\nabla^2 f \succeq 0$), mọi cực tiểu địa phương đều tự động là cực tiểu toàn cục duy nhất!</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="level_curves.html">Đường mức</a> → <strong>Trọng tâm: Hàm lồi nhiều biến, ma trận Hessian & điều kiện lồi</strong> → Mở rộng: <a href="../convex-analysis/convex_sets_illustration.html">Tập lồi</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Kiểm tra Hessian của $f(x, y) = x^2 + 2xy + 3y^2$</h3>
+    <p>1. Ma trận Hessian: $H = \begin{bmatrix} 2 & 2 \\ 2 & 6 \end{bmatrix}$.<br>2. Định thức con chính: $H_{11} = 2 > 0$ và $\det(H) = 12 - 4 = 8 > 0 \implies H \succ 0$ ⇒ hàm lồi chặt trên toàn $\mathbb{R}^2$.</p>
+  </div>
+</section>
+
         
         <div class="toggle-buttons">
             <button class="toggle-btn active" id="theoryBtn" onclick="showSection('theory')">📚 Theory</button>

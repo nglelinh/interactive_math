@@ -224,6 +224,21 @@
 <body>
     <div class="container">
         <h1>🧮 Strassen's Algorithm for Matrix Multiplication</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Phá vỡ rào cản O(n³) tồn tại suốt hàng trăm năm</h3>
+    <p>Nhân hai ma trận $2\times 2$ thông thường cần 8 phép nhân. Năm 1969, Volker Strassen chứng minh chỉ cần <strong>7 phép nhân</strong> (đổi lấy vài phép cộng phụ) — và khi áp dụng đệ quy cho ma trận lớn, độ phức tạp giảm từ $O(n^3)$ xuống $O(n^{2{,}807})$!</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="cannon_algorithm_illustration.html">Thuật toán Cannon</a> → <strong>Trọng tâm: Nhân ma trận nhanh Strassen — Chia để trị O(n^2.807)</strong> → Mở rộng: <a href="tensors_comprehensive.html">Tensor</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay: Tiết kiệm số phép nhân khi $n = 1024$</h3>
+    <p>1. Nhân cổ điển: $1024^3 \approx 1{,}07 \times 10^9$ phép nhân.<br>2. Strassen ($7^{10}$): $7^{10} \approx 2{,}82 \times 10^8$ phép nhân — giảm gần <strong>3,8 lần</strong> số phép nhân cơ bản!</p>
+  </div>
+</section>
+
         
         <div class="info-panel">
             <h3>📚 Giới thiệu về Strassen's Algorithm</h3>

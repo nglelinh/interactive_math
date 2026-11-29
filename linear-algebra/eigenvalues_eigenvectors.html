@@ -283,6 +283,21 @@
         <div class="theory-content">
             <div class="theory-header">
                 <h1>Eigenvalues & Eigenvectors</h1>
+
+<section class="pedagogical-pack" lang="vi" style="max-width:1360px;margin:18px auto 24px;">
+  <div class="theory-box">
+    <h3>Câu chuyện mở đầu: Google PageRank và các trục bất biến của dữ liệu</h3>
+    <p>Khi một ma trận tác động lên hàng triệu vector, hầu hết đều bị xoay lệch hướng — nhưng luôn tồn tại những trục đặc biệt chỉ bị kéo giãn hoặc co lại. Chính những trục bất biến này giúp Google xếp hạng trang web và PCA nén dữ liệu nhiều chiều.</p>
+  </div>
+  <div class="concept-box">
+    <strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="matrix_transformations.html">Biến đổi Tuyến tính</a> → <strong>Trọng tâm: Giá trị riêng λ & Vector riêng v (Av = λv)</strong> → Mở rộng: <a href="svd_visualization.html">Phân tích SVD</a>
+  </div>
+  <div class="example-box">
+    <h3>✏️ Ví dụ tính tay khớp với mặc định: $A = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$</h3>
+    <p>1. Phương trình đặc trưng: $\det(A - \lambda I) = (2-\lambda)^2 - 1 = \lambda^2 - 4\lambda + 3 = 0 \implies \lambda_1 = 3,\; \lambda_2 = 1$.<br>2. Với $\lambda_1 = 3$: $(A - 3I)v_1 = 0 \implies v_1 = \frac{1}{\sqrt{2}}(1, 1)$ (giãn gấp 3 lần).<br>3. Với $\lambda_2 = 1$: $v_2 = \frac{1}{\sqrt{2}}(-1, 1)$ (giữ nguyên độ dài, vuông góc với $v_1$).</p>
+  </div>
+</section>
+
                 <p>Understanding the fundamental concepts that power PCA, spectral analysis, and machine learning</p>
             </div>
 
