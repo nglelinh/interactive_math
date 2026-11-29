@@ -1,10 +1,9 @@
 /*
- * Wired3D — Zero-Dependency Interactive 3D Surface, Vector & Attractor Engine
- * Supports:
- *   - Wired3D.mountSurface(host, opts): Shaded 3D surface z=f(x,y), tangent plane, 3D gradient & downhill ball roll
- *   - Wired3D.mountVectors(host, opts): 3D coordinate system, transformed unit cube/ellipsoid & 3D vectors
- *   - Wired3D.mountAttractor(host, opts): Real-time 3D Lorenz chaotic attractor (x, y, z)
- * Controls: 1-finger/mouse drag to orbit, wheel or +/- to zoom, auto-spin toggle, reset view.
+ * Wired3D v1.1.0 — Zero-Dependency Interactive 3D Surface, Vector & Attractor Engine
+ * WITH AUTOMATIC TWO-WAY 2D ↔ 3D SYNCHRONIZATION:
+ *   - Syncs 2D function selectors (#functionType, #functionSelect) → 3D surface equation
+ *   - Syncs 2D point sliders/drags (#pointX/#pointY, #startX/#startY, #x0/#y0) ↔ 3D point & downhill ball roll
+ *   - Syncs 2D matrix/vector inputs (#a11..#a22, #a..#d) → 3D transformed unit cube & basis vectors
  */
 (function (global) {
   "use strict";
@@ -16,6 +15,21 @@
       Object.keys(attrs).forEach(function (k) { n.setAttribute(k, String(attrs[k])); });
     }
     return n;
+  }
+
+  function firstEl(ids) {
+    for (var i = 0; i < ids.length; i++) {
+      var node = document.getElementById(ids[i]);
+      if (node) return node;
+    }
+    return null;
+  }
+
+  function fireInput(node, val) {
+    if (!node) return;
+    node.value = String(val);
+    node.dispatchEvent(new Event("input", { bubbles: true }));
+    node.dispatchEvent(new Event("change", { bubbles: true }));
   }
 
   function heightColor(t) {
@@ -124,8 +138,13 @@
       fn: function (x, y) { return x * x + y * y; },
       norm: function (z) { return Math.min(3.5, z * 0.22); }
     },
+    quadratic: {
+      title: "Paraboloid lồi z = x² + y²",
+      fn: function (x, y) { return x * x + y * y; },
+      norm: function (z) { return Math.min(3.5, z * 0.22); }
+    },
     saddle: {
-      title: "Mặt yên ngựa z = x² − y² (Lagrangian / Min-Max)",
+      title: "Mặt yên ngựa z = x² − y²",
       fn: function (x, y) { return x * x - y * y; },
       norm: function (z) { return Math.max(-2.2, Math.min(2.2, z * 0.24)) + 1.4; }
     },
@@ -159,7 +178,7 @@
       norm: function (z) { return Math.min(3.5, Math.log1p(z) * 1.15); }
     },
     harmonicRe: {
-      title: "Hàm điều hoà Re(z²) = x² − y² (Ánh xạ bảo giác)",
+      title: "Hàm điều hoà Re(z²) = x² − y²",
       fn: function (x, y) { return x * x - y * y; },
       norm: function (z) { return Math.max(-2.2, Math.min(2.2, z * 0.24)) + 1.4; }
     },
@@ -175,18 +194,37 @@
     }
   };
 
+  function resolveSurfaceKey(rawVal, fallbackKey) {
+    if (!rawVal) return fallbackKey;
+    var s = String(rawVal).toLowerCase();
+    if (s.indexOf("rosen") >= 0) return "rosenbrock";
+    if (s.indexOf("himmel") >= 0) return "himmelblau";
+    if (s.indexOf("ackley") >= 0 || s.indexOf("rastrigin") >= 0) return "ackley";
+    if (s.indexOf("saddle") >= 0 || s.indexOf("hyper") >= 0) return "saddle";
+    if (s.indexOf("l1") >= 0 || s.indexOf("lasso") >= 0 || s.indexOf("abs") >= 0) return "l1cone";
+    if (s.indexOf("quad") >= 0 || s.indexOf("para") >= 0 || s.indexOf("sphere") >= 0) return "paraboloid";
+    return SURFACES[s] ? s : fallbackKey;
+  }
+
   function mountSurface(host, opts) {
     if (!host) return null;
     opts = opts || {};
-    var surf = SURFACES[opts.preset || "paraboloid"] || SURFACES.paraboloid;
-    var fn = opts.fn || surf.fn;
-    var norm = opts.norm || surf.norm;
-    var title = opts.title || surf.title;
+    var defaultKey = opts.preset || "paraboloid";
+
+    // Auto-discover 2D controls on the page for live two-way sync!
+    var selEl = firstEl(["functionType", "functionSelect", "funcSelect", "lossFunction", "objectiveFunc"]);
+    var xEl = firstEl(["pointX", "startX", "x0", "xSlider", "initX", "paramX"]);
+    var yEl = firstEl(["pointY", "startY", "y0", "ySlider", "initY", "paramY"]);
+    var scaleEl = firstEl(["vectorScale", "lambda", "alpha", "learningRate"]);
+    var hasSync = Boolean(selEl || xEl || yEl || scaleEl);
+
+    var activeKey = selEl ? resolveSurfaceKey(selEl.value, defaultKey) : defaultKey;
+    var surf = SURFACES[activeKey] || SURFACES.paraboloid;
 
     var wrap = el("div", "wk-3d-wrap tex2jax_ignore", { style: "margin:16px 0;" });
     var bar = el("div", "wk-presets");
     var lbl = el("span", "wk-presets-label");
-    lbl.textContent = "🧊 Không gian 3D:";
+    lbl.textContent = hasSync ? "🧊 3D (🔗 Đồng bộ 2D ↔ 3D):" : "🧊 Không gian 3D:";
     bar.appendChild(lbl);
 
     var btnSpin = el("button", "wk-btn wk-btn-pill", { type: "button" });
@@ -200,7 +238,7 @@
     bar.appendChild(btnReset);
 
     var hint = el("div", "wk-drag-hint");
-    hint.textContent = "🧊 Kéo chuột / 1 ngón để xoay bề mặt 3D · Cuộn / 2 ngón chụm để zoom · " + title;
+    hint.textContent = "🧊 Kéo chuột / 1 ngón để xoay 3D · Cuộn / 2 ngón chụm để zoom · " + (opts.title || surf.title);
 
     var canvas = el("canvas", "", {
       width: String(opts.width || 860),
@@ -214,12 +252,53 @@
     wrap.appendChild(canvas);
     host.appendChild(wrap);
 
-    var state = { yaw: -0.68, pitch: 0.56, zoom: 1.0, autoSpin: false, px: 1.8, py: 1.4, trail: [] };
+    var initX = xEl && isFinite(parseFloat(xEl.value)) ? parseFloat(xEl.value) : 1.8;
+    var initY = yEl && isFinite(parseFloat(yEl.value)) ? parseFloat(yEl.value) : 1.4;
+    var state = { yaw: -0.68, pitch: 0.56, zoom: 1.0, autoSpin: false, px: initX, py: initY, trail: [] };
     var rollTimer = null;
+    var lastSnap = "";
+
+    function currentFn(x, y) {
+      if (typeof global.evalGradFunc === "function" && selEl) {
+        return global.evalGradFunc(selEl.value, x, y);
+      }
+      var s = SURFACES[activeKey] || SURFACES.paraboloid;
+      return s.fn(x, y);
+    }
+
+    function currentNorm(z) {
+      var s = SURFACES[activeKey] || SURFACES.paraboloid;
+      return s.norm(z);
+    }
 
     function grad(x, y) {
       var h = 1e-3;
-      return { gx: (fn(x + h, y) - fn(x - h, y)) / (2 * h), gy: (fn(x, y + h) - fn(x, y - h)) / (2 * h) };
+      return {
+        gx: (currentFn(x + h, y) - currentFn(x - h, y)) / (2 * h),
+        gy: (currentFn(x, y + h) - currentFn(x, y - h)) / (2 * h)
+      };
+    }
+
+    function pullFrom2D() {
+      var changed = false;
+      if (selEl) {
+        var nextKey = resolveSurfaceKey(selEl.value, defaultKey);
+        if (nextKey !== activeKey) { activeKey = nextKey; state.trail = []; changed = true; }
+      }
+      if (xEl) {
+        var nx = parseFloat(xEl.value);
+        if (isFinite(nx) && Math.abs(nx - state.px) > 1e-4) { state.px = nx; changed = true; }
+      }
+      if (yEl) {
+        var ny = parseFloat(yEl.value);
+        if (isFinite(ny) && Math.abs(ny - state.py) > 1e-4) { state.py = ny; changed = true; }
+      }
+      var snap = activeKey + "|" + state.px.toFixed(3) + "|" + state.py.toFixed(3) + "|" + (scaleEl ? scaleEl.value : "");
+      if (snap !== lastSnap) {
+        lastSnap = snap;
+        changed = true;
+      }
+      return changed;
     }
 
     function draw() {
@@ -248,7 +327,7 @@
         var x = -R + (2 * R * i) / N;
         for (var j = 0; j <= N; j++) {
           var y = -R + (2 * R * j) / N;
-          var z = norm(fn(x, y));
+          var z = currentNorm(currentFn(x, y));
           var pr = project(x, y, z, state.yaw, state.pitch, state.zoom, W, H);
           row.push({ x: pr.x, y: pr.y, depth: pr.depth, z: z });
         }
@@ -281,30 +360,52 @@
         ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5;
         ctx.beginPath();
         state.trail.forEach(function (tp, idx) {
-          var pr = project(tp.x, tp.y, norm(fn(tp.x, tp.y)) + 0.05, state.yaw, state.pitch, state.zoom, W, H);
+          var pr = project(tp.x, tp.y, currentNorm(currentFn(tp.x, tp.y)) + 0.05, state.yaw, state.pitch, state.zoom, W, H);
           if (idx === 0) ctx.moveTo(pr.x, pr.y); else ctx.lineTo(pr.x, pr.y);
         });
         ctx.stroke();
       }
 
-      var zP = norm(fn(state.px, state.py));
-      var gv = grad(state.px, state.py);
+      var cpx = Math.max(-R, Math.min(R, state.px));
+      var cpy = Math.max(-R, Math.min(R, state.py));
+      var fVal = currentFn(cpx, cpy);
+      var zP = currentNorm(fVal);
+      var gv = grad(cpx, cpy);
       var mag = Math.hypot(gv.gx, gv.gy);
-      var pSurf = project(state.px, state.py, zP, state.yaw, state.pitch, state.zoom, W, H);
-      var pBase = project(state.px, state.py, 0, state.yaw, state.pitch, state.zoom, W, H);
+      var pSurf = project(cpx, cpy, zP, state.yaw, state.pitch, state.zoom, W, H);
+      var pBase = project(cpx, cpy, 0, state.yaw, state.pitch, state.zoom, W, H);
       ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = "rgba(248,250,252,0.6)";
       ctx.beginPath(); ctx.moveTo(pBase.x, pBase.y); ctx.lineTo(pSurf.x, pSurf.y); ctx.stroke(); ctx.restore();
 
       if (mag > 1e-4) {
-        var u = Math.min(1.2, Math.max(0.45, Math.log1p(mag) * 0.5));
+        var vMult = scaleEl && scaleEl.id === "vectorScale" ? (parseFloat(scaleEl.value) || 1) : 1;
+        var u = Math.min(1.4, Math.max(0.45, Math.log1p(mag) * 0.5 * vMult));
         var dx = (gv.gx / mag) * u, dy = (gv.gy / mag) * u;
-        drawArrow(ctx, pBase, project(state.px + dx, state.py + dy, 0, state.yaw, state.pitch, state.zoom, W, H), "#1aa3a1", 3, "∇f");
+        drawArrow(ctx, pBase, project(cpx + dx, cpy + dy, 0, state.yaw, state.pitch, state.zoom, W, H), "#1aa3a1", 3, "∇f");
       }
       ctx.fillStyle = "#c0652d"; ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(pSurf.x, pSurf.y, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      // Compact synced HUD readout
+      ctx.fillStyle = "rgba(15,23,42,0.78)";
+      ctx.fillRect(14, 14, 310, 44);
+      ctx.strokeStyle = "rgba(26,163,161,0.45)";
+      ctx.strokeRect(14, 14, 310, 44);
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "600 12px 'JetBrains Mono', monospace";
+      ctx.fillText("P(" + cpx.toFixed(2) + ", " + cpy.toFixed(2) + ")  f = " + fVal.toFixed(2), 22, 32);
+      ctx.fillStyle = "#1aa3a1";
+      ctx.fillText("‖∇f‖ = " + mag.toFixed(2) + (hasSync ? " · 🔗 Synced 2D↔3D" : ""), 22, 50);
     }
 
     attachOrbitControls(canvas, state, draw);
+
+    // 2D -> 3D live listeners
+    [selEl, xEl, yEl, scaleEl].forEach(function (node) {
+      if (!node) return;
+      node.addEventListener("input", function () { if (pullFrom2D()) draw(); });
+      node.addEventListener("change", function () { if (pullFrom2D()) draw(); });
+    });
 
     btnSpin.addEventListener("click", function () {
       state.autoSpin = !state.autoSpin;
@@ -319,7 +420,9 @@
     });
     btnRoll.addEventListener("click", function () {
       if (rollTimer) { clearInterval(rollTimer); rollTimer = null; }
-      state.px = 2.1; state.py = 1.7; state.trail = [{ x: state.px, y: state.py }];
+      pullFrom2D();
+      if (Math.hypot(state.px, state.py) < 0.25) { state.px = 2.1; state.py = 1.7; }
+      state.trail = [{ x: state.px, y: state.py }];
       var step = 0;
       rollTimer = setInterval(function () {
         var gv = grad(state.px, state.py);
@@ -328,8 +431,12 @@
         state.px = Math.max(-2.6, Math.min(2.6, state.px - lr * gv.gx));
         state.py = Math.max(-2.6, Math.min(2.6, state.py - lr * gv.gy));
         state.trail.push({ x: state.px, y: state.py });
+        // 3D -> 2D sync! Push updated coordinates straight back into 2D sliders & canvas
+        if (xEl) fireInput(xEl, state.px.toFixed(2));
+        if (yEl) fireInput(yEl, state.py.toFixed(2));
+        lastSnap = activeKey + "|" + state.px.toFixed(3) + "|" + state.py.toFixed(3) + "|" + (scaleEl ? scaleEl.value : "");
         draw();
-        if (global.WiredSound) WiredSound.sonify(Math.max(0, 4 - norm(fn(state.px, state.py))), 0, 4, { minGapMs: 85 });
+        if (global.WiredSound) WiredSound.sonify(Math.max(0, 4 - currentNorm(currentFn(state.px, state.py))), 0, 4, { minGapMs: 85 });
         if (++step >= 32 || mag < 0.05) {
           clearInterval(rollTimer); rollTimer = null;
           if (global.WiredSound) WiredSound.success();
@@ -337,35 +444,48 @@
       }, 65);
     });
 
+    // Animation + lightweight 2D-canvas-drag sync observer
+    var tickCount = 0;
     function loop() {
-      if (state.autoSpin) { state.yaw += 0.008; draw(); }
+      tickCount++;
+      var dirty = false;
+      if (state.autoSpin) { state.yaw += 0.008; dirty = true; }
+      if (hasSync && tickCount % 6 === 0 && pullFrom2D()) dirty = true;
+      if (dirty) draw();
       requestAnimationFrame(loop);
     }
     requestAnimationFrame(loop);
+    pullFrom2D();
     draw();
     return { redraw: draw, state: state };
   }
 
-  /* ── 3D Vector & Linear Transformation Cube/Ellipsoid Viewer ─── */
+  /* ── 3D Vector & Linear Transformation Cube/Ellipsoid (Synced with 2D Matrix!) ─ */
   function mountVectors(host, opts) {
     if (!host) return null;
     opts = opts || {};
+
+    // Auto-discover 2D matrix inputs (#a11..#a22 or #a..#d)
+    var mIds = document.getElementById("a11") ? ["a11", "a12", "a21", "a22"]
+             : (document.getElementById("a") && document.getElementById("d") ? ["a", "b", "c", "d"] : null);
+    var mEls = mIds ? mIds.map(function (id) { return document.getElementById(id); }) : null;
+    var hasSync = Boolean(mEls && mEls.every(Boolean));
+
     var wrap = el("div", "wk-3d-wrap tex2jax_ignore", { style: "margin:16px 0;" });
     var bar = el("div", "wk-presets");
     var lbl = el("span", "wk-presets-label");
-    lbl.textContent = "🧊 Không gian 3D:";
+    lbl.textContent = hasSync ? "🧊 3D (🔗 Đồng bộ ma trận 2D ↔ 3D):" : "🧊 Không gian 3D:";
     bar.appendChild(lbl);
 
-    var mode = opts.mode || "transform";
     var btnSpin = el("button", "wk-btn wk-btn-pill is-active", { type: "button" });
     btnSpin.textContent = "↻ Tự xoay";
     var btnMode = el("button", "wk-btn wk-btn-pill", { type: "button" });
-    btnMode.textContent = mode === "ellipsoid" ? "Đổi tỉ lệ σ₁,σ₂,σ₃" : "Đổi phép biến đổi";
+    btnMode.textContent = "Đổi ma trận mẫu";
     bar.appendChild(btnMode);
     bar.appendChild(btnSpin);
 
     var hint = el("div", "wk-drag-hint");
-    hint.textContent = "🧊 Kéo chuột / 1 ngón để xoay không gian 3D · " + (opts.title || "Biến đổi tuyến tính 3D (khối đơn vị & 3 vector cơ sở)");
+    hint.textContent = "🧊 Kéo chuột / 1 ngón để xoay không gian 3D · " + (opts.title || "Biến đổi tuyến tính 3D đồng bộ trực tiếp với ma trận 2D");
 
     var canvas = el("canvas", "", {
       width: "860",
@@ -376,13 +496,30 @@
     wrap.appendChild(bar); wrap.appendChild(hint); wrap.appendChild(canvas);
     host.appendChild(wrap);
 
-    var mats = [
+    var presets = [
       { name: "Kéo giãn + Xoay", M: [[1.5, 0.5, 0], [0, 1.2, 0.4], [0.2, 0, 1.0]] },
       { name: "Kéo trượt 3D (Shear)", M: [[1.0, 0.9, 0.4], [0, 1.0, 0.6], [0, 0, 1.0]] },
-      { name: "Nén gần suy biến (σ₃ nhỏ)", M: [[1.8, 0, 0], [0, 1.1, 0], [0, 0, 0.25]] }
+      { name: "Nén gần suy biến", M: [[1.8, 0, 0], [0, 1.1, 0], [0, 0, 0.25]] }
     ];
     var mIdx = 0;
     var state = { yaw: -0.65, pitch: 0.48, zoom: 1.0, autoSpin: true };
+    var lastMatSnap = "";
+
+    function getLiveMatrix() {
+      if (hasSync) {
+        var v0 = parseFloat(mEls[0].value) || 0;
+        var v1 = parseFloat(mEls[1].value) || 0;
+        var v2 = parseFloat(mEls[2].value) || 0;
+        var v3 = parseFloat(mEls[3].value) || 0;
+        var maxAbs = Math.max(1.8, Math.abs(v0), Math.abs(v1), Math.abs(v2), Math.abs(v3));
+        var s = maxAbs > 2.2 ? (2.2 / maxAbs) : 1.0;
+        return {
+          name: "Đồng bộ [[" + v0.toFixed(1) + ", " + v1.toFixed(1) + "], [" + v2.toFixed(1) + ", " + v3.toFixed(1) + "]]",
+          M: [[v0 * s, v1 * s, 0], [v2 * s, v3 * s, 0], [0, 0, 1.0]]
+        };
+      }
+      return presets[mIdx];
+    }
 
     function mul(M, v) {
       return [
@@ -397,10 +534,10 @@
       var W = canvas.width, H = canvas.height;
       ctx.clearRect(0, 0, W, H);
       ctx.fillStyle = "#141824"; ctx.fillRect(0, 0, W, H);
-      var M = mats[mIdx].M;
+      var live = getLiveMatrix();
+      var M = live.M;
       var O = project(0, 0, 0, state.yaw, state.pitch, state.zoom, W, H, 0.2);
 
-      // Draw original unit cube edges (dashed grey) & transformed cube (teal)
       var verts = [[0,0,0],[1,0,0],[1,1,0],[0,1,0],[0,0,1],[1,0,1],[1,1,1],[0,1,1]];
       var edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
 
@@ -420,28 +557,50 @@
         ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
       });
 
-      // Transformed basis vectors e1, e2, e3
       var b1 = mul(M, [1,0,0]), b2 = mul(M, [0,1,0]), b3 = mul(M, [0,0,1]);
       drawArrow(ctx, O, project(b1[0], b1[1], b1[2], state.yaw, state.pitch, state.zoom, W, H, 0.2), "#ef4444", 3.2, "Ae₁");
       drawArrow(ctx, O, project(b2[0], b2[1], b2[2], state.yaw, state.pitch, state.zoom, W, H, 0.2), "#10b981", 3.2, "Ae₂");
       drawArrow(ctx, O, project(b3[0], b3[1], b3[2], state.yaw, state.pitch, state.zoom, W, H, 0.2), "#f59e0b", 3.2, "Ae₃");
 
       ctx.fillStyle = "#f8fafc"; ctx.font = "600 13px 'JetBrains Mono', monospace";
-      ctx.fillText("Biến đổi 3D: " + mats[mIdx].name, 18, 26);
+      ctx.fillText("3D: " + live.name, 18, 26);
     }
 
     attachOrbitControls(canvas, state, draw);
+    if (hasSync) {
+      mEls.forEach(function (node) {
+        node.addEventListener("input", draw);
+        node.addEventListener("change", draw);
+      });
+    }
     btnSpin.addEventListener("click", function () {
       state.autoSpin = !state.autoSpin;
       btnSpin.classList.toggle("is-active", state.autoSpin);
       if (global.WiredSound) WiredSound.click();
     });
     btnMode.addEventListener("click", function () {
-      mIdx = (mIdx + 1) % mats.length;
+      mIdx = (mIdx + 1) % presets.length;
+      if (hasSync) {
+        var M = presets[mIdx].M;
+        fireInput(mEls[0], M[0][0]); fireInput(mEls[1], M[0][1]);
+        fireInput(mEls[2], M[1][0]); fireInput(mEls[3], M[1][1]);
+      }
       if (global.WiredSound) WiredSound.click();
       draw();
     });
-    function loop() { if (state.autoSpin) { state.yaw += 0.007; draw(); } requestAnimationFrame(loop); }
+
+    var tick = 0;
+    function loop() {
+      tick++;
+      var dirty = false;
+      if (state.autoSpin) { state.yaw += 0.007; dirty = true; }
+      if (hasSync && tick % 6 === 0) {
+        var snap = mEls.map(function (n) { return n.value; }).join("|");
+        if (snap !== lastMatSnap) { lastMatSnap = snap; dirty = true; }
+      }
+      if (dirty) draw();
+      requestAnimationFrame(loop);
+    }
     requestAnimationFrame(loop);
     draw();
     return { redraw: draw };
@@ -495,7 +654,6 @@
     return { redraw: draw };
   }
 
-  /* ── Auto-mount helper for lesson pages ──────────────────────── */
   function mountLesson3D(config) {
     if (!config || document.getElementById("wk-3d-host")) return null;
     var anchor =
@@ -514,7 +672,7 @@
   }
 
   global.Wired3D = {
-    version: "1.0.0",
+    version: "1.1.0",
     mountSurface: mountSurface,
     mountVectors: mountVectors,
     mountAttractor: mountAttractor,
