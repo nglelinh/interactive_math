@@ -4,7 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Minh họa Bài toán Tối ưu Lồi</title>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script data-mj-inline="1">
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']]
+  }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
     <script src="../mathjax-config.js"></script>
     <style>
         body {
@@ -274,7 +282,34 @@
             margin-top: 0;
             color: #2c3e50;
         }
-    </style>
+    
+    .co-tab-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 14px 0 18px;
+      border-bottom: 1px solid var(--wired-line, #cec0ad);
+      padding-bottom: 10px;
+    }
+    .co-tab-btn {
+      font-family: var(--wired-cond, sans-serif);
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--wired-line, #cec0ad);
+      background: var(--wired-card, #f9f2e5);
+      color: var(--wired-navy, #18213d);
+      cursor: pointer;
+    }
+    .co-tab-btn.is-active {
+      background: var(--wired-teal, #1aa3a1) !important;
+      color: #ffffff !important;
+      border-color: var(--wired-teal-deep, #147f7d) !important;
+    }
+    .co-tab-hidden { display: none !important; }
+    
+</style>
 
 
 
@@ -947,6 +982,63 @@
 <script src="../js/interactive-kit.js" data-site-nav="kit"></script>
 <script data-wk-upgrade="wave2">
 (function(){ if(window.WiredKit && window.WiredKit.mountAutoLab){ window.addEventListener("DOMContentLoaded", function(){ setTimeout(function(){ WiredKit.mountAutoLab({"id": "convex_optimization_illustration", "primaryId": "pointX", "primaryLabel": "pointX", "selectId": null, "hint": "⚡ Quét nhanh tham số bằng thanh tua (Space / ← / →) hoặc thử các kịch bản biên bên dưới", "insightHigh": "Ở vùng biên lớn, độ lồi mạnh hoặc biên siêu phẳng tách bộc lộ rõ vì sao cực tiểu địa phương cũng chính là cực tiểu toàn cục.", "insightLow": "Thu nhỏ tham số cho thấy sự chuyển tiếp mượt mà giữa ranh giới tập lồi, hàm liên hợp và hình chiếu."}); }, 180); }); if(document.readyState !== "loading"){ setTimeout(function(){ WiredKit.mountAutoLab({"id": "convex_optimization_illustration", "primaryId": "pointX", "primaryLabel": "pointX", "selectId": null, "hint": "⚡ Quét nhanh tham số bằng thanh tua (Space / ← / →) hoặc thử các kịch bản biên bên dưới", "insightHigh": "Ở vùng biên lớn, độ lồi mạnh hoặc biên siêu phẳng tách bộc lộ rõ vì sao cực tiểu địa phương cũng chính là cực tiểu toàn cục.", "insightLow": "Thu nhỏ tham số cho thấy sự chuyển tiếp mượt mà giữa ranh giới tập lồi, hàm liên hợp và hình chiếu."}); }, 180); } } })();
+</script>
+<script data-co-tabs="1">
+(function () {
+  function initTabs() {
+    if (document.getElementById("co-tab-bar")) return;
+    var header = document.querySelector(".header");
+    var theoryBox = document.querySelector(".theory-box");
+    var theorySec = document.querySelector(".theory-section");
+    var interSec = document.querySelector(".interactive-section");
+    var vizCont = document.querySelector(".visualization-container");
+    if (!header || !vizCont) return;
+
+    var bar = document.createElement("div");
+    bar.id = "co-tab-bar";
+    bar.className = "co-tab-bar tex2jax_ignore";
+
+    var btnLab = document.createElement("button");
+    btnLab.type = "button";
+    btnLab.className = "co-tab-btn is-active";
+    btnLab.textContent = "🎛️ Minh họa tương tác";
+
+    var btnTheory = document.createElement("button");
+    btnTheory.type = "button";
+    btnTheory.className = "co-tab-btn";
+    btnTheory.textContent = "📚 Lý thuyết & Ví dụ tính tay";
+
+    bar.appendChild(btnLab);
+    bar.appendChild(btnTheory);
+    header.parentNode.insertBefore(bar, header.nextSibling);
+
+    var labNodes = [interSec, vizCont].filter(Boolean);
+    var theoryNodes = [theoryBox, theorySec].filter(Boolean);
+
+    function showTab(mode) {
+      var isLab = mode === "lab";
+      btnLab.classList.toggle("is-active", isLab);
+      btnTheory.classList.toggle("is-active", !isLab);
+      labNodes.forEach(function (n) { n.classList.toggle("co-tab-hidden", !isLab); });
+      theoryNodes.forEach(function (n) { n.classList.toggle("co-tab-hidden", isLab); });
+      if (!isLab && window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise(theoryNodes).catch(function () {});
+      }
+      if (isLab) {
+        setTimeout(function () { window.dispatchEvent(new Event("resize")); }, 60);
+      }
+    }
+
+    btnLab.addEventListener("click", function () { showTab("lab"); });
+    btnTheory.addEventListener("click", function () { showTab("theory"); });
+    showTab("lab");
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initTabs);
+  } else {
+    initTabs();
+  }
+})();
 </script>
 </body>
 </html> 

@@ -1862,33 +1862,48 @@
             return true;
         }
 
-        // Create and play a tone with given frequency
+        // Map sub-audible visual frequencies (< 60 Hz) to crisp audible pitches (220–880 Hz)
+        function toAudibleFreq(freq) {
+            const f = Number(freq) || 2;
+            if (f >= 60) return Math.min(2400, f);
+            return Math.max(150, Math.min(1800, 220 * Math.pow(2, (f - 1) / 4)));
+        }
+
+        // Create and play a tone with given frequency (handles suspended AudioContext & audible pitch mapping)
         function playTone(frequency, duration = 1.0, volume = 0.1) {
             if (!initAudioContext()) return;
-            
-            const oscillator = audioContext.createOscillator();
-            const gainNode = audioContext.createGain();
-            
-            // Configure oscillator
-            oscillator.type = 'sine';
-            oscillator.frequency.setValueAtTime(frequency, audioContext.currentTime);
-            
-            // Configure gain (volume) with envelope
-            gainNode.gain.setValueAtTime(0, audioContext.currentTime);
-            gainNode.gain.linearRampToValueAtTime(volume, audioContext.currentTime + 0.05); // Attack
-            gainNode.gain.linearRampToValueAtTime(volume * 0.8, audioContext.currentTime + 0.1); // Decay
-            gainNode.gain.setValueAtTime(volume * 0.8, audioContext.currentTime + duration - 0.1); // Sustain
-            gainNode.gain.linearRampToValueAtTime(0, audioContext.currentTime + duration); // Release
-            
-            // Connect nodes
-            oscillator.connect(gainNode);
-            gainNode.connect(audioContext.destination);
-            
-            // Start and stop
-            oscillator.start(audioContext.currentTime);
-            oscillator.stop(audioContext.currentTime + duration);
-            
-            return oscillator;
+
+            const audibleFreq = toAudibleFreq(frequency);
+            const safeVol = Math.min(0.38, Math.max(0.22, (Number(volume) || 0.1) * 2.2));
+            const safeDur = Math.max(0.25, Number(duration) || 1.0);
+
+            const startNow = () => {
+                const now = audioContext.currentTime;
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(audibleFreq, now);
+
+                gainNode.gain.setValueAtTime(0.0001, now);
+                gainNode.gain.linearRampToValueAtTime(safeVol, now + 0.03);
+                gainNode.gain.linearRampToValueAtTime(safeVol * 0.8, now + 0.09);
+                gainNode.gain.setValueAtTime(safeVol * 0.8, now + Math.max(0.12, safeDur - 0.08));
+                gainNode.gain.exponentialRampToValueAtTime(0.0001, now + safeDur);
+
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+
+                oscillator.start(now);
+                oscillator.stop(now + safeDur + 0.02);
+                return oscillator;
+            };
+
+            if (audioContext.state === 'suspended') {
+                audioContext.resume().then(startNow).catch(() => {});
+                return null;
+            }
+            return startNow();
         }
 
         // Play multiple tones simultaneously (chord)
