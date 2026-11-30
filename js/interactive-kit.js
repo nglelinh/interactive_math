@@ -998,12 +998,121 @@
     });
   }
 
+
+  /* ── 10. Universal Auto-Tab Split (Interactive vs Theory) ────── */
+  function hasNativeTabs() {
+    return Boolean(document.querySelector(
+      ".nav-tabs, .tab-buttons, .toggle-buttons, .co-tab-bar, .tab-bar, .tab-nav, .tabs-container, .section-tabs, .wk-autotab-bar, " +
+      "[onclick*='showSection'], [onclick*='switchTab'], [onclick*='openTab'], [onclick*='showTab'], [onclick*='selectTab']"
+    ));
+  }
+
+  function isInteractiveBlock(node) {
+    if (!node || node.nodeType !== 1) return false;
+    if (node.matches("canvas, svg, video, input, select, .wired-stage-split, .wired-3d-shell, .wired-3d-viewport, .wk-autolab, #wk-3d-host, .wk-global-bar, .demo-container, .demo-grid, .visualization-container, .visualization-panel, .interactive-section, .canvas-container, #canvas-container, .controls, .control-panel")) {
+      return true;
+    }
+    if (node.matches(".pedagogical-pack")) return false;
+    return Boolean(node.querySelector("canvas, svg, .js-plotly-plot, input, select, video, .wired-3d-viewport, #canvas-container, .wk-autolab, #wk-3d-host, button:not(.back-link):not(.back-btn)"));
+  }
+
+  function isHeaderChrome(node) {
+    if (!node || node.nodeType !== 1) return true;
+    var tag = node.tagName.toUpperCase();
+    if (tag === "SCRIPT" || tag === "STYLE" || tag === "LINK" || tag === "NAV" || tag === "HEADER") return true;
+    if (tag === "H1") return true;
+    if (node.id === "site-nav" || node.id === "wired-toast-stack") return true;
+    if (node.matches(".header, .hero, .page-header, .subtitle, .back-link, .back-btn, .wk-autotab-bar")) return true;
+    return false;
+  }
+
+  function initAutoTabs() {
+    if (!isLessonPage() || hasNativeTabs()) return;
+    // Skip full-viewport 3D HUD pages where #container holds #canvas-container + #info
+    if (document.querySelector(".wired-3d-shell, #container > #canvas-container")) return;
+
+    var root = document.querySelector("main") ||
+               document.querySelector(".main-container") ||
+               document.querySelector(".container") ||
+               document.body;
+
+    // If root only wraps a single inner container, step into it
+    var rawChildren = Array.prototype.slice.call(root.children).filter(function (c) {
+      var t = c.tagName.toUpperCase();
+      return t !== "SCRIPT" && t !== "STYLE" && t !== "LINK" && c.id !== "site-nav" && c.id !== "wired-toast-stack";
+    });
+    if (rawChildren.length === 1 && rawChildren[0].matches(".container, .main-container, .content")) {
+      root = rawChildren[0];
+      rawChildren = Array.prototype.slice.call(root.children).filter(function (c) {
+        var t = c.tagName.toUpperCase();
+        return t !== "SCRIPT" && t !== "STYLE" && t !== "LINK";
+      });
+    }
+
+    var labNodes = [];
+    var theoryNodes = [];
+    var firstContentNode = null;
+
+    rawChildren.forEach(function (child) {
+      if (isHeaderChrome(child)) return;
+      if (!firstContentNode) firstContentNode = child;
+      if (isInteractiveBlock(child)) {
+        labNodes.push(child);
+      } else {
+        theoryNodes.push(child);
+      }
+    });
+
+    if (labNodes.length === 0 || theoryNodes.length === 0 || !firstContentNode) return;
+
+    var bar = el("div", "wk-autotab-bar tex2jax_ignore", { role: "tablist", "aria-label": "Chuyển giữa Minh họa và Lý thuyết" });
+    var btnLab = el("button", "wk-autotab-btn is-active", { type: "button", role: "tab", "aria-selected": "true" });
+    btnLab.textContent = "🎛️ Minh họa tương tác";
+    var btnTheory = el("button", "wk-autotab-btn", { type: "button", role: "tab", "aria-selected": "false" });
+    btnTheory.textContent = "📚 Lý thuyết & Ví dụ";
+
+    bar.appendChild(btnLab);
+    bar.appendChild(btnTheory);
+    root.insertBefore(bar, firstContentNode);
+
+    function setTab(mode) {
+      var isLab = mode === "lab";
+      btnLab.classList.toggle("is-active", isLab);
+      btnLab.setAttribute("aria-selected", isLab ? "true" : "false");
+      btnTheory.classList.toggle("is-active", !isLab);
+      btnTheory.setAttribute("aria-selected", !isLab ? "true" : "false");
+
+      labNodes.forEach(function (n) { n.classList.toggle("wk-autotab-hidden", !isLab); });
+      theoryNodes.forEach(function (n) { n.classList.toggle("wk-autotab-hidden", isLab); });
+
+      if (!isLab && global.MathJax && global.MathJax.typesetPromise) {
+        global.MathJax.typesetPromise(theoryNodes).catch(function () {});
+      }
+      if (isLab) {
+        setTimeout(function () { global.dispatchEvent(new Event("resize")); }, 60);
+      }
+    }
+
+    btnLab.addEventListener("click", function () {
+      if (global.WiredSound) global.WiredSound.click();
+      setTab("lab");
+    });
+    btnTheory.addEventListener("click", function () {
+      if (global.WiredSound) global.WiredSound.click();
+      setTab("theory");
+    });
+
+    // Default to Interactive Lab so learners land directly on the simulation without scrolling past walls of theory
+    setTab("lab");
+  }
+
   function boot() {
     captureDefaults();
     mountGlobalUtilityBar();
     bindGlobalKeyboard();
     observeSidebarResize();
     setTimeout(initAllStageCameras, 260);
+    setTimeout(initAutoTabs, 340);
     setTimeout(restoreState, 120);
   }
 
@@ -1206,7 +1315,8 @@
   }
 
   var WiredKit = {
-    version: "1.3.0",
+    version: "1.4.0",
+    initAutoTabs: initAutoTabs,
     attachStageCamera: attachStageCamera,
     mountAutoLab: mountAutoLab,
     setupHiDPI: setupHiDPI,
