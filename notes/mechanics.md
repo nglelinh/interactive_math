@@ -51,7 +51,7 @@ Demos stay in [`../mechanics/`](../mechanics/). Start from [index.html](../mecha
 
 ### 5. University of Michigan ROB 311 — How to Build Robots and Make Them Move (Ballbot)
 
-**Source.** Elliott Rouse (Associate Professor, U-M), Yves Nazon, and Senthur Ayyappan. *ROB 311: How to Build Robots and Make Them Move* (Fall 2022, open-access GPL-3.0). [GitHub: michiganrobotics/rob311](https://github.com/michiganrobotics/rob311) · [Lecture 1 (YouTube)](https://www.youtube.com/watch?v=aZ-mrETfKmE) · [Lecture 17: Omni wheels](https://www.youtube.com/watch?v=Ykprm8sEqzw) · [Lecture 20: Control](https://www.youtube.com/watch?v=tzFXzcDsMec)
+**Source.** Elliott Rouse (Associate Professor, U-M), Yves Nazon, and Senthur Ayyappan. *ROB 311: How to Build Robots and Make Them Move* (Fall 2022, open-access GPL-3.0). GitHub: michiganrobotics/rob311 · [Lecture 1 (YouTube)](https://www.youtube.com/watch?v=aZ-mrETfKmE) · [Lecture 17: Omni wheels](https://www.youtube.com/watch?v=Ykprm8sEqzw) · [Lecture 20: Control](https://www.youtube.com/watch?v=tzFXzcDsMec)
 
 **Idea.** An end-to-end undergraduate robotics course built around one capstone system: a **ballbot** balancing on top of a basketball. The 22 lecture videos, HW 1–5, labs (excluding Lab 1 soldering), full BOM (Raspberry Pi Pico, 3 Pololu 37D gearmotors, 6 omni wheel halves, basketball), and GPL-3.0 code connect mechanical design, thermal/motor modeling, fabrication, IMU filtering, and cascaded feedback control.
 

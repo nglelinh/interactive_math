@@ -14,7 +14,6 @@
       close: "Đóng mục lục",
       label: "Mục lục bài học",
       notes: "Ghi chú nghiên cứu",
-      github: "GitHub"
     },
     en: {
       brand: "Interactive Math",
@@ -22,7 +21,6 @@
       close: "Close menu",
       label: "Lesson menu",
       notes: "Research Notes",
-      github: "GitHub"
     }
   };
 
@@ -165,30 +163,6 @@
     });
 
     var footer = el("div", "wired-side-footer");
-    var parts = here.split("/");
-    var notesTopics = [
-      "linear-algebra", "calculus", "real-analysis", "complex-analysis",
-      "fourier-analysis", "linear-programming", "convex-analysis", "optimization",
-      "graph-theory", "algorithms-datastructures", "cryptography", "blockchain",
-      "mechanics", "machine-learning"
-    ];
-    if (parts.length > 1 && notesTopics.indexOf(parts[0]) !== -1) {
-      var notesLink = el("a", "wired-foot-link", {
-        href: "https://github.com/nglelinh/interactive_math/blob/main/notes/" + parts[0] + ".md",
-        target: "_blank",
-        rel: "noopener noreferrer"
-      });
-      notesLink.textContent = text("notes");
-      footer.appendChild(notesLink);
-    }
-
-    var ghLink = el("a", "wired-foot-link", {
-      href: "https://github.com/nglelinh/interactive_math",
-      target: "_blank",
-      rel: "noopener noreferrer"
-    });
-    ghLink.textContent = text("github");
-    footer.appendChild(ghLink);
 
     toggle.addEventListener("click", function () {
       if (window.innerWidth >= 1180) {
@@ -212,7 +186,7 @@
 
     nav.appendChild(header);
     nav.appendChild(chapters);
-    nav.appendChild(footer);
+    if (footer.children.length) nav.appendChild(footer);
     document.body.insertBefore(nav, document.body.firstChild);
     normalize3DStages();
     normalizeControlPanels();
